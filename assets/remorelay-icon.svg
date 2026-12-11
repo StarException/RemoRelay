@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#050916"/><stop offset="0.55" stop-color="#081530"/><stop offset="1" stop-color="#0B1C38"/>
+  </linearGradient>
+  <radialGradient id="centerGlow" gradientUnits="userSpaceOnUse" cx="520" cy="520" r="480">
+    <stop offset="0" stop-color="#1668FF" stop-opacity="0.42"/><stop offset="0.5" stop-color="#1668FF" stop-opacity="0.12"/><stop offset="1" stop-color="#1668FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#FBFDFF"/><stop offset="0.45" stop-color="#DCE9FA"/><stop offset="1" stop-color="#A8C7EC"/>
+  </linearGradient>
+  <linearGradient id="glassDim" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#CFE2FF" stop-opacity="0.34"/><stop offset="1" stop-color="#6D9BE0" stop-opacity="0.10"/>
+  </linearGradient>
+  <radialGradient id="sheen" cx="0.3" cy="0.22" r="0.6">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bounce" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0.5" stop-color="#00E5FF" stop-opacity="0"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0.2"/>
+  </linearGradient>
+  <linearGradient id="spec" x1="0" y1="0" x2="0.35" y2="0.35">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="272" y1="0" x2="752" y2="0">
+    <stop offset="0" stop-color="#00E5FF"/><stop offset="0.5" stop-color="#BFE4F0"/><stop offset="1" stop-color="#FF624A"/>
+  </linearGradient>
+  <filter id="drop" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <feDropShadow dx="0" dy="18" stdDeviation="30" flood-color="#000814" flood-opacity="0.65"/>
+  </filter>
+  <filter id="halo" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <feGaussianBlur stdDeviation="34"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.05"/></feComponentTransfer>
+  </filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#centerGlow)"/>
+<rect width="1024" height="1024" filter="url(#grain)"/>
+
+<g opacity="1">
+<rect x="262" y="250" width="232" height="520" rx="50" fill="url(#glassDim)" filter="url(#drop)"/>
+<rect x="262" y="250" width="232" height="520" rx="50" fill="none" stroke="#CFE2FF" stroke-opacity="0.55" stroke-width="6"/>
+<line x1="378.0" y1="330" x2="378.0" y2="484.0" stroke="#CFE2FF" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round"/>
+</g>
+<rect x="528" y="500" width="270" height="270" rx="62" fill="#DCEBFF" filter="url(#drop)"/>
+<rect x="528" y="500" width="270" height="270" rx="62" fill="#4FA3FF" opacity="0.55" filter="url(#halo)"/>
+<clipPath id="c1"><rect x="528" y="500" width="270" height="270" rx="62"/></clipPath>
+<g clip-path="url(#c1)">
+  <rect x="528" y="500" width="270" height="270" fill="url(#glass)"/>
+  <rect x="528" y="500" width="270" height="270" fill="url(#sheen)"/>
+  <rect x="528" y="500" width="270" height="270" fill="url(#bounce)"/>
+  <rect x="528" y="500" width="270" height="270" fill="url(#spec)"/>
+  <rect x="528" y="500" width="270" height="270" rx="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="14"/>
+  <rect x="528" y="500" width="270" height="270" rx="62" fill="none" stroke="#9FC7F2" stroke-opacity="0.55" stroke-width="5"/>
+</g>
+<line x1="610" y1="712" x2="716" y2="712" stroke="#00E5FF" stroke-width="12" stroke-linecap="round" filter="url(#soft)"/>
+<line x1="610" y1="712" x2="716" y2="712" stroke="#7FF3FF" stroke-width="10" stroke-linecap="round"/>
+<rect x="272" y="846" width="480" height="16" rx="8" fill="url(#horizon)" filter="url(#halo)" opacity="0.9"/>
+<rect x="272" y="846" width="480" height="16" rx="8" fill="url(#horizon)" filter="url(#soft)" opacity="0.9"/>
+<rect x="272" y="846" width="480" height="16" rx="8" fill="url(#horizon)"/>
+</svg>

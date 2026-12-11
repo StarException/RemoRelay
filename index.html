@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemoRelay · 独立家庭直连基站</title>
+  <meta name="description" content="RemoRelay 是一款驻守在主机身旁的轻量家庭直连基站：支持 Android 手机/电视盒子、Windows、Docker NAS 与 Linux / 树莓派 / 软路由，免配路由、零云端中转、V3 加密抗丢包。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/remorelay-icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    :root {
+      --bg-0: #050916;
+      --bg-1: #081530;
+      --bg-2: #0b1c38;
+      --glass: rgba(207, 226, 255, 0.055);
+      --glass-hover: rgba(207, 226, 255, 0.095);
+      --glass-strong: rgba(14, 28, 58, 0.72);
+      --border: rgba(207, 226, 255, 0.13);
+      --border-strong: rgba(207, 226, 255, 0.24);
+      --text: #f3f7ff;
+      --text-soft: rgba(220, 234, 255, 0.78);
+      --text-muted: rgba(178, 205, 245, 0.56);
+      --electric: #1668ff;
+      --cyan: #00e5ff;
+      --ice: #bfe4f0;
+      --coral: #ff624a;
+      --emerald: #34d399;
+      --horizon-grad: linear-gradient(90deg, #00e5ff 0%, #bfe4f0 50%, #ff624a 100%);
+      --sans: "Inter", "PingFang SC", "Segoe UI", "Microsoft YaHei UI", "Hiragino Sans GB", system-ui, sans-serif;
+      --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+      --max-w: 1120px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-0);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient midnight glow + fine surface grain */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(760px 520px at 50% 8%, rgba(22, 104, 255, 0.28), transparent 70%),
+        radial-gradient(540px 420px at 14% 44%, rgba(0, 229, 255, 0.08), transparent 72%),
+        radial-gradient(560px 420px at 86% 68%, rgba(255, 98, 74, 0.07), transparent 72%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .glass-card, .dl-panel, .code-card, .hash-line, .arch-node {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Sticky Glass Navigation */
+    .navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 20px 0;
+    }
+
+    .navbar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 18px 0 14px;
+      border-radius: 18px;
+      background: rgba(7, 16, 38, 0.72);
+      border: 1px solid rgba(207, 226, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 12px 36px rgba(0, 6, 18, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 650;
+      font-size: 16px;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.22);
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ice);
+      background: rgba(207, 226, 255, 0.09);
+      border: 1px solid rgba(207, 226, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(207, 226, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      cursor: pointer;
+      background: rgba(207, 226, 255, 0.07);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+      border-color: rgba(207, 226, 255, 0.32);
+      background: rgba(207, 226, 255, 0.13);
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #041024;
+      background: linear-gradient(135deg, #f8fbff 0%, #c8e3ff 100%);
+      padding: 8px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(79, 163, 255, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.34);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      text-align: center;
+    }
+
+    .hero-emblem {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .hero-emblem::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      background: radial-gradient(circle, rgba(22, 104, 255, 0.42) 0%, rgba(0, 229, 255, 0.12) 45%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .hero-icon {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      box-shadow:
+        0 24px 54px rgba(0, 6, 18, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 42px rgba(22, 104, 255, 0.32);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-icon:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ice);
+      background: rgba(207, 226, 255, 0.07);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .hero-title {
+      margin: 0 auto 18px;
+      max-width: 920px;
+      font-size: clamp(30px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      background: linear-gradient(180deg, #ffffff 10%, #cce0fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 650px;
+      font-size: clamp(15.5px, 2vw, 18px);
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    .horizon-beam {
+      width: min(320px, 68vw);
+      height: 4px;
+      margin: 0 auto 34px;
+      border-radius: 999px;
+      background: var(--horizon-grad);
+      box-shadow:
+        -36px 0 28px rgba(0, 229, 255, 0.55),
+        36px 0 28px rgba(255, 98, 74, 0.45),
+        0 0 18px rgba(191, 228, 240, 0.5);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      color: #041024;
+      background: linear-gradient(135deg, #fbfdff 0%, #dce9fa 52%, #b2d2f7 100%);
+      box-shadow: 0 10px 28px rgba(22, 104, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.36), inset 0 1px 0 #fff;
+    }
+
+    .btn-glass {
+      color: var(--text);
+      background: rgba(207, 226, 255, 0.08);
+      border-color: rgba(207, 226, 255, 0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-1px);
+      background: rgba(207, 226, 255, 0.14);
+      border-color: rgba(207, 226, 255, 0.36);
+    }
+
+    .btn-accent {
+      color: #03151d;
+      background: linear-gradient(135deg, #74f2ff 0%, #39e0c8 100%);
+      box-shadow: 0 10px 28px rgba(0, 229, 255, 0.26);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.38);
+    }
+
+    /* Hero Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 8, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .metric-card {
+      padding: 18px 20px;
+      text-align: left;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-val .dot-cyan {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .metric-val .dot-coral {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 10px var(--coral);
+    }
+
+    .metric-val .dot-ice {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ice);
+      box-shadow: 0 0 10px var(--ice);
+    }
+
+    .metric-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--text-soft);
+    }
+
+    /* Architecture Diagram Card */
+    .arch-card {
+      padding: 28px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .arch-node {
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(207, 226, 255, 0.045);
+      border: 1px solid rgba(207, 226, 255, 0.12);
+      text-align: center;
+    }
+
+    .arch-node.hero-node {
+      background: linear-gradient(160deg, rgba(22, 104, 255, 0.2), rgba(0, 229, 255, 0.08));
+      border-color: rgba(0, 229, 255, 0.34);
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.12);
+    }
+
+    .arch-node-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(207, 226, 255, 0.08);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+      color: #e6f2ff;
+    }
+
+    .arch-node.hero-node .arch-node-icon {
+      padding: 0;
+      overflow: hidden;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .arch-node.hero-node .arch-node-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .arch-node h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .arch-node p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .arch-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 96px;
+    }
+
+    .arch-line {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.3), var(--cyan));
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    .arch-line.wan {
+      background: var(--horizon-grad);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.38), 0 0 14px rgba(255, 98, 74, 0.35);
+    }
+
+    .arch-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ice);
+      white-space: nowrap;
+    }
+
+    /* Feature Bento 3-col */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
+      padding: 24px 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--glass-hover);
+    }
+
+    .bento-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .bento-badge.coral {
+      background: rgba(255, 98, 74, 0.12);
+      border-color: rgba(255, 98, 74, 0.26);
+      color: var(--coral);
+    }
+
+    .bento-badge.ice {
+      background: rgba(191, 228, 240, 0.12);
+      border-color: rgba(191, 228, 240, 0.24);
+      color: var(--ice);
+    }
+
+    .bento-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .bento-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    /* 4 Platform Selector Grid */
+    .plat-overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .plat-card {
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 22px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .plat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 229, 255, 0.4);
+      background: rgba(207, 226, 255, 0.09);
+    }
+
+    .plat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .plat-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(207, 226, 255, 0.08);
+      border: 1px solid rgba(207, 226, 255, 0.15);
+      display: grid;
+      place-items: center;
+      color: #dff0ff;
+    }
+
+    .plat-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .plat-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .plat-card p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .plat-card-go {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    /* Download Center */
+    .hash-anchor {
+      display: block;
+      position: relative;
+      top: -84px;
+      visibility: hidden;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(5, 11, 26, 0.65);
+      border: 1px solid var(--border);
+      max-width: 780px;
+      margin: 0 auto 22px;
+    }
+
+    .plat-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .plat-tab:hover {
+      color: #fff;
+      background: rgba(207, 226, 255, 0.07);
+    }
+
+    .plat-tab[aria-selected="true"] {
+      color: #041024;
+      background: linear-gradient(135deg, #fbfdff 0%, #cde2fb 100%);
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.22);
+    }
+
+    .dl-panel {
+      padding: 32px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .dl-panel[hidden] { display: none; }
+
+    .dl-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dl-panel-title {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.8vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .dl-panel-sub {
+      margin: 0 0 18px;
+      color: var(--text-soft);
+      font-size: 14.5px;
+    }
+
+    .plat-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .plat-badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: var(--ice);
+      background: rgba(207, 226, 255, 0.08);
+      border: 1px solid rgba(207, 226, 255, 0.14);
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .mini-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(5, 11, 26, 0.45);
+      border: 1px solid rgba(207, 226, 255, 0.1);
+    }
+
+    .mini-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #041024;
+      background: linear-gradient(135deg, var(--cyan), var(--ice));
+      flex-shrink: 0;
+    }
+
+    /* Code blocks */
+    .code-card {
+      margin-bottom: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(4, 9, 22, 0.82);
+      border: 1px solid rgba(207, 226, 255, 0.14);
+    }
+
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(207, 226, 255, 0.05);
+      border-bottom: 1px solid rgba(207, 226, 255, 0.1);
+      font-size: 12.5px;
+      color: var(--text-soft);
+    }
+
+    .code-card pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #d8eeff;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-mini {
+      appearance: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      transition: all 0.16s ease;
+    }
+
+    .copy-mini:hover {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: rgba(0, 229, 255, 0.45);
+    }
+
+    /* Disclosures / Accordions */
+    .disclosures {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.clean-fold {
+      border-radius: 14px;
+      background: rgba(5, 11, 26, 0.45);
+      border: 1px solid rgba(207, 226, 255, 0.11);
+      overflow: hidden;
+    }
+
+    details.clean-fold summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e6f0ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.clean-fold summary::-webkit-details-marker { display: none; }
+
+    details.clean-fold summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--cyan);
+      transition: transform 0.2s ease;
+    }
+
+    details.clean-fold[open] summary::after {
+      content: "−";
+    }
+
+    .fold-body {
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    .hash-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(207, 226, 255, 0.045);
+      border: 1px solid rgba(207, 226, 255, 0.09);
+    }
+
+    .hash-line:last-child { margin-bottom: 0; }
+
+    .hash-val {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cfe4ff;
+      word-break: break-all;
+    }
+
+    /* License Section */
+    .license-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 920px;
+      margin: 0 auto 18px;
+    }
+
+    .price-card {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(160deg, rgba(22, 104, 255, 0.16), rgba(0, 229, 255, 0.06) 55%, rgba(255, 98, 74, 0.06));
+      border-color: rgba(0, 229, 255, 0.34);
+      box-shadow: 0 24px 60px rgba(0, 8, 22, 0.5), 0 0 40px rgba(0, 229, 255, 0.08);
+    }
+
+    .price-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 650;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--ice);
+      background: rgba(207, 226, 255, 0.1);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+    }
+
+    .price-card.featured .price-badge {
+      color: #041024;
+      background: var(--horizon-grad);
+      border-color: transparent;
+    }
+
+    .price-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .price-num {
+      font-family: var(--mono);
+      font-size: 38px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+      color: #fff;
+    }
+
+    .price-num span {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .price-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text-soft);
+      flex: 1;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .price-list li::before {
+      content: "✓";
+      color: var(--cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .price-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-actions .btn { width: 100%; }
+
+    .license-note {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(207, 226, 255, 0.045);
+      border: 1px solid rgba(207, 226, 255, 0.12);
+      font-size: 13.5px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 8px;
+    }
+
+    .license-note strong { color: #fff; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 36px 0 52px;
+      border-top: 1px solid rgba(207, 226, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-legal {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 99;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(8, 21, 48, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #eef6ff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 6, 18, 0.65);
+    }
+
+    .toast[hidden] { display: none; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .brand-tag { display: none; }
+      .plat-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-3 { grid-template-columns: 1fr; }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-link {
+        flex-direction: row;
+        justify-content: center;
+        min-width: 0;
+        padding: 4px 0;
+      }
+      .arch-line { width: 42px; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 16px; }
+      .navbar-wrap { padding: 10px 12px 0; }
+      .navbar { height: 54px; padding: 0 12px; }
+      .nav-links, .brand-tag { display: none; }
+      .metrics-grid, .license-grid, .plat-overview { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 36px; }
+      .hero-icon { width: 92px; height: 92px; border-radius: 22px; }
+      .hero-cta-row { flex-direction: column; align-items: stretch; }
+      .hero-cta-row .btn { width: 100%; }
+      .dl-panel { padding: 20px 16px; }
+      .price-card { padding: 22px 18px; }
+      .plat-tab { font-size: 13px; padding: 8px 12px; }
+      .code-card pre { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="page">
+    <!-- Topbar -->
+    <div class="navbar-wrap">
+      <nav class="navbar" aria-label="主导航">
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="./assets/remorelay-icon-128.png" alt="RemoRelay 图标" />
+          <span>RemoRelay</span>
+          <span class="brand-tag" data-i18n="brandTag">家庭直连基站</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="#architecture" data-i18n="navArch">工作原理</a>
+          <a class="nav-link" href="#platforms" data-i18n="navPlats">支持设备</a>
+          <a class="nav-link" href="#download" data-i18n="navDownload">下载部署</a>
+          <a class="nav-link" href="#license" data-i18n="navLicense">授权方案</a>
+          <a class="nav-link" href="./privacy.html" data-i18n="navPrivacy">隐私说明</a>
+        </div>
+        <div class="nav-actions">
+          <button id="langToggle" class="lang-btn" type="button" aria-label="切换语言">EN</button>
+          <a class="nav-cta" href="#download" data-i18n="navCta">获取基站</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <header id="top" class="hero">
+      <div class="container">
+        <div class="hero-emblem">
+          <img class="hero-icon" src="./assets/remorelay-icon-256.png" alt="RemoRelay 家庭直连基站图标" />
+        </div>
+        <div>
+          <span class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroPill">V3 加密直连协议 · RS-FEC 弱网抗丢包</span>
+          </span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">把家，变成你的私人基站。</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          放在主机身旁的轻量守护基站。用家里闲置的安卓手机、电视盒子、Windows 电脑、NAS 或软路由，免配路由器、零云端中转，出门 5G 也能低延迟稳连家里的主机。
+        </p>
+        <div class="horizon-beam" aria-hidden="true"></div>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#download" data-i18n="heroBtnDl">选择平台下载部署</a>
+          <a class="btn btn-glass" href="#license" data-i18n="heroBtnLic">查看一次性买断授权</a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="glass-card metric-card">
+            <div class="metric-val"><span class="dot-cyan"></span><span>V3 + RS-FEC</span></div>
+            <p class="metric-desc" data-i18n="m1Desc">弱网实时前向纠错，操控优先不花屏</p>
+          </div>
+          <div class="glass-card metric-card">
+            <div class="metric-val"><span class="dot-ice"></span><span data-i18n="m2Val">0 云端中转</span></div>
+            <p class="metric-desc" data-i18n="m2Desc">端到端加密直连，音视频与凭据不出家门</p>
+          </div>
+          <div class="glass-card metric-card">
+            <div class="metric-val"><span class="dot-coral"></span><span data-i18n="m3Val">30 分钟免费试</span></div>
+            <p class="metric-desc" data-i18n="m3Desc">先实测外网 5G 效果，满意再买断解锁</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Architecture & Core Value -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="archKicker">ARCHITECTURE · 就驻守在主机身旁</span>
+          <h2 class="section-title" data-i18n="archTitle">不折腾路由，不租云服务器。</h2>
+          <p class="section-sub" data-i18n="archSub">
+            RemoRelay 静静运行在主机所在的同一局域网内，将易受外网波动影响的原始流量重新封装为抗抖动加密通道。
+          </p>
+        </div>
+
+        <div class="glass-card arch-card">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <div class="arch-node-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2.5" width="12" height="19" rx="3"/>
+                  <line x1="12" y1="6.5" x2="12" y2="12.5"/>
+                </svg>
+              </div>
+              <h3 data-i18n="node1Title">家中的游戏主机</h3>
+              <p data-i18n="node1Desc">局域网满血输出原画与低延迟操控，支持休眠远程唤醒</p>
+            </div>
+
+            <div class="arch-link">
+              <div class="arch-line"></div>
+              <span class="arch-label" data-i18n="linkLan">局域网 &lt; 1ms</span>
+            </div>
+
+            <div class="arch-node hero-node">
+              <div class="arch-node-icon">
+                <img src="./assets/remorelay-icon-128.png" alt="RemoRelay" />
+              </div>
+              <h3>RemoRelay</h3>
+              <p data-i18n="node2Desc">家庭直连基站 · 自动 NAT 穿透、V3 加密封装与 RS-FEC 抗丢包</p>
+            </div>
+
+            <div class="arch-link">
+              <div class="arch-line wan"></div>
+              <span class="arch-label" data-i18n="linkWan">5G / 异地 Wi-Fi 加密直连</span>
+            </div>
+
+            <div class="arch-node">
+              <div class="arch-node-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="6" width="16" height="12" rx="2.5"/>
+                  <path d="M9 12h6"/>
+                  <circle cx="15.5" cy="12" r="0.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 data-i18n="node3Title">外出随身游玩设备</h3>
+              <p data-i18n="node3Desc">扫码绑定一次，出门切换基站直连即可开玩</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-3">
+          <div class="glass-card bento-card">
+            <div class="bento-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f1Title">零中转服务器，彻底私密</h3>
+            <p data-i18n="f1Desc">全部实时音视频与手柄按键数据只在你自己的设备之间加密点对点传输，没有月租流量费，也不经过任何第三方媒体服务器。</p>
+          </div>
+
+          <div class="glass-card bento-card">
+            <div class="bento-badge coral" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f2Title">5G / 弱网抗抖动优化</h3>
+            <p data-i18n="f2Desc">内置 V3 传输层与 RS-FEC 冗余纠错，地铁、高铁或异地酒店网络偶发丢包时可就地恢复画面，按键与游戏声音始终优先跟手。</p>
+          </div>
+
+          <div class="glass-card bento-card">
+            <div class="bento-badge ice" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f3Title">打开扫码即用，免配端口</h3>
+            <p data-i18n="f3Desc">自动处理局域网主机发现、IPv6 / UDP 打洞和远程休眠唤醒。不用进路由器配端口映射，也不需要背复杂地址。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Supported Hardware Categories -->
+    <section id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="platKicker">MULTI-PLATFORM · 全形态家庭硬件</span>
+          <h2 class="section-title" data-i18n="platTitle">家里现成的设备，就能当基站。</h2>
+          <p class="section-sub" data-i18n="platSub">点击下方任意形态，直接跳转到对应的安装包与一键部署指引。</p>
+        </div>
+
+        <div class="plat-overview">
+          <button class="glass-card plat-card" type="button" data-jump-plat="android">
+            <div class="plat-card-top">
+              <div class="plat-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                  <line x1="10" y1="18" x2="14" y2="18"/>
+                </svg>
+              </div>
+              <span class="plat-tag">APK v3.1.4</span>
+            </div>
+            <h3 data-i18n="pc1Title">Android 手机 / 电视盒子</h3>
+            <p data-i18n="pc1Desc">闲置旧安卓机插电常驻，或装在电视盒子上用遥控器一键开启。</p>
+            <span class="plat-card-go" data-i18n="pcGo">前往下载 →</span>
+          </button>
+
+          <button class="glass-card plat-card" type="button" data-jump-plat="windows">
+            <div class="plat-card-top">
+              <div class="plat-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="4" width="19" height="13" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <span class="plat-tag">x64 / ARM64</span>
+            </div>
+            <h3 data-i18n="pc2Title">Windows 电脑</h3>
+            <p data-i18n="pc2Desc">单文件绿色免安装，带系统托盘与局域网管理看板，双击即跑。</p>
+            <span class="plat-card-go" data-i18n="pcGo">前往下载 →</span>
+          </button>
+
+          <button class="glass-card plat-card" type="button" data-jump-plat="docker">
+            <div class="plat-card-top">
+              <div class="plat-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="6" rx="1.5"/>
+                  <rect x="3" y="14" width="18" height="6" rx="1.5"/>
+                  <circle cx="7" cy="7" r="0.8" fill="currentColor"/>
+                  <circle cx="7" cy="17" r="0.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="plat-tag">Docker / NAS</span>
+            </div>
+            <h3 data-i18n="pc3Title">群晖 · 飞牛 · 威联通 NAS</h3>
+            <p data-i18n="pc3Desc">极简 Scratch 静态镜像，24 小时零感值守，支持在线拉取与离线导入。</p>
+            <span class="plat-card-go" data-i18n="pcGo">前往部署 →</span>
+          </button>
+
+          <button class="glass-card plat-card" type="button" data-jump-plat="linux">
+            <div class="plat-card-top">
+              <div class="plat-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </div>
+              <span class="plat-tag">systemd / OpenWrt</span>
+            </div>
+            <h3 data-i18n="pc4Title">Linux · 树莓派 · 软路由</h3>
+            <p data-i18n="pc4Desc">纯静态单一二进制，一行命令自动安装守护进程并放行防火墙。</p>
+            <span class="plat-card-go" data-i18n="pcGo">前往部署 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Deployment Center -->
+    <section id="download">
+      <div class="container">
+        <span id="android" class="hash-anchor"></span>
+        <span id="windows" class="hash-anchor"></span>
+        <span id="docker" class="hash-anchor"></span>
+        <span id="linux" class="hash-anchor"></span>
+
+        <div class="section-head">
+          <span class="kicker" data-i18n="dlKicker">DOWNLOAD &amp; DEPLOY · 下载与部署中心</span>
+          <h2 class="section-title" data-i18n="dlTitle">选择你的家庭基站形态</h2>
+          <p class="section-sub" data-i18n="dlSub">
+            所有平台均内置 30 分钟累计免费试用（重启不重置），无需注册账号；建议先完整跑通外网 5G 串流再决定是否购买激活码。
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="基站平台选择">
+          <button id="tab-android" class="plat-tab" type="button" role="tab" aria-selected="true" data-plat-tab="android" data-i18n="tabAndroid">Android 手机 / 电视盒</button>
+          <button id="tab-windows" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="windows" data-i18n="tabWindows">Windows 电脑</button>
+          <button id="tab-docker" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="docker" data-i18n="tabDocker">Docker / NAS</button>
+          <button id="tab-linux" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="linux" data-i18n="tabLinux">Linux / 树莓派 / 软路由</button>
+        </div>
+
+        <!-- Panel 1: Android -->
+        <div id="panel-android" class="glass-card dl-panel" role="tabpanel" data-plat-panel="android">
+          <h3 class="dl-panel-title" data-i18n="andPanelTitle">RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）</h3>
+          <p class="dl-panel-sub" data-i18n="andPanelSub">单个安装包同时适配安卓手机、平板与 Android TV / 当贝 / 小米盒子 / 机顶盒，内置 16 KB 页对齐与电视遥控器焦点导航。</p>
+          <div class="plat-badges">
+            <span class="plat-badge">Android 7.0+</span>
+            <span class="plat-badge">ARM64 / ARMv7 / x86_64</span>
+            <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
+          </div>
+          <div class="dl-actions">
+            <a id="dlAndroidApkBtn" class="btn btn-primary" href="#" data-i18n="dlAndroidBtn">下载 Android 通用 APK（v3.1.4）</a>
+            <a id="buyAndroidBtn" class="btn btn-accent" href="#license" data-i18n="buyAndBtn">获取 Android 专用码 · ¥8</a>
+            <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">4 端通用码 · ¥18</a>
+          </div>
+          <div class="mini-steps">
+            <span class="mini-step"><span class="step-dot">1</span><span data-i18n="andS1">安装并允许前台通知</span></span>
+            <span class="mini-step"><span class="step-dot">2</span><span data-i18n="andS2">开启基站并用随身设备扫码配对</span></span>
+            <span class="mini-step"><span class="step-dot">3</span><span data-i18n="andS3">插电连 Wi-Fi 常驻家中使用</span></span>
+          </div>
+          <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="andFoldBgTitle">手机后台保活必看（小米 / 华为 / OPPO / vivo / 三星）</summary>
+              <div class="fold-body" data-i18n="andFoldBgBody">
+                建议用家里闲置安卓手机长期插电运行：在系统设置中开启「允许自启动」→ 将 RemoRelay 的电池优化设为「无限制」→ 在最近任务卡片右上角点击「锁定」，即可长期稳定维持 UDP 直连监听。
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="andFoldTvTitle">安卓电视 / 电视盒子安装与遥控器操作说明</summary>
+              <div class="fold-body" data-i18n="andFoldTvBody">
+                将下载好的 RemoRelay-android-universal.apk 拷入 U 盘或通过局域网传包工具安装到电视盒子。界面已适配电视方向键，打开后即可一键开启基站并直接扫描电视大屏二维码完成绑定。
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="foldHashSummary">文件安全校验（SHA-256）</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="hashAndroidText" class="hash-val">Android APK SHA-256: ...</span>
+                  <button id="copyAndroidHashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Panel 2: Windows -->
+        <div id="panel-windows" class="glass-card dl-panel" role="tabpanel" data-plat-panel="windows" hidden>
+          <h3 class="dl-panel-title" data-i18n="winTitle">RemoRelay Windows 家庭直连基站</h3>
+          <p class="dl-panel-sub" data-i18n="winSub">单文件绿色免安装，自带系统托盘与局域网 Web 看板，支持开机自启；先累计免费试用 30 分钟，满意再一码解锁。</p>
+          <div class="plat-badges">
+            <span class="plat-badge">Windows 10 / 11</span>
+            <span class="plat-badge" data-i18n="badgeGreenPortable">单文件绿色免安装</span>
+            <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
+          </div>
+          <div class="dl-actions">
+            <a id="dlAmd64Btn" class="btn btn-primary" href="#" data-i18n="dlWin64">下载 Windows 64 位（主流电脑）</a>
+            <a id="dlArm64Btn" class="btn btn-glass" href="#" data-i18n="dlWinArm">Windows ARM64</a>
+            <a id="buyWindowsBtn" class="btn btn-accent" href="#license" data-i18n="buyWinBtn">获取 Windows 专用码 · ¥8</a>
+          </div>
+          <div class="mini-steps">
+            <span class="mini-step"><span class="step-dot">1</span><span data-i18n="winS1">双击打开并允许防火墙放行</span></span>
+            <span class="mini-step"><span class="step-dot">2</span><span data-i18n="winS2">随身设备扫码绑定基站</span></span>
+            <span class="mini-step"><span class="step-dot">3</span><span data-i18n="winS3">出门切基站模式流畅开玩</span></span>
+          </div>
+          <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="foldSmartSummary">首次打开遇到 Windows SmartScreen 提示怎么办？</summary>
+              <div class="fold-body" data-i18n="foldSmartBody">
+                独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；可通过下方 SHA-256 核对文件完整性。
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="foldHashSummary">文件安全校验（SHA-256）</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="hashAmd64Text" class="hash-val">Windows 64 位 (x64): ...</span>
+                  <button id="copyAmd64HashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+                <div class="hash-line">
+                  <span id="hashArm64Text" class="hash-val">Windows ARM64: ...</span>
+                  <button id="copyArm64HashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+                <div class="hash-line">
+                  <span class="hash-val">certutil -hashfile RemoRelay-windows-amd64.exe SHA256</span>
+                  <button id="copyVerifyCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Panel 3: Docker / NAS -->
+        <div id="panel-docker" class="glass-card dl-panel" role="tabpanel" data-plat-panel="docker" hidden>
+          <h3 class="dl-panel-title" data-i18n="dockerPanelTitle">Docker / NAS 家庭直连基站（群晖 · 威联通 · 绿联 · 极空间 · 飞牛）</h3>
+          <p class="dl-panel-sub" data-i18n="dockerPanelSub">极简 Scratch 静态镜像，24 小时超低功耗守护主机。部署完成后在局域网浏览器访问 http://NAS_IP:49296 即可扫码绑定与输入激活码。</p>
+          <div class="plat-badges">
+            <span class="plat-badge">amd64 / arm64 / armv7</span>
+            <span class="plat-badge">network_mode: host</span>
+            <span class="plat-badge" data-i18n="badgeWebUIPort">局域网看板 :49296</span>
+          </div>
+
+          <div class="dl-actions">
+            <a id="buyDockerBtn" class="btn btn-accent" href="#license" data-i18n="buyLinBtn">获取 Linux / NAS 专用码 · ¥8</a>
+            <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">4 端通用码 · ¥18</a>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span data-i18n="dockerComposeTitle">docker-compose.yml（推荐，支持填写 REMORELAY_LICENSE 自动激活）</span>
+              <button id="copyComposeBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre id="dockerComposeCode">services:
+  remorelay:
+    image: api.cyy1688.cn/remostation/remorelay:latest
+    container_name: remorelay
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./remorelay-data:/data
+    environment:
+      - REMORELAY_PLATFORM=nas
+      # - REMORELAY_LICENSE=REMO-你的激活码</pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span data-i18n="dockerRunCnTitle">国内镜像极速启动（docker run）</span>
+              <button id="copyDockerCnBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre id="dockerRunCnCode">docker run -d --name remorelay --network host --restart unless-stopped -v /volume1/docker/remorelay:/data api.cyy1688.cn/remostation/remorelay:latest</pre>
+          </div>
+
+          <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="dockerFoldGlobalTitle">镜像拉取地址 &amp; 离线导入包（群晖 / 飞牛图形界面导入）</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="dockerGlobalImageText" class="hash-val">api.cyy1688.cn/remostation/remorelay:latest</span>
+                  <button id="copyDockerGlobalBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+                <p style="margin: 10px 0 12px;" data-i18n="dockerOfflineHint">
+                  也可直接下载离线镜像包在群晖 Container Manager / 飞牛 Docker「映像 → 从文件导入」，或执行：docker load -i remorelay-docker-amd64.tar.gz
+                </p>
+                <div class="dl-actions" style="margin-bottom: 0;">
+                  <a id="dlDockerAmd64Btn" class="btn btn-glass" href="#" data-i18n="dlDockerAmd64Btn">离线镜像包 x86_64 (.tar.gz)</a>
+                  <a id="dlDockerArm64Btn" class="btn btn-glass" href="#" data-i18n="dlDockerArm64Btn">离线镜像包 ARM64 (.tar.gz)</a>
+                </div>
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="dockerFoldTipsTitle">NAS 部署注意事项（必读）</summary>
+              <div class="fold-body" data-i18n="dockerFoldTipsBody">
+                必须选择 host（与宿主机共享网络）模式，否则容器无法收到局域网主机唤醒广播与公网 IPv6；群晖 / 飞牛若开启系统防火墙，请放行 UDP 49295 与局域网 TCP 49296。
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Panel 4: Linux / OpenWrt -->
+        <div id="panel-linux" class="glass-card dl-panel" role="tabpanel" data-plat-panel="linux" hidden>
+          <h3 class="dl-panel-title" data-i18n="linuxPanelTitle">Linux · 树莓派 · Armbian / 斐讯 N1 · OpenWrt 软路由</h3>
+          <p class="dl-panel-sub" data-i18n="linuxPanelSub">纯静态单一二进制文件，无需运行时依赖。一键脚本自动识别架构、配置 systemd 开机自启并开启局域网看板 :49296。</p>
+          <div class="plat-badges">
+            <span class="plat-badge">x86_64 / ARM64 / ARMv7</span>
+            <span class="plat-badge">systemd / procd</span>
+            <span class="plat-badge" data-i18n="badgeWebUIPort">局域网看板 :49296</span>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span data-i18n="linuxOneLinerTitle">Ubuntu / Debian / 树莓派 / Armbian 一键安装</span>
+              <button id="copyLinuxCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre id="linuxOneLinerCode">curl -fsSL ./install-linux.sh | sudo bash</pre>
+          </div>
+
+          <div class="dl-actions">
+            <a id="dlLinuxAmd64Btn" class="btn btn-primary" href="#" data-i18n="dlLin64">Linux x86_64</a>
+            <a id="dlLinuxArm64Btn" class="btn btn-glass" href="#" data-i18n="dlLinArm64">ARM64（树莓派 / N1）</a>
+            <a id="dlLinuxArmv7Btn" class="btn btn-glass" href="#" data-i18n="dlLinArmv7">ARMv7（32 位盒子）</a>
+            <a id="buyLinuxBtn" class="btn btn-accent" href="#license" data-i18n="buyLinBtn">获取 Linux / NAS 专用码 · ¥8</a>
+          </div>
+
+          <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="linuxFoldOpenWrtTitle">OpenWrt / iStoreOS 软路由一键安装</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="openwrtCmdText" class="hash-val">wget -qO- ./install-openwrt.sh | sh</span>
+                  <button id="copyOpenWrtCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="foldHashSummary">文件安全校验（SHA-256）</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="hashLinAmd64Text" class="hash-val">linux-amd64: ...</span>
+                  <button id="copyLinAmd64HashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+                <div class="hash-line">
+                  <span id="hashLinArm64Text" class="hash-val">linux-arm64: ...</span>
+                  <button id="copyLinArm64HashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+                <div class="hash-line">
+                  <span id="hashLinArmv7Text" class="hash-val">linux-armv7: ...</span>
+                  <button id="copyLinArmv7HashBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- License / Pricing -->
+    <section id="license">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="licKicker">ONE-TIME LICENSE · 一次买断，没有订阅</span>
+          <h2 class="section-title" data-i18n="licTitle">先免费试用 30 分钟，满意再解锁。</h2>
+          <p class="section-sub" data-i18n="licSub">单平台按需购买，或一码通吃全部 4 类家庭基站设备。首次联网签发本机证书，日常断网可用。</p>
+        </div>
+
+        <div class="license-grid">
+          <div class="glass-card price-card">
+            <span class="price-badge" data-i18n="p1Badge">单平台专用</span>
+            <h3 class="price-title" data-i18n="p1Title">单平台基站授权码</h3>
+            <div class="price-num"><span id="singlePriceVal" style="font-size:inherit;color:inherit;margin:0;font-family:var(--mono);font-weight:750;">¥8</span><span data-i18n="onceLabel">/ 永久买断</span></div>
+            <p class="price-desc" data-i18n="p1Desc">仅限所选单一平台激活，不可跨平台混用，适合只固定用某一台设备常驻挂机的用户。</p>
+            <ul class="price-list">
+              <li data-i18n="p1L1">支持最多同时绑定 5 台同平台基站设备</li>
+              <li data-i18n="p1L2">支持软件内一键解绑、换机重绑</li>
+              <li data-i18n="p1L3">离线设备证书，日常断网稳定运行</li>
+            </ul>
+            <div class="price-actions">
+              <a id="buyAndCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyAndCard">获取 Android / 电视盒专用码 · ¥8</a>
+              <a id="buyWinCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyWinCard">获取 Windows 专用码 · ¥8</a>
+              <a id="buyLinCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyLinCard">获取 Linux / Docker NAS 专用码 · ¥8</a>
+            </div>
+          </div>
+
+          <div class="glass-card price-card featured">
+            <span class="price-badge" data-i18n="p2Badge">全形态推荐</span>
+            <h3 class="price-title" data-i18n="p2Title">多平台基站通用码</h3>
+            <div class="price-num"><span id="uniPriceVal" style="font-size:inherit;color:inherit;margin:0;font-family:var(--mono);font-weight:750;">¥18</span><span data-i18n="onceLabel">/ 永久买断</span></div>
+            <p class="price-desc" data-i18n="p2Desc">一码通吃 Android 手机/电视盒子、Windows、Docker NAS、Linux / 树莓派 / 软路由，换硬件无需重买。</p>
+            <ul class="price-list">
+              <li data-i18n="p2L1">全部 4 类家庭基站平台任意跨平台混用</li>
+              <li data-i18n="p2L2">支持最多同时绑定 5 台基站设备，一键解绑换机</li>
+              <li data-i18n="p2L3">含后续 V3 协议与抗弱网核心免费升级</li>
+              <li data-i18n="p2L4">离线设备证书，无月租、无流量限制</li>
+            </ul>
+            <div class="price-actions">
+              <a id="purchaseBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyUniBtn">获取多平台基站通用码 · ¥18</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="license-note">
+          <div data-i18n="licScopeNote">
+            <strong>授权范围说明：</strong>以上授权码仅用于家里挂机的独立家庭直连基站软件（RemoRelay），不含远程游玩客户端。所有基站安装后即享 30 分钟累计免费试用，确认网络环境流畅后再购买。
+          </div>
+          <div data-i18n="licLegacyNote">
+            <strong>老用户免费升级：</strong>此前已购买 ¥8 Windows 旧版离线长码的用户，已自动免费升级为全平台通用——直接在 Android、Docker NAS 或 Linux 基站中粘贴原码即可激活，无需补差价。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">FAQ</span>
+          <h2 class="section-title" data-i18n="faqTitle">常见问题</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="clean-fold">
+            <summary data-i18n="q1">家里没有公网 IPv4，或者不想折腾路由器端口映射能用吗？</summary>
+            <div class="fold-body" data-i18n="a1">可以。RemoRelay 内置 IPv6 直连与 UDP NAT 穿透机制，大多数家庭宽带无需手动配置路由器即可直接打通；支持先用内置 30 分钟免费试用实测你的宽带和 5G 环境。</div>
+          </details>
+          <details class="clean-fold">
+            <summary data-i18n="q2">30 分钟免费试用是怎么计时的？重启会清零吗？</summary>
+            <div class="fold-body" data-i18n="a2">仅在实际外网转发流量的时长里累计扣减，闲置挂机不扣时间；关闭重启不会重置，足够把家里基站部署、扫码配对和出门 5G 实战完整验证一遍。</div>
+          </details>
+          <details class="clean-fold">
+            <summary data-i18n="q3">换了新 NAS、新电脑或重装系统后，激活码怎么迁移？</summary>
+            <div class="fold-body" data-i18n="a3">单码最多同时绑定 5 台设备。旧设备在线时点一下「移除授权」即可释放槽位；若旧设备已损毁或重装，发邮件带上订单或激活码即可协助清理槽位。</div>
+          </details>
+          <details class="clean-fold">
+            <summary data-i18n="q4">我的游戏画面、手柄操作或主机账号会经过开发者服务器吗？</summary>
+            <div class="fold-body" data-i18n="a4">不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <a class="brand" href="#top">
+            <img class="brand-icon" src="./assets/remorelay-icon-128.png" alt="RemoRelay" />
+            <span>RemoRelay</span>
+          </a>
+          <div class="footer-links">
+            <a href="#download" data-i18n="navDownload">下载部署</a>
+            <a href="#license" data-i18n="navLicense">授权方案</a>
+            <a href="./privacy.html" data-i18n="navPrivacy">隐私说明</a>
+            <a id="supportEmailLink" href="mailto:578853210@qq.com">578853210@qq.com</a>
+          </div>
+        </div>
+        <p class="footer-legal" data-i18n="footerLegal">
+          © 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / Docker NAS / Linux）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    // 下载与校验配置（与 tools/release_inspector.py website-hashes 保持字段兼容）
+    const CONFIG = {
+      ASSET_BASE_URL: "https://dl.cyy1688.cn/remostation",
+      ANDROID_APK_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-android-universal.apk",
+      ANDROID_APK_SHA256: "194bcda9bd4830fb199af41862fc87d5e43a9a47edac323faa61cdde846831c9",
+      WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
+      WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
+      AMD64_SHA256: "d888773c90d29eca3191fc7a15bf9aaf787135d9969cdcc962077a36344c71b1",
+      ARM64_SHA256: "aab35ff66ebb52c71f57c417a5415e3ae4f59d40b7b46c15582146d4066a6dc8",
+      LINUX_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-amd64",
+      LINUX_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-arm64",
+      LINUX_ARMV7_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-armv7",
+      LINUX_AMD64_SHA256: "d96c4ff759a3da21768956e13de14df9d33ddb360d197bb1d113ce8e05a8794c",
+      LINUX_ARM64_SHA256: "802a974468d6a277b7fb2d29ab04838e1fdef28517de75c450888cf3e08bbf1a",
+      LINUX_ARMV7_SHA256: "6e31fe8ce1d32cf4d351251db6223a47cd30a2b0924c4e7a3d850aee1e213644",
+      DOCKER_IMAGE_CN: "api.cyy1688.cn/remostation/remorelay:latest",
+      DOCKER_IMAGE_GLOBAL: "api.cyy1688.cn/remostation/remorelay:latest",
+      DOCKER_TAR_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-docker-amd64.tar.gz",
+      DOCKER_TAR_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-docker-arm64.tar.gz",
+      SINGLE_PRICE_ZH: "¥8",
+      SINGLE_PRICE_EN: "$1.99",
+      UNIVERSAL_PRICE_ZH: "¥18",
+      UNIVERSAL_PRICE_EN: "$2.99",
+      PURCHASE_URL: "https://afdian.com/item/1535ac26f21611f1a20c52540083324c",
+      PURCHASE_URL_WINDOWS: "https://afdian.com/item/29bc1dceef2311f1853c525400c8052f",
+      PURCHASE_URL_ANDROID: "https://afdian.com/item/9395c21ef21511f1b84f52540083324c",
+      PURCHASE_URL_LINUX: "https://afdian.com/item/f688ebb2f21511f193dc525400c8052f",
+      SUPPORT_EMAIL_ZH: "578853210@qq.com",
+      SUPPORT_EMAIL_EN: "svensuperman@outlook.com"
+    };
+
+    const PLATFORMS = ["android", "windows", "docker", "linux"];
+
+    const I18N = {
+      "zh-CN": {
+        pageTitle: "RemoRelay · 独立家庭直连基站",
+        brandTag: "家庭直连基站",
+        navArch: "工作原理",
+        navPlats: "支持设备",
+        navDownload: "下载部署",
+        navLicense: "授权方案",
+        navPrivacy: "隐私说明",
+        navCta: "获取基站",
+        heroPill: "V3 加密直连协议 · RS-FEC 弱网抗丢包",
+        heroTitle: "把家，变成你的私人基站。",
+        heroSub: "放在主机身旁的轻量守护基站。用家里闲置的安卓手机、电视盒子、Windows 电脑、NAS 或软路由，免配路由器、零云端中转，出门 5G 也能低延迟稳连家里的主机。",
+        heroBtnDl: "选择平台下载部署",
+        heroBtnLic: "查看一次性买断授权",
+        m1Desc: "弱网实时前向纠错，操控优先不花屏",
+        m2Val: "0 云端中转",
+        m2Desc: "端到端加密直连，音视频与凭据不出家门",
+        m3Val: "30 分钟免费试",
+        m3Desc: "先实测外网 5G 效果，满意再买断解锁",
+        archKicker: "ARCHITECTURE · 就驻守在主机身旁",
+        archTitle: "不折腾路由，不租云服务器。",
+        archSub: "RemoRelay 静静运行在主机所在的同一局域网内，将易受外网波动影响的原始流量重新封装为抗抖动加密通道。",
+        node1Title: "家中的游戏主机",
+        node1Desc: "局域网满血输出原画与低延迟操控，支持休眠远程唤醒",
+        linkLan: "局域网 < 1ms",
+        node2Desc: "家庭直连基站 · 自动 NAT 穿透、V3 加密封装与 RS-FEC 抗丢包",
+        linkWan: "5G / 异地 Wi-Fi 加密直连",
+        node3Title: "外出随身游玩设备",
+        node3Desc: "扫码绑定一次，出门切换基站直连即可开玩",
+        f1Title: "零中转服务器，彻底私密",
+        f1Desc: "全部实时音视频与手柄按键数据只在你自己的设备之间加密点对点传输，没有月租流量费，也不经过任何第三方媒体服务器。",
+        f2Title: "5G / 弱网抗抖动优化",
+        f2Desc: "内置 V3 传输层与 RS-FEC 冗余纠错，地铁、高铁或异地酒店网络偶发丢包时可就地恢复画面，按键与游戏声音始终优先跟手。",
+        f3Title: "打开扫码即用，免配端口",
+        f3Desc: "自动处理局域网主机发现、IPv6 / UDP 打洞和远程休眠唤醒。不用进路由器配端口映射，也不需要背复杂地址。",
+        platKicker: "MULTI-PLATFORM · 全形态家庭硬件",
+        platTitle: "家里现成的设备，就能当基站。",
+        platSub: "点击下方任意形态，直接跳转到对应的安装包与一键部署指引。",
+        pc1Title: "Android 手机 / 电视盒子",
+        pc1Desc: "闲置旧安卓机插电常驻，或装在电视盒子上用遥控器一键开启。",
+        pc2Title: "Windows 电脑",
+        pc2Desc: "单文件绿色免安装，带系统托盘与局域网管理看板，双击即跑。",
+        pc3Title: "群晖 · 飞牛 · 威联通 NAS",
+        pc3Desc: "极简 Scratch 静态镜像，24 小时零感值守，支持在线拉取与离线导入。",
+        pc4Title: "Linux · 树莓派 · 软路由",
+        pc4Desc: "纯静态单一二进制，一行命令自动安装守护进程并放行防火墙。",
+        pcGo: "前往下载 →",
+        dlKicker: "DOWNLOAD & DEPLOY · 下载与部署中心",
+        dlTitle: "选择你的家庭基站形态",
+        dlSub: "所有平台均内置 30 分钟累计免费试用（重启不重置），无需注册账号；建议先完整跑通外网 5G 串流再决定是否购买激活码。",
+        tabAndroid: "Android 手机 / 电视盒",
+        tabWindows: "Windows 电脑",
+        tabDocker: "Docker / NAS",
+        tabLinux: "Linux / 树莓派 / 软路由",
+        badgeTrial30: "30 分钟累计免费试用",
+        badgeGreenPortable: "单文件绿色免安装",
+        badgeWebUIPort: "局域网看板 :49296",
+        andPanelTitle: "RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）",
+        andPanelSub: "单个安装包同时适配安卓手机、平板与 Android TV / 当贝 / 小米盒子 / 机顶盒，内置 16 KB 页对齐与电视遥控器焦点导航。",
+        dlAndroidBtn: "下载 Android 通用 APK（v3.1.4）",
+        buyAndBtn: "获取 Android 专用码 · ¥8",
+        goUniversalBtn: "4 端通用码 · ¥18",
+        andS1: "安装并允许前台通知",
+        andS2: "开启基站并用随身设备扫码配对",
+        andS3: "插电连 Wi-Fi 常驻家中使用",
+        andFoldBgTitle: "手机后台保活必看（小米 / 华为 / OPPO / vivo / 三星）",
+        andFoldBgBody: "建议用家里闲置安卓手机长期插电运行：在系统设置中开启「允许自启动」→ 将 RemoRelay 的电池优化设为「无限制」→ 在最近任务卡片右上角点击「锁定」，即可长期稳定维持 UDP 直连监听。",
+        andFoldTvTitle: "安卓电视 / 电视盒子安装与遥控器操作说明",
+        andFoldTvBody: "将下载好的 RemoRelay-android-universal.apk 拷入 U 盘或通过局域网传包工具安装到电视盒子。界面已适配电视方向键，打开后即可一键开启基站并直接扫描电视大屏二维码完成绑定。",
+        winTitle: "RemoRelay Windows 家庭直连基站",
+        winSub: "单文件绿色免安装，自带系统托盘与局域网 Web 看板，支持开机自启；先累计免费试用 30 分钟，满意再一码解锁。",
+        dlWin64: "下载 Windows 64 位（主流电脑）",
+        dlWinArm: "Windows ARM64",
+        buyWinBtn: "获取 Windows 专用码 · ¥8",
+        winS1: "双击打开并允许防火墙放行",
+        winS2: "随身设备扫码绑定基站",
+        winS3: "出门切基站模式流畅开玩",
+        foldSmartSummary: "首次打开遇到 Windows SmartScreen 提示怎么办？",
+        foldSmartBody: "独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；可通过下方 SHA-256 核对文件完整性。",
+        dockerPanelTitle: "Docker / NAS 家庭直连基站（群晖 · 威联通 · 绿联 · 极空间 · 飞牛）",
+        dockerPanelSub: "极简 Scratch 静态镜像，24 小时超低功耗守护主机。部署完成后在局域网浏览器访问 http://NAS_IP:49296 即可扫码绑定与输入激活码。",
+        buyLinBtn: "获取 Linux / NAS 专用码 · ¥8",
+        dockerComposeTitle: "docker-compose.yml（推荐，支持填写 REMORELAY_LICENSE 自动激活）",
+        dockerRunCnTitle: "国内镜像极速启动（docker run）",
+        dockerFoldGlobalTitle: "镜像拉取地址 & 离线导入包（群晖 / 飞牛图形界面导入）",
+        dockerOfflineHint: "也可直接下载离线镜像包在群晖 Container Manager / 飞牛 Docker「映像 → 从文件导入」，或执行：docker load -i remorelay-docker-amd64.tar.gz",
+        dlDockerAmd64Btn: "离线镜像包 x86_64 (.tar.gz)",
+        dlDockerArm64Btn: "离线镜像包 ARM64 (.tar.gz)",
+        dockerFoldTipsTitle: "NAS 部署注意事项（必读）",
+        dockerFoldTipsBody: "必须选择 host（与宿主机共享网络）模式，否则容器无法收到局域网主机唤醒广播与公网 IPv6；群晖 / 飞牛若开启系统防火墙，请放行 UDP 49295 与局域网 TCP 49296。",
+        linuxPanelTitle: "Linux · 树莓派 · Armbian / 斐讯 N1 · OpenWrt 软路由",
+        linuxPanelSub: "纯静态单一二进制文件，无需运行时依赖。一键脚本自动识别架构、配置 systemd 开机自启并开启局域网看板 :49296。",
+        linuxOneLinerTitle: "Ubuntu / Debian / 树莓派 / Armbian 一键安装",
+        dlLin64: "Linux x86_64",
+        dlLinArm64: "ARM64（树莓派 / N1）",
+        dlLinArmv7: "ARMv7（32 位盒子）",
+        linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS 软路由一键安装",
+        foldHashSummary: "文件安全校验（SHA-256）",
+        copyBtn: "复制",
+        copiedToast: "已复制到剪贴板",
+        licKicker: "ONE-TIME LICENSE · 一次买断，没有订阅",
+        licTitle: "先免费试用 30 分钟，满意再解锁。",
+        licSub: "单平台按需购买，或一码通吃全部 4 类家庭基站设备。首次联网签发本机证书，日常断网可用。",
+        p1Badge: "单平台专用",
+        p1Title: "单平台基站授权码",
+        onceLabel: "/ 永久买断",
+        p1Desc: "仅限所选单一平台激活，不可跨平台混用，适合只固定用某一台设备常驻挂机的用户。",
+        p1L1: "支持最多同时绑定 5 台同平台基站设备",
+        p1L2: "支持软件内一键解绑、换机重绑",
+        p1L3: "离线设备证书，日常断网稳定运行",
+        buyAndCard: "获取 Android / 电视盒专用码 · ¥8",
+        buyWinCard: "获取 Windows 专用码 · ¥8",
+        buyLinCard: "获取 Linux / Docker NAS 专用码 · ¥8",
+        p2Badge: "全形态推荐",
+        p2Title: "多平台基站通用码",
+        p2Desc: "一码通吃 Android 手机/电视盒子、Windows、Docker NAS、Linux / 树莓派 / 软路由，换硬件无需重买。",
+        p2L1: "全部 4 类家庭基站平台任意跨平台混用",
+        p2L2: "支持最多同时绑定 5 台基站设备，一键解绑换机",
+        p2L3: "含后续 V3 协议与抗弱网核心免费升级",
+        p2L4: "离线设备证书，无月租、无流量限制",
+        buyUniBtn: "获取多平台基站通用码 · ¥18",
+        licScopeNote: "<strong>授权范围说明：</strong>以上授权码仅用于家里挂机的独立家庭直连基站软件（RemoRelay），不含远程游玩客户端。所有基站安装后即享 30 分钟累计免费试用，确认网络环境流畅后再购买。",
+        licLegacyNote: "<strong>老用户免费升级：</strong>此前已购买 ¥8 Windows 旧版离线长码的用户，已自动免费升级为全平台通用——直接在 Android、Docker NAS 或 Linux 基站中粘贴原码即可激活，无需补差价。",
+        faqTitle: "常见问题",
+        q1: "家里没有公网 IPv4，或者不想折腾路由器端口映射能用吗？",
+        a1: "可以。RemoRelay 内置 IPv6 直连与 UDP NAT 穿透机制，大多数家庭宽带无需手动配置路由器即可直接打通；支持先用内置 30 分钟免费试用实测你的宽带和 5G 环境。",
+        q2: "30 分钟免费试用是怎么计时的？重启会清零吗？",
+        a2: "仅在实际外网转发流量的时长里累计扣减，闲置挂机不扣时间；关闭重启不会重置，足够把家里基站部署、扫码配对和出门 5G 实战完整验证一遍。",
+        q3: "换了新 NAS、新电脑或重装系统后，激活码怎么迁移？",
+        a3: "单码最多同时绑定 5 台设备。旧设备在线时点一下「移除授权」即可释放槽位；若旧设备已损毁或重装，发邮件带上订单或激活码即可协助清理槽位。",
+        q4: "我的游戏画面、手柄操作或主机账号会经过开发者服务器吗？",
+        a4: "不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。",
+        footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / Docker NAS / Linux）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
+      },
+      "en-US": {
+        pageTitle: "RemoRelay · Private Home Direct Base Station",
+        brandTag: "Home Base Station",
+        navArch: "How It Works",
+        navPlats: "Hardware",
+        navDownload: "Downloads",
+        navLicense: "Licensing",
+        navPrivacy: "Privacy",
+        navCta: "Download",
+        heroPill: "V3 Encrypted Transport · RS-FEC Packet Recovery",
+        heroTitle: "Turn Your Home Into a Private Relay.",
+        heroSub: "A lightweight base station sitting right beside your console. Run it on a spare Android phone, TV box, Windows PC, NAS, or Linux router — zero router port-forwarding, zero cloud relay servers, smooth over 5G.",
+        heroBtnDl: "Choose Platform & Deploy",
+        heroBtnLic: "View One-Time License",
+        m1Desc: "Forward error correction keeps controls crisp on 5G",
+        m2Val: "0 Cloud Relays",
+        m2Desc: "End-to-end encrypted direct tunnel; media stays private",
+        m3Val: "30-Min Free Trial",
+        m3Desc: "Test your real 5G network first, unlock only if happy",
+        archKicker: "ARCHITECTURE · RIGHT BESIDE YOUR CONSOLE",
+        archTitle: "No Port Forwarding. No Cloud Rent.",
+        archSub: "RemoRelay guards your console on your home LAN and wraps raw traffic into a resilient, encrypted tunnel built for cellular networks.",
+        node1Title: "Your Home Console",
+        node1Desc: "Full LAN video quality & instant wake from Rest Mode",
+        linkLan: "Home LAN < 1ms",
+        node2Desc: "Home Base Station · Auto NAT traversal, V3 encryption & RS-FEC",
+        linkWan: "5G / Remote Wi-Fi Direct",
+        node3Title: "Your Mobile Play Device",
+        node3Desc: "Scan QR once, switch to Base Station away from home",
+        f1Title: "Zero Relay Servers, Total Privacy",
+        f1Desc: "All video, audio, and controller input travel strictly end-to-end encrypted between your own devices — no third-party media servers and no monthly bandwidth fees.",
+        f2Title: "Built for 5G & Weak Networks",
+        f2Desc: "V3 transport with RS-FEC recovers dropped packets on the fly in subways, trains, or hotel Wi-Fi while prioritizing controller input and audio.",
+        f3Title: "Scan QR & Go, Zero Router Tweaks",
+        f3Desc: "Handles LAN console discovery, IPv6 / UDP hole-punching, and remote wake automatically without editing router rules or memorizing IPs.",
+        platKicker: "MULTI-PLATFORM · USE WHAT YOU ALREADY OWN",
+        platTitle: "Any Spare Home Device Works.",
+        platSub: "Select any hardware below to jump straight to its installer and setup guide.",
+        pc1Title: "Android Phone / TV Box",
+        pc1Desc: "Keep a spare Android phone plugged in, or run on an Android TV box with D-Pad support.",
+        pc2Title: "Windows PC",
+        pc2Desc: "Single portable executable with system tray and local web dashboard.",
+        pc3Title: "Docker / NAS",
+        pc3Desc: "Minimal Scratch image for Synology, QNAP, UGREEN, and fnOS; 24/7 ultra-low power.",
+        pc4Title: "Linux · Raspberry Pi · OpenWrt",
+        pc4Desc: "Static single binary with one-line systemd / procd setup and auto firewall rules.",
+        pcGo: "Deploy →",
+        dlKicker: "DOWNLOAD & DEPLOY",
+        dlTitle: "Choose Your Base Station Platform",
+        dlSub: "Every build includes a cumulative 30-minute free trial (persists across restarts) with no account required. Verify your 5G connection before purchasing a key.",
+        tabAndroid: "Android / TV Box",
+        tabWindows: "Windows",
+        tabDocker: "Docker / NAS",
+        tabLinux: "Linux / Pi / OpenWrt",
+        badgeTrial30: "30-Min Cumulative Trial",
+        badgeGreenPortable: "Single Portable EXE",
+        badgeWebUIPort: "LAN Web UI :49296",
+        andPanelTitle: "RemoRelay for Android (Phone · Tablet · TV Box)",
+        andPanelSub: "One universal APK supporting Android phones, tablets, and Android TV boxes with 16 KB page alignment and D-Pad remote navigation.",
+        dlAndroidBtn: "Download Universal APK (v3.1.4)",
+        buyAndBtn: "Android Key · $1.99",
+        goUniversalBtn: "Universal Key · $2.99",
+        andS1: "Install & allow foreground notification",
+        andS2: "Start station & scan QR to pair",
+        andS3: "Keep plugged in on home Wi-Fi",
+        andFoldBgTitle: "Background Keep-Alive Tips (Xiaomi / Huawei / OPPO / vivo / Samsung)",
+        andFoldBgBody: "For 24/7 stability on a spare Android phone: enable Auto-Start, set battery optimization for RemoRelay to Unrestricted, and lock its card in Recent Apps.",
+        andFoldTvTitle: "Android TV / TV Box Installation & Remote Tips",
+        andFoldTvBody: "Copy RemoRelay-android-universal.apk via USB drive or LAN transfer onto your TV box. The UI is fully navigable with a standard D-Pad remote and displays a large pairing QR code.",
+        winTitle: "RemoRelay for Windows",
+        winSub: "Single portable executable with system tray, auto-start, and local web dashboard. Includes a 30-minute cumulative free trial.",
+        dlWin64: "Download Windows x64",
+        dlWinArm: "Windows ARM64",
+        buyWinBtn: "Windows Key · $1.99",
+        winS1: "Launch & allow firewall access",
+        winS2: "Scan QR code to bind station",
+        winS3: "Connect via Base Station away from home",
+        foldSmartSummary: "Windows SmartScreen warning on first launch?",
+        foldSmartBody: "As an indie binary without an EV code-signing certificate, Windows may show a SmartScreen prompt on first run. Click 'More info' → 'Run anyway', and verify the SHA-256 checksum below if desired.",
+        dockerPanelTitle: "Docker / NAS Base Station (Synology · QNAP · UGREEN · fnOS)",
+        dockerPanelSub: "Minimal Scratch static image for 24/7 low-power standby. Open http://NAS_IP:49296 on your LAN after deployment to scan QR and enter your license key.",
+        buyLinBtn: "Linux / NAS Key · $1.99",
+        dockerComposeTitle: "docker-compose.yml (Recommended; supports REMORELAY_LICENSE)",
+        dockerRunCnTitle: "Quick Start (docker run)",
+        dockerFoldGlobalTitle: "Image Pull Address & Offline Tarballs",
+        dockerOfflineHint: "You can also download an offline image tarball and import it via Synology Container Manager / fnOS Docker, or run: docker load -i remorelay-docker-amd64.tar.gz",
+        dlDockerAmd64Btn: "Offline Tarball x86_64 (.tar.gz)",
+        dlDockerArm64Btn: "Offline Tarball ARM64 (.tar.gz)",
+        dockerFoldTipsTitle: "Important NAS Networking Notes",
+        dockerFoldTipsBody: "You MUST use network_mode: host so the container can receive LAN console discovery broadcasts and host IPv6. If your NAS firewall is enabled, allow UDP 49295 and LAN TCP 49296.",
+        linuxPanelTitle: "Linux · Raspberry Pi · Armbian / N1 · OpenWrt",
+        linuxPanelSub: "Static single binary with zero runtime dependencies. One-line script detects CPU architecture, installs a systemd service, and serves the LAN dashboard on :49296.",
+        linuxOneLinerTitle: "Ubuntu / Debian / Raspberry Pi / Armbian One-Line Install",
+        dlLin64: "Linux x86_64",
+        dlLinArm64: "ARM64 (Pi / N1)",
+        dlLinArmv7: "ARMv7 (32-bit)",
+        linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS One-Line Install",
+        foldHashSummary: "File Verification (SHA-256)",
+        copyBtn: "Copy",
+        copiedToast: "Copied to clipboard",
+        licKicker: "ONE-TIME LICENSE · NO SUBSCRIPTIONS",
+        licTitle: "Try Free for 30 Minutes. Unlock Once.",
+        licSub: "Pick a single-platform key or unlock all 4 base station platforms with one universal key. Offline device certificate after first activation.",
+        p1Badge: "Single Platform",
+        p1Title: "Single-Platform Key",
+        onceLabel: "/ one-time",
+        p1Desc: "Valid for the selected platform only (non-cross-platform). Ideal if you always run RemoRelay on one hardware type.",
+        p1L1: "Bind up to 5 base stations on the chosen platform",
+        p1L2: "One-click self-service unbind & device migration",
+        p1L3: "Offline device certificate works without internet checks",
+        buyAndCard: "Android / TV Box Key · $1.99",
+        buyWinCard: "Windows Key · $1.99",
+        buyLinCard: "Linux / Docker NAS Key · $1.99",
+        p2Badge: "Best Value",
+        p2Title: "All-Platform Universal Key",
+        p2Desc: "One key unlocks Android phones/TV boxes, Windows, Docker NAS, and Linux / Raspberry Pi / OpenWrt — switch hardware anytime.",
+        p2L1: "Mix & match across all 4 base station platforms",
+        p2L2: "Bind up to 5 base stations with one-click unbind",
+        p2L3: "Includes future V3 protocol & reliability updates",
+        p2L4: "Offline device certificate; no subscriptions or caps",
+        buyUniBtn: "Get All-Platform Universal Key · $2.99",
+        licScopeNote: "<strong>License Scope:</strong> These keys activate the standalone home base station software (RemoRelay) only and do not include any remote-play client app. Every platform includes a 30-minute cumulative free trial.",
+        licLegacyNote: "<strong>Free Upgrade for Early Supporters:</strong> Existing legacy Windows offline long-key holders are automatically upgraded to All-Platform Universal — paste your original key directly into Android, Docker NAS, or Linux with zero extra charge.",
+        faqTitle: "Frequently Asked Questions",
+        q1: "Does it work without a public IPv4 address or manual port forwarding?",
+        a1: "Yes. RemoRelay uses native IPv6 and UDP NAT hole-punching so most home networks connect without touching router settings. Use the built-in 30-minute trial to test your exact network first.",
+        q2: "How is the 30-minute free trial counted?",
+        a2: "Only active remote relay streaming time is counted — idle standby consumes zero minutes. Restarting does not reset your remaining trial time.",
+        q3: "How do I move my license to a new NAS or PC?",
+        a3: "Each key supports up to 5 simultaneous devices. Click 'Remove License' while online to free a slot immediately, or email support with your order/key if an old machine is no longer accessible.",
+        q4: "Do my video stream, inputs, or console credentials pass through your servers?",
+        a4: "Never. Video, audio, controller input, and pairing secrets travel strictly end-to-end encrypted between your own console, home base station, and remote device. See our Privacy Notice for full details.",
+        footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / Docker NAS / Linux). PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let currentLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en-US" : "zh-CN";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(I18N[currentLang].copiedToast);
+    }
+
+    function resolveScriptUrl(filename) {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return new URL("./" + filename, window.location.href).href;
+      }
+      return "./" + filename;
+    }
+
+    function selectPlatform(plat) {
+      const target = PLATFORMS.includes(plat) ? plat : "android";
+      for (const btn of document.querySelectorAll("[data-plat-tab]")) {
+        btn.setAttribute("aria-selected", String(btn.dataset.platTab === target));
+      }
+      for (const panel of document.querySelectorAll("[data-plat-panel]")) {
+        panel.hidden = panel.dataset.platPanel !== target;
+      }
+    }
+
+    function detectDefaultPlatform() {
+      const rawHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (PLATFORMS.includes(rawHash)) return rawHash;
+      const ua = (navigator.userAgent || "").toLowerCase();
+      if (ua.includes("android")) return "android";
+      if (ua.includes("windows")) return "windows";
+      if (ua.includes("linux")) return "linux";
+      return "android";
+    }
+
+    function wireDownloads() {
+      $("dlAndroidApkBtn").href = CONFIG.ANDROID_APK_URL;
+      $("dlAmd64Btn").href = CONFIG.WINDOWS_AMD64_URL;
+      $("dlArm64Btn").href = CONFIG.WINDOWS_ARM64_URL;
+      $("dlLinuxAmd64Btn").href = CONFIG.LINUX_AMD64_URL;
+      $("dlLinuxArm64Btn").href = CONFIG.LINUX_ARM64_URL;
+      $("dlLinuxArmv7Btn").href = CONFIG.LINUX_ARMV7_URL;
+      $("dlDockerAmd64Btn").href = CONFIG.DOCKER_TAR_AMD64_URL;
+      $("dlDockerArm64Btn").href = CONFIG.DOCKER_TAR_ARM64_URL;
+
+      $("hashAndroidText").textContent = "Android APK SHA-256: " + CONFIG.ANDROID_APK_SHA256;
+      $("hashAmd64Text").textContent = "Windows x64 SHA-256: " + CONFIG.AMD64_SHA256;
+      $("hashArm64Text").textContent = "Windows ARM64 SHA-256: " + CONFIG.ARM64_SHA256;
+      $("hashLinAmd64Text").textContent = "linux-amd64 SHA-256: " + CONFIG.LINUX_AMD64_SHA256;
+      $("hashLinArm64Text").textContent = "linux-arm64 SHA-256: " + CONFIG.LINUX_ARM64_SHA256;
+      $("hashLinArmv7Text").textContent = "linux-armv7 SHA-256: " + CONFIG.LINUX_ARMV7_SHA256;
+
+      const linuxCmd = `curl -fsSL ${resolveScriptUrl("install-linux.sh")} | sudo bash`;
+      const openwrtCmd = `wget -qO- ${resolveScriptUrl("install-openwrt.sh")} | sh`;
+      $("linuxOneLinerCode").textContent = linuxCmd;
+      $("openwrtCmdText").textContent = openwrtCmd;
+      $("dockerGlobalImageText").textContent = CONFIG.DOCKER_IMAGE_GLOBAL;
+      $("dockerRunCnCode").textContent =
+        `docker run -d --name remorelay --network host --restart unless-stopped -v /volume1/docker/remorelay:/data ${CONFIG.DOCKER_IMAGE_CN}`;
+
+      const buyBindings = [
+        ["purchaseBtn", CONFIG.PURCHASE_URL],
+        ["buyAndroidBtn", CONFIG.PURCHASE_URL_ANDROID],
+        ["buyAndCardBtn", CONFIG.PURCHASE_URL_ANDROID],
+        ["buyWindowsBtn", CONFIG.PURCHASE_URL_WINDOWS],
+        ["buyWinCardBtn", CONFIG.PURCHASE_URL_WINDOWS],
+        ["buyDockerBtn", CONFIG.PURCHASE_URL_LINUX],
+        ["buyLinuxBtn", CONFIG.PURCHASE_URL_LINUX],
+        ["buyLinCardBtn", CONFIG.PURCHASE_URL_LINUX]
+      ];
+      for (const [id, url] of buyBindings) {
+        const el = $(id);
+        if (el) {
+          el.href = url;
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        }
+      }
+
+      $("copyAndroidHashBtn").onclick = () => copyText(CONFIG.ANDROID_APK_SHA256);
+      $("copyAmd64HashBtn").onclick = () => copyText(CONFIG.AMD64_SHA256);
+      $("copyArm64HashBtn").onclick = () => copyText(CONFIG.ARM64_SHA256);
+      $("copyVerifyCmdBtn").onclick = () => copyText("certutil -hashfile RemoRelay-windows-amd64.exe SHA256");
+      $("copyComposeBtn").onclick = () => copyText($("dockerComposeCode").textContent);
+      $("copyDockerCnBtn").onclick = () => copyText($("dockerRunCnCode").textContent);
+      $("copyDockerGlobalBtn").onclick = () => copyText(`docker pull ${CONFIG.DOCKER_IMAGE_GLOBAL}`);
+      $("copyLinuxCmdBtn").onclick = () => copyText(linuxCmd);
+      $("copyOpenWrtCmdBtn").onclick = () => copyText(openwrtCmd);
+      $("copyLinAmd64HashBtn").onclick = () => copyText(CONFIG.LINUX_AMD64_SHA256);
+      $("copyLinArm64HashBtn").onclick = () => copyText(CONFIG.LINUX_ARM64_SHA256);
+      $("copyLinArmv7HashBtn").onclick = () => copyText(CONFIG.LINUX_ARMV7_SHA256);
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      $("langToggle").textContent = lang === "zh-CN" ? "EN" : "中文";
+      $("singlePriceVal").textContent = lang === "zh-CN" ? CONFIG.SINGLE_PRICE_ZH : CONFIG.SINGLE_PRICE_EN;
+      $("uniPriceVal").textContent = lang === "zh-CN" ? CONFIG.UNIVERSAL_PRICE_ZH : CONFIG.UNIVERSAL_PRICE_EN;
+
+      const supportEmail = lang === "zh-CN" ? CONFIG.SUPPORT_EMAIL_ZH : CONFIG.SUPPORT_EMAIL_EN;
+      $("supportEmailLink").href = `mailto:${supportEmail}`;
+      $("supportEmailLink").textContent = supportEmail;
+
+      for (const el of document.querySelectorAll("[data-i18n]")) {
+        const key = el.dataset.i18n;
+        if (!(key in dict)) continue;
+        if (key === "licScopeNote" || key === "licLegacyNote") {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      }
+    }
+
+    for (const btn of document.querySelectorAll("[data-plat-tab]")) {
+      btn.addEventListener("click", () => selectPlatform(btn.dataset.platTab));
+    }
+
+    for (const card of document.querySelectorAll("[data-jump-plat]")) {
+      card.addEventListener("click", () => {
+        selectPlatform(card.dataset.jumpPlat);
+        $("download").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    $("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "zh-CN" ? "en-US" : "zh-CN");
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (PLATFORMS.includes(h)) selectPlatform(h);
+    });
+
+    wireDownloads();
+    applyLang(currentLang);
+    selectPlatform(detectDefaultPlatform());
+  </script>
+</body>
+</html>
