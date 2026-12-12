@@ -617,7 +617,7 @@
     /* 4 Platform Selector Grid */
     .plat-overview {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -1349,6 +1349,21 @@
             <span class="plat-card-go" data-i18n="pcGo">前往下载 →</span>
           </button>
 
+          <button class="glass-card plat-card" type="button" data-jump-plat="macos">
+            <div class="plat-card-top">
+              <div class="plat-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M2 20h20"/>
+                </svg>
+              </div>
+              <span class="plat-tag">DMG v3.1.3</span>
+            </div>
+            <h3 data-i18n="pcMacTitle">macOS / Mac mini</h3>
+            <p data-i18n="pcMacDesc">签名公证通用版，菜单栏静默常驻，适配 Apple Silicon 与 Intel。</p>
+            <span class="plat-card-go" data-i18n="pcGo">前往下载 →</span>
+          </button>
+
           <button class="glass-card plat-card" type="button" data-jump-plat="docker">
             <div class="plat-card-top">
               <div class="plat-card-icon" aria-hidden="true">
@@ -1389,6 +1404,7 @@
       <div class="container">
         <span id="android" class="hash-anchor"></span>
         <span id="windows" class="hash-anchor"></span>
+        <span id="macos" class="hash-anchor"></span>
         <span id="docker" class="hash-anchor"></span>
         <span id="linux" class="hash-anchor"></span>
 
@@ -1403,6 +1419,7 @@
         <div class="tabs-bar" role="tablist" aria-label="基站平台选择">
           <button id="tab-android" class="plat-tab" type="button" role="tab" aria-selected="true" data-plat-tab="android" data-i18n="tabAndroid">Android 手机 / 电视盒</button>
           <button id="tab-windows" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="windows" data-i18n="tabWindows">Windows 电脑</button>
+          <button id="tab-macos" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="macos" data-i18n="tabMacos">macOS 电脑</button>
           <button id="tab-docker" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="docker" data-i18n="tabDocker">Docker / NAS</button>
           <button id="tab-linux" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="linux" data-i18n="tabLinux">Linux / 树莓派 / 软路由</button>
         </div>
@@ -1491,6 +1508,45 @@
                 <div class="hash-line">
                   <span class="hash-val">certutil -hashfile RemoRelay-windows-amd64.exe SHA256</span>
                   <button id="copyVerifyCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Panel 2.5: macOS -->
+        <div id="panel-macos" class="glass-card dl-panel" role="tabpanel" data-plat-panel="macos" hidden>
+          <h3 class="dl-panel-title" data-i18n="macPanelTitle">RemoRelay macOS 独立家庭直连基站</h3>
+          <p class="dl-panel-sub" data-i18n="macPanelSub">原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。</p>
+          <div class="plat-badges">
+            <span class="plat-badge">macOS 11+</span>
+            <span class="plat-badge">Apple Silicon &amp; Intel</span>
+            <span class="plat-badge" data-i18n="badgeWebUIPort">局域网看板 :49296</span>
+            <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
+          </div>
+          <div class="dl-actions">
+            <a id="dlMacDmgBtn" class="btn btn-primary" href="#" data-i18n="dlMacDmgBtn">下载 macOS 通用 DMG（v3.1.3）</a>
+            <a id="buyMacBtn" class="btn btn-accent" href="#license" data-i18n="buyMacBtn">获取 macOS 专用码 · ¥8</a>
+            <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">5 端通用码 · ¥18</a>
+          </div>
+          <div class="mini-steps">
+            <span class="mini-step"><span class="step-dot">1</span><span data-i18n="macS1">拖入「应用程序」并启动</span></span>
+            <span class="mini-step"><span class="step-dot">2</span><span data-i18n="macS2">允许本地网络权限并扫码绑定</span></span>
+            <span class="mini-step"><span class="step-dot">3</span><span data-i18n="macS3">菜单栏常驻守护，随时连回家</span></span>
+          </div>
+          <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="macFoldTipsTitle">合盖 / 节能防休眠建议（Mac mini / MacBook）</summary>
+              <div class="fold-body" data-i18n="macFoldTipsBody">
+                软件已内置防 App Nap 降频保护；如果用 Mac mini 长期挂机，建议在「系统设置 → 节能」中开启「显示器关闭时防止电脑自动进入睡眠」，确保外出 5G 随时可唤醒并直连主机。
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="foldHashSummary">文件安全校验（SHA-256）</summary>
+              <div class="fold-body">
+                <div class="hash-row">
+                  <span id="hashMacText" class="hash-val">macOS DMG SHA-256: ...</span>
+                  <button id="copyMacHashBtn" class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
                 </div>
               </div>
             </details>
@@ -1644,6 +1700,7 @@
             <div class="price-actions">
               <a id="buyAndCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyAndCard">获取 Android / 电视盒专用码 · ¥8</a>
               <a id="buyWinCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyWinCard">获取 Windows 专用码 · ¥8</a>
+              <a id="buyMacCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyMacCard">获取 macOS 专用码 · ¥8</a>
               <a id="buyLinCardBtn" class="btn btn-glass" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buyLinCard">获取 Linux / Docker NAS 专用码 · ¥8</a>
             </div>
           </div>
@@ -1735,6 +1792,8 @@
       ASSET_BASE_URL: "https://dl.cyy1688.cn/remostation",
       ANDROID_APK_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-android-universal.apk",
       ANDROID_APK_SHA256: "0d0cee19446354a7512dd3f8f05418a14532b5b0db62248d5400b54daaa2ebaa",
+      MACOS_DMG_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-macos-universal.dmg",
+      MACOS_DMG_SHA256: "22b0c33f31bfa8b19dd460205f12b042ad0834254f15b71be6f8e169dab97560",
       WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
       WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
       AMD64_SHA256: "5161985d92f8c0b4b1741a1a3da89da1954032890302a3ebb1c851421acb4bbf",
@@ -1755,13 +1814,14 @@
       UNIVERSAL_PRICE_EN: "$2.99",
       PURCHASE_URL: "https://afdian.com/item/1535ac26f21611f1a20c52540083324c",
       PURCHASE_URL_WINDOWS: "https://afdian.com/item/29bc1dceef2311f1853c525400c8052f",
+      PURCHASE_URL_MACOS: "https://afdian.com/item/bb972304f2e011f1a16552540083324c",
       PURCHASE_URL_ANDROID: "https://afdian.com/item/9395c21ef21511f1b84f52540083324c",
       PURCHASE_URL_LINUX: "https://afdian.com/item/f688ebb2f21511f193dc525400c8052f",
       SUPPORT_EMAIL_ZH: "578853210@qq.com",
       SUPPORT_EMAIL_EN: "svensuperman@outlook.com"
     };
 
-    const PLATFORMS = ["android", "windows", "docker", "linux"];
+    const PLATFORMS = ["android", "windows", "macos", "docker", "linux"];
 
     const I18N = {
       "zh-CN": {
@@ -1775,7 +1835,7 @@
         navCta: "获取基站",
         heroPill: "V3 加密直连协议 · RS-FEC 弱网抗丢包",
         heroTitle: "把家，变成你的私人基站。",
-        heroSub: "放在主机身旁的轻量守护基站。用家里闲置的安卓手机、电视盒子、Windows 电脑、NAS 或软路由，免配路由器、零云端中转，出门 5G 也能低延迟稳连家里的主机。",
+        heroSub: "放在主机身旁的轻量守护基站。用家里闲置的安卓手机、电视盒子、Windows、macOS、NAS 或软路由，免配路由器、零云端中转，出门 5G 也能低延迟稳连家里的主机。",
         heroBtnDl: "选择平台下载部署",
         heroBtnLic: "查看一次性买断授权",
         m1Desc: "弱网实时前向纠错，操控优先不花屏",
@@ -1806,6 +1866,8 @@
         pc1Desc: "闲置旧安卓机插电常驻，或装在电视盒子上用遥控器一键开启。",
         pc2Title: "Windows 电脑",
         pc2Desc: "单文件绿色免安装，带系统托盘与局域网管理看板，双击即跑。",
+        pcMacTitle: "macOS / Mac mini",
+        pcMacDesc: "签名公证通用版，菜单栏静默常驻，适配 Apple Silicon 与 Intel。",
         pc3Title: "群晖 · 飞牛 · 威联通 NAS",
         pc3Desc: "极简 Scratch 静态镜像，24 小时零感值守，支持在线拉取与离线导入。",
         pc4Title: "Linux · 树莓派 · 软路由",
@@ -1816,6 +1878,7 @@
         dlSub: "所有平台均内置 30 分钟累计免费试用（重启不重置），无需注册账号；建议先完整跑通外网 5G 串流再决定是否购买激活码。",
         tabAndroid: "Android 手机 / 电视盒",
         tabWindows: "Windows 电脑",
+        tabMacos: "macOS 电脑",
         tabDocker: "Docker / NAS",
         tabLinux: "Linux / 树莓派 / 软路由",
         badgeTrial30: "30 分钟累计免费试用",
@@ -1825,7 +1888,7 @@
         andPanelSub: "单个安装包同时适配安卓手机、平板与 Android TV / 当贝 / 小米盒子 / 机顶盒，内置 16 KB 页对齐与电视遥控器焦点导航。",
         dlAndroidBtn: "下载 Android 通用 APK（v3.1.5）",
         buyAndBtn: "获取 Android 专用码 · ¥8",
-        goUniversalBtn: "4 端通用码 · ¥18",
+        goUniversalBtn: "5 端通用码 · ¥18",
         andS1: "安装并允许前台通知",
         andS2: "开启基站并用随身设备扫码配对",
         andS3: "插电连 Wi-Fi 常驻家中使用",
@@ -1843,6 +1906,15 @@
         winS3: "出门切基站模式流畅开玩",
         foldSmartSummary: "首次打开遇到 Windows SmartScreen 提示怎么办？",
         foldSmartBody: "独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；可通过下方 SHA-256 核对文件完整性。",
+        macPanelTitle: "RemoRelay macOS 独立家庭直连基站",
+        macPanelSub: "原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。",
+        dlMacDmgBtn: "下载 macOS 通用 DMG（v3.1.3）",
+        buyMacBtn: "获取 macOS 专用码 · ¥8",
+        macS1: "拖入「应用程序」并启动",
+        macS2: "允许本地网络权限并扫码绑定",
+        macS3: "菜单栏常驻守护，随时连回家",
+        macFoldTipsTitle: "合盖 / 节能防休眠建议（Mac mini / MacBook）",
+        macFoldTipsBody: "软件已内置防 App Nap 降频保护；如果用 Mac mini 长期挂机，建议在「系统设置 → 节能」中开启「显示器关闭时防止电脑自动进入睡眠」，确保外出 5G 随时可唤醒并直连主机。",
         dockerPanelTitle: "Docker / NAS 家庭直连基站（群晖 · 威联通 · 绿联 · 极空间 · 飞牛）",
         dockerPanelSub: "极简 Scratch 静态镜像，24 小时超低功耗守护主机。部署完成后在局域网浏览器访问 http://NAS_IP:49296 即可扫码绑定与输入激活码。",
         buyLinBtn: "获取 Linux / NAS 专用码 · ¥8",
@@ -1866,7 +1938,7 @@
         copiedToast: "已复制到剪贴板",
         licKicker: "ONE-TIME LICENSE · 一次买断，没有订阅",
         licTitle: "先免费试用 30 分钟，满意再解锁。",
-        licSub: "单平台按需购买，或一码通吃全部 4 类家庭基站设备。首次联网签发本机证书，日常断网可用。",
+        licSub: "单平台按需购买，或一码通吃全部 5 类家庭基站设备。首次联网签发本机证书，日常断网可用。",
         p1Badge: "单平台专用",
         p1Title: "单平台基站授权码",
         onceLabel: "/ 永久买断",
@@ -1876,11 +1948,12 @@
         p1L3: "离线设备证书，日常断网稳定运行",
         buyAndCard: "获取 Android / 电视盒专用码 · ¥8",
         buyWinCard: "获取 Windows 专用码 · ¥8",
+        buyMacCard: "获取 macOS 专用码 · ¥8",
         buyLinCard: "获取 Linux / Docker NAS 专用码 · ¥8",
         p2Badge: "全形态推荐",
         p2Title: "多平台基站通用码",
-        p2Desc: "一码通吃 Android 手机/电视盒子、Windows、Docker NAS、Linux / 树莓派 / 软路由，换硬件无需重买。",
-        p2L1: "全部 4 类家庭基站平台任意跨平台混用",
+        p2Desc: "一码通吃 Android 手机/电视盒子、Windows、macOS、Docker NAS、Linux / 树莓派 / 软路由，换硬件无需重买。",
+        p2L1: "全部 5 类家庭基站平台任意跨平台混用",
         p2L2: "支持最多同时绑定 5 台基站设备，一键解绑换机",
         p2L3: "含后续 V3 协议与抗弱网核心免费升级",
         p2L4: "离线设备证书，无月租、无流量限制",
@@ -1896,7 +1969,7 @@
         a3: "单码最多同时绑定 5 台设备。旧设备在线时点一下「移除授权」即可释放槽位；若旧设备已损毁或重装，发邮件带上订单或激活码即可协助清理槽位。",
         q4: "我的游戏画面、手柄操作或主机账号会经过开发者服务器吗？",
         a4: "不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。",
-        footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / Docker NAS / Linux）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
+        footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
       },
       "en-US": {
         pageTitle: "RemoRelay · Private Home Direct Base Station",
@@ -1909,7 +1982,7 @@
         navCta: "Download",
         heroPill: "V3 Encrypted Transport · RS-FEC Packet Recovery",
         heroTitle: "Turn Your Home Into a Private Relay.",
-        heroSub: "A lightweight base station sitting right beside your console. Run it on a spare Android phone, TV box, Windows PC, NAS, or Linux router — zero router port-forwarding, zero cloud relay servers, smooth over 5G.",
+        heroSub: "A lightweight base station sitting right beside your console. Run it on a spare Android phone, TV box, Windows PC, macOS, NAS, or Linux router — zero router port-forwarding, zero cloud relay servers, smooth over 5G.",
         heroBtnDl: "Choose Platform & Deploy",
         heroBtnLic: "View One-Time License",
         m1Desc: "Forward error correction keeps controls crisp on 5G",
@@ -1940,6 +2013,8 @@
         pc1Desc: "Keep a spare Android phone plugged in, or run on an Android TV box with D-Pad support.",
         pc2Title: "Windows PC",
         pc2Desc: "Single portable executable with system tray and local web dashboard.",
+        pcMacTitle: "macOS / Mac mini",
+        pcMacDesc: "Notarized Universal build for Apple Silicon & Intel with menu bar standby.",
         pc3Title: "Docker / NAS",
         pc3Desc: "Minimal Scratch image for Synology, QNAP, UGREEN, and fnOS; 24/7 ultra-low power.",
         pc4Title: "Linux · Raspberry Pi · OpenWrt",
@@ -1950,6 +2025,7 @@
         dlSub: "Every build includes a cumulative 30-minute free trial (persists across restarts) with no account required. Verify your 5G connection before purchasing a key.",
         tabAndroid: "Android / TV Box",
         tabWindows: "Windows",
+        tabMacos: "macOS",
         tabDocker: "Docker / NAS",
         tabLinux: "Linux / Pi / OpenWrt",
         badgeTrial30: "30-Min Cumulative Trial",
@@ -1977,6 +2053,15 @@
         winS3: "Connect via Base Station away from home",
         foldSmartSummary: "Windows SmartScreen warning on first launch?",
         foldSmartBody: "As an indie binary without an EV code-signing certificate, Windows may show a SmartScreen prompt on first run. Click 'More info' → 'Run anyway', and verify the SHA-256 checksum below if desired.",
+        macPanelTitle: "RemoRelay for macOS (Universal)",
+        macPanelSub: "Notarized Universal macOS build supporting both Apple Silicon and Intel Macs (macOS 11+). Runs quietly in the menu bar with built-in anti-App-Nap protection.",
+        dlMacDmgBtn: "Download Universal DMG (v3.1.3)",
+        buyMacBtn: "macOS Key · $1.99",
+        macS1: "Drag to Applications & launch",
+        macS2: "Allow Local Network & scan QR",
+        macS3: "Runs silently in menu bar 24/7",
+        macFoldTipsTitle: "Prevent Sleep Tips (Mac mini / MacBook)",
+        macFoldTipsBody: "Built-in App Nap prevention keeps packet forwarding responsive. For a dedicated Mac mini, enable 'Prevent automatic sleeping when the display is off' in System Settings → Energy.",
         dockerPanelTitle: "Docker / NAS Base Station (Synology · QNAP · UGREEN · fnOS)",
         dockerPanelSub: "Minimal Scratch static image for 24/7 low-power standby. Open http://NAS_IP:49296 on your LAN after deployment to scan QR and enter your license key.",
         buyLinBtn: "Linux / NAS Key · $1.99",
@@ -2000,7 +2085,7 @@
         copiedToast: "Copied to clipboard",
         licKicker: "ONE-TIME LICENSE · NO SUBSCRIPTIONS",
         licTitle: "Try Free for 30 Minutes. Unlock Once.",
-        licSub: "Pick a single-platform key or unlock all 4 base station platforms with one universal key. Offline device certificate after first activation.",
+        licSub: "Pick a single-platform key or unlock all 5 base station platforms with one universal key. Offline device certificate after first activation.",
         p1Badge: "Single Platform",
         p1Title: "Single-Platform Key",
         onceLabel: "/ one-time",
@@ -2010,11 +2095,12 @@
         p1L3: "Offline device certificate works without internet checks",
         buyAndCard: "Android / TV Box Key · $1.99",
         buyWinCard: "Windows Key · $1.99",
+        buyMacCard: "macOS Key · $1.99",
         buyLinCard: "Linux / Docker NAS Key · $1.99",
         p2Badge: "Best Value",
         p2Title: "All-Platform Universal Key",
-        p2Desc: "One key unlocks Android phones/TV boxes, Windows, Docker NAS, and Linux / Raspberry Pi / OpenWrt — switch hardware anytime.",
-        p2L1: "Mix & match across all 4 base station platforms",
+        p2Desc: "One key unlocks Android phones/TV boxes, Windows, macOS, Docker NAS, and Linux / Raspberry Pi / OpenWrt — switch hardware anytime.",
+        p2L1: "Mix & match across all 5 base station platforms",
         p2L2: "Bind up to 5 base stations with one-click unbind",
         p2L3: "Includes future V3 protocol & reliability updates",
         p2L4: "Offline device certificate; no subscriptions or caps",
@@ -2030,7 +2116,7 @@
         a3: "Each key supports up to 5 simultaneous devices. Click 'Remove License' while online to free a slot immediately, or email support with your order/key if an old machine is no longer accessible.",
         q4: "Do my video stream, inputs, or console credentials pass through your servers?",
         a4: "Never. Video, audio, controller input, and pairing secrets travel strictly end-to-end encrypted between your own console, home base station, and remote device. See our Privacy Notice for full details.",
-        footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / Docker NAS / Linux). PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
+        footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / macOS / Docker NAS / Linux). PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
       }
     };
 
@@ -2085,12 +2171,14 @@
       const ua = (navigator.userAgent || "").toLowerCase();
       if (ua.includes("android")) return "android";
       if (ua.includes("windows")) return "windows";
+      if (ua.includes("mac")) return "macos";
       if (ua.includes("linux")) return "linux";
       return "android";
     }
 
     function wireDownloads() {
       $("dlAndroidApkBtn").href = CONFIG.ANDROID_APK_URL;
+      $("dlMacDmgBtn").href = CONFIG.MACOS_DMG_URL;
       $("dlAmd64Btn").href = CONFIG.WINDOWS_AMD64_URL;
       $("dlArm64Btn").href = CONFIG.WINDOWS_ARM64_URL;
       $("dlLinuxAmd64Btn").href = CONFIG.LINUX_AMD64_URL;
@@ -2100,6 +2188,7 @@
       $("dlDockerArm64Btn").href = CONFIG.DOCKER_TAR_ARM64_URL;
 
       $("hashAndroidText").textContent = "Android APK SHA-256: " + CONFIG.ANDROID_APK_SHA256;
+      $("hashMacText").textContent = "macOS DMG SHA-256: " + CONFIG.MACOS_DMG_SHA256;
       $("hashAmd64Text").textContent = "Windows x64 SHA-256: " + CONFIG.AMD64_SHA256;
       $("hashArm64Text").textContent = "Windows ARM64 SHA-256: " + CONFIG.ARM64_SHA256;
       $("hashLinAmd64Text").textContent = "linux-amd64 SHA-256: " + CONFIG.LINUX_AMD64_SHA256;
@@ -2120,6 +2209,8 @@
         ["buyAndCardBtn", CONFIG.PURCHASE_URL_ANDROID],
         ["buyWindowsBtn", CONFIG.PURCHASE_URL_WINDOWS],
         ["buyWinCardBtn", CONFIG.PURCHASE_URL_WINDOWS],
+        ["buyMacBtn", CONFIG.PURCHASE_URL_MACOS],
+        ["buyMacCardBtn", CONFIG.PURCHASE_URL_MACOS],
         ["buyDockerBtn", CONFIG.PURCHASE_URL_LINUX],
         ["buyLinuxBtn", CONFIG.PURCHASE_URL_LINUX],
         ["buyLinCardBtn", CONFIG.PURCHASE_URL_LINUX]
@@ -2134,6 +2225,7 @@
       }
 
       $("copyAndroidHashBtn").onclick = () => copyText(CONFIG.ANDROID_APK_SHA256);
+      $("copyMacHashBtn").onclick = () => copyText(CONFIG.MACOS_DMG_SHA256);
       $("copyAmd64HashBtn").onclick = () => copyText(CONFIG.AMD64_SHA256);
       $("copyArm64HashBtn").onclick = () => copyText(CONFIG.ARM64_SHA256);
       $("copyVerifyCmdBtn").onclick = () => copyText("certutil -hashfile RemoRelay-windows-amd64.exe SHA256");
