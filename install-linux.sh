@@ -66,6 +66,14 @@ fi
 if [[ -n "${REMORELAY_NAME:-}" ]]; then
   ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_NAME=${REMORELAY_NAME}"
 fi
+if [[ -n "${REMORELAY_BIND_INTERFACE:-}" ]]; then
+  ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_BIND_INTERFACE=${REMORELAY_BIND_INTERFACE}"
+fi
+if [[ -n "${REMORELAY_PS5_IPS:-}" ]]; then
+  ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IPS=${REMORELAY_PS5_IPS}"
+elif [[ -n "${REMORELAY_PS5_IP:-}" ]]; then
+  ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IP=${REMORELAY_PS5_IP}"
+fi
 
 cat > "$SERVICE_PATH" <<EOF
 [Unit]
