@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RemoRelay · 独立家庭私网直连基站</title>
-  <meta name="description" content="RemoRelay 是一款驻守在家中局域网的独立私网直连基站与远程开机守护工具：原生支持 PS5/PS4、Moonlight/Sunshine PC 串流、Xbox、NAS/SSH/RDP/Web、Wake-on-LAN 远程唤醒与多人并发；兼容 Android 6.0+、Win32、macOS、Docker NAS、Linux 老旧盒子与 OpenWrt。" />
+  <meta name="description" content="RemoRelay 是一款驻守在家中局域网的独立私网直连基站与远程开机守护工具：原生支持 PS5/PS4、PS Portal 掌机外出伴侣、Moonlight/Sunshine PC 串流、Xbox、NAS/SSH/RDP/Web、Wake-on-LAN 远程唤醒与多人并发；兼容 Android 6.0+、Win32、macOS、Docker NAS、Linux 老旧盒子与 OpenWrt。" />
   <link rel="icon" type="image/svg+xml" href="./assets/remorelay-icon.svg" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <style>
@@ -614,6 +614,98 @@
       line-height: 1.65;
     }
 
+    /* PS Portal Handheld Companion Section */
+    .portal-card {
+      padding: 28px;
+      border-color: rgba(0, 229, 255, 0.28);
+      background:
+        radial-gradient(ellipse 75% 70% at 50% -10%, rgba(0, 229, 255, 0.12), transparent 62%),
+        radial-gradient(ellipse 55% 60% at 95% 100%, rgba(255, 98, 74, 0.08), transparent 68%),
+        var(--glass);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .portal-mode {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(207, 226, 255, 0.045);
+      border: 1px solid rgba(207, 226, 255, 0.13);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portal-mode.is-primary {
+      background: linear-gradient(160deg, rgba(22, 104, 255, 0.18), rgba(0, 229, 255, 0.06));
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .portal-mode-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .portal-mode h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 680;
+    }
+
+    .portal-mode p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    .portal-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 650;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.30);
+      white-space: nowrap;
+    }
+
+    .portal-mode:not(.is-primary) .portal-pill {
+      color: var(--ice);
+      background: rgba(191, 228, 240, 0.10);
+      border-color: rgba(191, 228, 240, 0.24);
+    }
+
+    .portal-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: rgba(4, 10, 24, 0.45);
+      border: 1px solid rgba(207, 226, 255, 0.10);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
     /* 6 Platform Selector Grid */
     .plat-overview {
       display: grid;
@@ -1119,7 +1211,7 @@
     @media (max-width: 960px) {
       .brand-tag { display: none; }
       .plat-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bento-3 { grid-template-columns: 1fr; }
+      .bento-3, .portal-grid { grid-template-columns: 1fr; }
       .arch-flow { grid-template-columns: 1fr; }
       .arch-link {
         flex-direction: row;
@@ -1145,6 +1237,9 @@
       .hero-cta-row { flex-direction: column; align-items: stretch; }
       .hero-cta-row .btn { width: 100%; }
       .dl-panel { padding: 20px 16px; }
+      .portal-card { padding: 20px 16px; }
+      .portal-actions { flex-direction: column; align-items: stretch; }
+      .portal-actions .btn { width: 100%; }
       .price-card { padding: 22px 18px; }
       .plat-tab { font-size: 13px; padding: 8px 12px; }
       .code-card pre { font-size: 11.5px; }
@@ -1164,6 +1259,7 @@
         </a>
         <div class="nav-links">
           <a class="nav-link" href="#architecture" data-i18n="navArch">工作原理</a>
+          <a class="nav-link" href="#portal" data-i18n="navPortal">PS 掌机</a>
           <a class="nav-link" href="#platforms" data-i18n="navPlats">支持设备</a>
           <a class="nav-link" href="#download" data-i18n="navDownload">下载部署</a>
           <a class="nav-link" href="#license" data-i18n="navLicense">授权方案</a>
@@ -1190,7 +1286,7 @@
         </div>
         <h1 class="hero-title" data-i18n="heroTitle">把家，变成你的私人基站。</h1>
         <p class="hero-sub" data-i18n="heroSub">
-          放在家里局域网的轻量私网直连基站。一台旧安卓机、老电脑、macOS、NAS 或 OpenWrt 软路由即可常驻守护，出门 5G 免配端口低延迟连回家玩 PS5、Moonlight PC 串流、Xbox，或通过加密隧道直连 NAS / SSH / RDP 与远程开机。
+          放在家里局域网的轻量私网直连基站。一台旧安卓机、老电脑、macOS、NAS 或 OpenWrt 软路由即可常驻守护，出门 5G 免配端口低延迟连回家玩 PS5（原生支持 RemoStation 及 PS Portal 掌机 / 官方 App 外出伴侣）、Moonlight PC 串流、Xbox，或通过加密隧道直连 NAS / SSH / RDP 与远程开机。
         </p>
         <div class="horizon-beam" aria-hidden="true"></div>
         <div class="hero-cta-row">
@@ -1266,7 +1362,7 @@
                 </svg>
               </div>
               <h3 data-i18n="node3Title">外出随身与远程设备</h3>
-              <p data-i18n="node3Desc">RemoStation 手机/平板/TV，或开源协议的 remorelay-client 本地端口映射 / 私网 SOCKS5</p>
+              <p data-i18n="node3Desc">RemoStation 手机/平板/TV、PS Portal 掌机 / 官方 PS Remote Play（经安卓外出伴侣或 CLI 代理），或 remorelay-client 端口映射</p>
             </div>
           </div>
         </div>
@@ -1289,7 +1385,7 @@
               </svg>
             </div>
             <h3 data-i18n="f2Title">一套基站，不止游戏串流</h3>
-            <p data-i18n="f2Desc">一键启用 PS5/PS4、Moonlight/Sunshine、Xbox 与 NAS/SSH/RDP/Web 预设，内置 Wake-on-LAN 远程开机与 1~16 路并发连接。</p>
+            <p data-i18n="f2Desc">一键启用 PS5/PS4、PS Portal 虚拟 PS5 局域网代理、Moonlight/Sunshine、Xbox 与 NAS/SSH/RDP/Web 预设，内置 Wake-on-LAN 与 1~16 路并发。</p>
           </div>
 
           <div class="glass-card bento-card">
@@ -1303,6 +1399,54 @@
             </div>
             <h3 data-i18n="f3Title">老旧设备直接能复活挂机</h3>
             <p data-i18n="f3Desc">下探 Android 6.0 / x86 电视盒、Windows 32 位与 Linux armv5 / 386 / mipsle / mips；内嵌现代 HTTPS 根证书并支持 --low-mem 48MiB 护航老硬件。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS Portal Handheld Companion (v3.3) -->
+    <section id="portal">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="portalKicker">PS PORTAL · 掌机与官方 App 外出伴侣（v3.3 新增）</span>
+          <h2 class="section-title" data-i18n="portalTitle">带上 PS Portal 掌机出门，5G 也能直连家里 PS5。</h2>
+          <p class="section-sub" data-i18n="portalSub">
+            把家里 PS5 通过基站的 V3 加密 + RS-FEC 抗丢包通道投影到身边局域网，无需公网 IP，解决手机自带热点搜不到 PS5 的痛点；外出伴侣端完全免费，无需额外购买授权。
+          </p>
+        </div>
+
+        <div class="glass-card portal-card">
+          <div class="portal-grid">
+            <article class="portal-mode is-primary">
+              <div class="portal-mode-top">
+                <h3 data-i18n="portalM1Title">Android 随身手机「外出伴侣」</h3>
+                <span class="portal-pill" data-i18n="portalM1Tag">推荐 · APK 内置</span>
+              </div>
+              <p data-i18n="portalM1Desc">
+                在随身安卓手机装同一份 RemoRelay APK，顶部切到「外出伴侣」并粘贴家里基站配对链接。一键自动创建专属掌机热点与联网代理（192.168.49.1:8080），PS Portal 掌机或索尼官方 PS Remote Play 连上即可直连家里 PS5。
+              </p>
+            </article>
+
+            <article class="portal-mode">
+              <div class="portal-mode-top">
+                <h3 data-i18n="portalM2Title">随身电脑 remorelay-client --portal-proxy</h3>
+                <span class="portal-pill" data-i18n="portalM2Tag">免费 CLI · Win/Mac/Linux</span>
+              </div>
+              <p data-i18n="portalM2Desc">
+                在笔记本或随身软路由运行一行 --portal-proxy 命令，将家里 PS5 虚拟投影至当前局域网（9302 / 9295 / 9296 / 9297，支持 MTU 1200 上限与可选内置 HTTP 代理），同网下的 PS Portal 掌机与官方客户端可直接搜到并游玩。
+              </p>
+            </article>
+          </div>
+
+          <div class="portal-steps">
+            <span class="mini-step"><span class="step-dot">1</span><span data-i18n="portalS1">家里常驻任意 RemoRelay 基站</span></span>
+            <span class="mini-step"><span class="step-dot">2</span><span data-i18n="portalS2">随身手机开「外出伴侣」或电脑跑 --portal-proxy</span></span>
+            <span class="mini-step"><span class="step-dot">3</span><span data-i18n="portalS3">PS Portal 连专属热点并填代理 192.168.49.1:8080 即玩</span></span>
+          </div>
+
+          <div class="portal-actions">
+            <button class="btn btn-primary" type="button" data-jump-plat="android" data-i18n="portalBtnAndroid">下载 Android APK（含外出伴侣）</button>
+            <button class="btn btn-glass" type="button" data-jump-plat="client" data-i18n="portalBtnClient">查看 CLI --portal-proxy 用法</button>
           </div>
         </div>
       </div>
@@ -1329,7 +1473,7 @@
               <span class="plat-tag">APK v3.3.0</span>
             </div>
             <h3 data-i18n="pc1Title">Android 手机 / 电视盒子</h3>
-            <p data-i18n="pc1Desc">最低 Android 6.0，支持 ARM/x86 老手机老盒子插电常驻或电视遥控器开启。</p>
+            <p data-i18n="pc1Desc">内置「家庭基站 / 外出伴侣」双模式：在家当基站，出门带 PS Portal 掌机连 5G。</p>
             <span class="plat-card-go" data-i18n="pcGo">前往下载 →</span>
           </button>
 
@@ -1407,7 +1551,7 @@
               <span class="plat-tag">免费 CLI 客户端</span>
             </div>
             <h3 data-i18n="pcClientTitle">remorelay-client 通用伴侣</h3>
-            <p data-i18n="pcClientDesc">在外电脑一键映射 Moonlight/SSH/RDP、私网 SOCKS5 与 WOL 远程唤醒（免费免授权）。</p>
+            <p data-i18n="pcClientDesc">支持 --portal-proxy（PS Portal 掌机代理）、Moonlight/SSH/RDP、私网 SOCKS5 与 WOL（免费免授权）。</p>
             <span class="plat-card-go" data-i18n="pcGo">获取客户端 →</span>
           </button>
         </div>
@@ -1444,10 +1588,11 @@
         <!-- Panel 1: Android -->
         <div id="panel-android" class="glass-card dl-panel" role="tabpanel" data-plat-panel="android">
           <h3 class="dl-panel-title" data-i18n="andPanelTitle">RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）</h3>
-          <p class="dl-panel-sub" data-i18n="andPanelSub">单个安装包同时适配老安卓手机、平板与 Android TV / 当贝 / 小米盒子 / 机顶盒，内置现代 HTTPS 根证书与电视遥控器焦点导航。</p>
+          <p class="dl-panel-sub" data-i18n="andPanelSub">单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式，兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。</p>
           <div class="plat-badges">
             <span class="plat-badge">Android 6.0+</span>
             <span class="plat-badge">ARM64 / ARMv7 / x86 / x86_64</span>
+            <span class="plat-badge" data-i18n="badgePortalCompanion">内置 PS Portal 外出伴侣</span>
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
           <div class="dl-actions">
@@ -1461,6 +1606,12 @@
             <span class="mini-step"><span class="step-dot">3</span><span data-i18n="andS3">插电连 Wi-Fi 常驻家中使用</span></span>
           </div>
           <div class="disclosures">
+            <details class="clean-fold">
+              <summary data-i18n="andFoldPortalTitle">PS Portal 掌机 / 官方 App「外出伴侣」使用步骤（v3.3 新增）</summary>
+              <div class="fold-body" data-i18n="andFoldPortalBody">
+                1. 家里已有任意一台 RemoRelay 基站运行中并复制其配对链接；2. 随身安卓手机打开 RemoRelay，顶部切换至「外出伴侣」，粘贴配对链接并点「开启外出伴侣」（保持 Wi-Fi 开关开启，将自动生成专属掌机热点）；3. 在 PS Portal 掌机连上该 Wi-Fi（提示无法上网选「保持连接」），进入 Wi-Fi 详情将代理设为「手动」，主机填 192.168.49.1、端口填 8080；4. 打开 PS Portal 或索尼官方 PS Remote Play 即可连回家里 PS5（外出伴侣端免费使用，只需家里基站已启用即可）。
+              </div>
+            </details>
             <details class="clean-fold">
               <summary data-i18n="andFoldBgTitle">手机后台保活必看（小米 / 华为 / OPPO / vivo / 三星）</summary>
               <div class="fold-body" data-i18n="andFoldBgBody">
@@ -1728,7 +1879,7 @@
         <!-- Panel 5: Universal Client (remorelay-client) -->
         <div id="panel-client" class="glass-card dl-panel" role="tabpanel" data-plat-panel="client" hidden>
           <h3 class="dl-panel-title" data-i18n="clientPanelTitle">remorelay-client 通用私网客户端（免费免授权）</h3>
-          <p class="dl-panel-sub" data-i18n="clientPanelSub">配套随身电脑使用，直接复用家里基站的加密打洞与抗弱网通道。无需额外付费或注册，支持 Moonlight/Sunshine 一键映射、自定义 TCP/UDP 转发、仅私网 SOCKS5 代理、WOL 远程开机与 JSON 配置文件。</p>
+          <p class="dl-panel-sub" data-i18n="clientPanelSub">配套随身电脑使用，直接复用家里基站的加密打洞与抗弱网通道。无需额外付费或注册，支持 --portal-proxy 虚拟 PS5 局域网代理（兼容 PS Portal 掌机与官方 App）、Moonlight/Sunshine 一键映射、自定义 TCP/UDP 转发、仅私网 SOCKS5 代理、WOL 远程开机与 JSON 配置文件。</p>
           <div class="plat-badges">
             <span class="plat-badge">Windows x64 / 386</span>
             <span class="plat-badge">macOS arm64 / x64</span>
@@ -1737,10 +1888,14 @@
 
           <div class="code-card">
             <div class="code-card-head">
-              <span data-i18n="clientUsageTitle">常用直连与 WOL 唤醒命令示例</span>
+              <span data-i18n="clientUsageTitle">常用直连、PS Portal 代理与 WOL 唤醒命令示例</span>
               <button id="copyClientCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
             </div>
-            <pre id="clientUsageCode"># 一键映射 Moonlight / Sunshine PC 全部端口到本地：
+            <pre id="clientUsageCode"># 虚拟 PS5 局域网代理（兼容 PS Portal 掌机 / 官方 PS Remote Play）：
+remorelay-client --url "remostation://relay?d=..." --portal-proxy
+remorelay-client --url "remostation://relay?d=..." --portal-proxy --target 192.168.1.50 --portal-bind 0.0.0.0 --portal-max-mtu 1200 --http-proxy 0.0.0.0:8080
+
+# 一键映射 Moonlight / Sunshine PC 全部端口到本地：
 remorelay-client --url "remostation://relay?d=..." --preset moonlight --target 192.168.1.50
 
 # 自定义 SSH + 仅限家庭私网 SOCKS5 + JSON 配置：
@@ -1883,6 +2038,10 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
             <summary data-i18n="q4">我的游戏画面、手柄操作或主机账号会经过开发者服务器吗？</summary>
             <div class="fold-body" data-i18n="a4">不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。</div>
           </details>
+          <details class="clean-fold">
+            <summary data-i18n="q5">支持索尼 PlayStation Portal（PS 掌机）或官方 PS Remote Play 出门用 5G 玩吗？</summary>
+            <div class="fold-body" data-i18n="a5">支持（v3.3 新增）。家里保持任意一台 RemoRelay 基站运行后，在随身安卓手机装同一份 RemoRelay APK 切到「外出伴侣」开启专属掌机热点（在 PS Portal 的该 Wi-Fi 中将代理设为手动 192.168.49.1:8080），或在随身电脑运行免费的 remorelay-client --portal-proxy，即可让 PS Portal 与官方 App 通过家庭基站稳定连回家里 PS5；外出伴侣端完全免费，无需额外购买授权。</div>
+          </details>
         </div>
       </div>
     </section>
@@ -1903,7 +2062,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
           </div>
         </div>
         <p class="footer-legal" data-i18n="footerLegal">
-          © 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux / 通用客户端）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。
+          © 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux / 通用客户端）。PlayStation、PS5 与 PlayStation Portal 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。
         </p>
       </div>
     </footer>
@@ -1979,6 +2138,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pageTitle: "RemoRelay · 独立家庭私网直连基站",
         brandTag: "家庭直连基站",
         navArch: "工作原理",
+        navPortal: "PS 掌机",
         navPlats: "支持设备",
         navDownload: "下载部署",
         navLicense: "授权方案",
@@ -1986,7 +2146,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         navCta: "获取基站",
         heroPill: "V3 加密直连协议 · RS-FEC 弱网抗丢包",
         heroTitle: "把家，变成你的私人基站。",
-        heroSub: "放在家里局域网的轻量私网直连基站。一台旧安卓机、老电脑、macOS、NAS 或 OpenWrt 软路由即可常驻守护，出门 5G 免配端口低延迟连回家玩 PS5、Moonlight PC 串流、Xbox，或通过加密隧道直连 NAS / SSH / RDP 与远程开机。",
+        heroSub: "放在家里局域网的轻量私网直连基站。一台旧安卓机、老电脑、macOS、NAS 或 OpenWrt 软路由即可常驻守护，出门 5G 免配端口低延迟连回家玩 PS5（原生支持 RemoStation 及 PS Portal 掌机 / 官方 App 外出伴侣）、Moonlight PC 串流、Xbox，或通过加密隧道直连 NAS / SSH / RDP 与远程开机。",
         heroBtnDl: "选择平台下载部署",
         heroBtnLic: "查看一次性买断授权",
         m1Desc: "弱网实时前向纠错，操控优先不花屏",
@@ -2003,18 +2163,32 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         node2Desc: "家庭直连基站 · 自动 NAT 穿透、V3/TCP/UDP 多路复用、多人并发与老设备低内存模式",
         linkWan: "5G / 异地 Wi-Fi 加密直连",
         node3Title: "外出随身与远程设备",
-        node3Desc: "RemoStation 手机/平板/TV，或开源协议的 remorelay-client 本地端口映射 / 私网 SOCKS5",
+        node3Desc: "RemoStation 手机/平板/TV、PS Portal 掌机 / 官方 PS Remote Play（经安卓外出伴侣或 CLI 代理），或 remorelay-client 端口映射",
         f1Title: "零中转 · 严格限定家庭私网",
         f1Desc: "全部流量只在你自己的设备间点对点加密传输，基站严格仅放行 192.168 / 10 / 172.16 私网白名单端口，兼顾公网穿透与内网安全。",
         f2Title: "一套基站，不止游戏串流",
-        f2Desc: "一键启用 PS5/PS4、Moonlight/Sunshine、Xbox 与 NAS/SSH/RDP/Web 预设，内置 Wake-on-LAN 远程开机与 1~16 路并发连接。",
+        f2Desc: "一键启用 PS5/PS4、PS Portal 虚拟 PS5 局域网代理、Moonlight/Sunshine、Xbox 与 NAS/SSH/RDP/Web 预设，内置 Wake-on-LAN 与 1~16 路并发。",
         f3Title: "老旧设备直接能复活挂机",
         f3Desc: "下探 Android 6.0 / x86 电视盒、Windows 32 位与 Linux armv5 / 386 / mipsle / mips；内嵌现代 HTTPS 根证书并支持 --low-mem 48MiB 护航老硬件。",
+        portalKicker: "PS PORTAL · 掌机与官方 App 外出伴侣（v3.3 新增）",
+        portalTitle: "带上 PS Portal 掌机出门，5G 也能直连家里 PS5。",
+        portalSub: "把家里 PS5 通过基站的 V3 加密 + RS-FEC 抗丢包通道投影到身边局域网，无需公网 IP，解决手机自带热点搜不到 PS5 的痛点；外出伴侣端完全免费，无需额外购买授权。",
+        portalM1Title: "Android 随身手机「外出伴侣」",
+        portalM1Tag: "推荐 · APK 内置",
+        portalM1Desc: "在随身安卓手机装同一份 RemoRelay APK，顶部切到「外出伴侣」并粘贴家里基站配对链接。一键自动创建专属掌机热点与联网代理（192.168.49.1:8080），PS Portal 掌机或索尼官方 PS Remote Play 连上即可直连家里 PS5。",
+        portalM2Title: "随身电脑 remorelay-client --portal-proxy",
+        portalM2Tag: "免费 CLI · Win/Mac/Linux",
+        portalM2Desc: "在笔记本或随身软路由运行一行 --portal-proxy 命令，将家里 PS5 虚拟投影至当前局域网（9302 / 9295 / 9296 / 9297，支持 MTU 1200 上限与可选内置 HTTP 代理），同网下的 PS Portal 掌机与官方客户端可直接搜到并游玩。",
+        portalS1: "家里常驻任意 RemoRelay 基站",
+        portalS2: "随身手机开「外出伴侣」或电脑跑 --portal-proxy",
+        portalS3: "PS Portal 连专属热点并填代理 192.168.49.1:8080 即玩",
+        portalBtnAndroid: "下载 Android APK（含外出伴侣）",
+        portalBtnClient: "查看 CLI --portal-proxy 用法",
         platKicker: "MULTI-PLATFORM · 全形态家庭硬件",
         platTitle: "家里现成的设备，就能当基站。",
         platSub: "点击下方任意形态，直接跳转到对应的安装包与一键部署指引。",
         pc1Title: "Android 手机 / 电视盒子",
-        pc1Desc: "最低 Android 6.0，支持 ARM/x86 老手机老盒子插电常驻或电视遥控器开启。",
+        pc1Desc: "内置「家庭基站 / 外出伴侣」双模式：在家当基站，出门带 PS Portal 掌机连 5G。",
         pc2Title: "Windows 电脑",
         pc2Desc: "单文件绿色免安装（含 32 位老机型），带系统托盘与通用端口/WOL Web 看板。",
         pcMacTitle: "macOS / Mac mini",
@@ -2024,7 +2198,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pc4Title: "Linux · 树莓派 · 老路由器",
         pc4Desc: "含 armv5/386/mipsle/mips 静态单文件与 --low-mem 保护，兼容 procd/init.d。",
         pcClientTitle: "remorelay-client 通用伴侣",
-        pcClientDesc: "在外电脑一键映射 Moonlight/SSH/RDP、私网 SOCKS5 与 WOL 远程唤醒（免费免授权）。",
+        pcClientDesc: "支持 --portal-proxy（PS Portal 掌机代理）、Moonlight/SSH/RDP、私网 SOCKS5 与 WOL（免费免授权）。",
         pcGo: "前往下载 →",
         dlKicker: "DOWNLOAD & DEPLOY · 下载与部署中心",
         dlTitle: "选择你的家庭基站形态",
@@ -2036,16 +2210,19 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         tabLinux: "Linux / 树莓派 / 软路由",
         tabClient: "通用客户端 CLI",
         badgeTrial30: "30 分钟累计免费试用",
+        badgePortalCompanion: "内置 PS Portal 外出伴侣",
         badgeGreenPortable: "单文件绿色免安装",
         badgeWebUIPort: "局域网看板 :49296",
         andPanelTitle: "RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）",
-        andPanelSub: "单个安装包同时适配老安卓手机、平板与 Android TV / 当贝 / 小米盒子 / 机顶盒，内置现代 HTTPS 根证书与电视遥控器焦点导航。",
+        andPanelSub: "单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式，兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。",
         dlAndroidBtn: "下载 Android 通用 APK（v3.3.0）",
         buyAndBtn: "获取 Android 专用码 · ¥8",
         goUniversalBtn: "5 端通用码 · ¥18",
         andS1: "安装并允许前台通知",
         andS2: "开启基站并用随身设备扫码配对",
         andS3: "插电连 Wi-Fi 常驻家中使用",
+        andFoldPortalTitle: "PS Portal 掌机 / 官方 App「外出伴侣」使用步骤（v3.3 新增）",
+        andFoldPortalBody: "1. 家里已有任意一台 RemoRelay 基站运行中并复制其配对链接；2. 随身安卓手机打开 RemoRelay，顶部切换至「外出伴侣」，粘贴配对链接并点「开启外出伴侣」（保持 Wi-Fi 开关开启，将自动生成专属掌机热点）；3. 在 PS Portal 掌机连上该 Wi-Fi（提示无法上网选「保持连接」），进入 Wi-Fi 详情将代理设为「手动」，主机填 192.168.49.1、端口填 8080；4. 打开 PS Portal 或索尼官方 PS Remote Play 即可连回家里 PS5（外出伴侣端免费使用，只需家里基站已启用即可）。",
         andFoldBgTitle: "手机后台保活必看（小米 / 华为 / OPPO / vivo / 三星）",
         andFoldBgBody: "建议用家里闲置安卓手机长期插电运行：在系统设置中开启「允许自启动」→ 将 RemoRelay 的电池优化设为「无限制」→ 在最近任务卡片右上角点击「锁定」，即可长期稳定维持 UDP 直连监听。",
         andFoldTvTitle: "安卓电视 / 电视盒子安装与遥控器操作说明",
@@ -2091,8 +2268,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         linuxLegacyHint: "适用于树莓派 Zero / 老款群晖 (armv5)、32 位 x86 工控小主机 (386)、MT7621 小米/红米路由 (mipsle) 与 ath79 老路由 (mips)。小内存设备推荐附带 --low-mem 启动参数。",
         linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS 软路由一键安装",
         clientPanelTitle: "remorelay-client 通用私网客户端（免费免授权）",
-        clientPanelSub: "配套随身电脑使用，直接复用家里基站的加密打洞与抗弱网通道。无需额外付费或注册，支持 Moonlight/Sunshine 一键映射、自定义 TCP/UDP 转发、仅私网 SOCKS5 代理、WOL 远程开机与 JSON 配置文件。",
-        clientUsageTitle: "常用直连与 WOL 唤醒命令示例",
+        clientPanelSub: "配套随身电脑使用，直接复用家里基站的加密打洞与抗弱网通道。无需额外付费或注册，支持 --portal-proxy 虚拟 PS5 局域网代理（兼容 PS Portal 掌机与官方 App）、Moonlight/Sunshine 一键映射、自定义 TCP/UDP 转发、仅私网 SOCKS5 代理、WOL 远程开机与 JSON 配置文件。",
+        clientUsageTitle: "常用直连、PS Portal 代理与 WOL 唤醒命令示例",
         foldHashSummary: "文件安全校验（SHA-256）",
         copyBtn: "复制",
         copiedToast: "已复制到剪贴板",
@@ -2129,12 +2306,15 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         a3: "单码最多同时绑定 5 台设备。旧设备在线时点一下「移除授权」即可释放槽位；若旧设备已损毁或重装，发邮件带上订单或激活码即可协助清理槽位。",
         q4: "我的游戏画面、手柄操作或主机账号会经过开发者服务器吗？",
         a4: "不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。",
-        footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux / 通用客户端）。PlayStation 与 PS5 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
+        q5: "支持索尼 PlayStation Portal（PS 掌机）或官方 PS Remote Play 出门用 5G 玩吗？",
+        a5: "支持（v3.3 新增）。家里保持任意一台 RemoRelay 基站运行后，在随身安卓手机装同一份 RemoRelay APK 切到「外出伴侣」开启专属掌机热点（在 PS Portal 的该 Wi-Fi 中将代理设为手动 192.168.49.1:8080），或在随身电脑运行免费的 remorelay-client --portal-proxy，即可让 PS Portal 与官方 App 通过家庭基站稳定连回家里 PS5；外出伴侣端完全免费，无需额外购买授权。",
+        footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux / 通用客户端）。PlayStation、PS5 与 PlayStation Portal 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
       },
       "en-US": {
         pageTitle: "RemoRelay · Private Home Direct Base Station",
         brandTag: "Home Base Station",
         navArch: "How It Works",
+        navPortal: "PS Portal",
         navPlats: "Hardware",
         navDownload: "Downloads",
         navLicense: "Licensing",
@@ -2142,7 +2322,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         navCta: "Download",
         heroPill: "V3 Encrypted Transport · RS-FEC Packet Recovery",
         heroTitle: "Turn Your Home Into a Private Relay.",
-        heroSub: "A lightweight private-LAN base station running on a spare Android device, older PC, macOS, NAS, or OpenWrt router — reach your PS5/PS4, Moonlight PC, Xbox, NAS/SSH/RDP, and Wake-on-LAN over 5G with zero router port forwarding.",
+        heroSub: "A lightweight private-LAN base station running on a spare Android device, older PC, macOS, NAS, or OpenWrt router — reach your PS5/PS4 (supporting RemoStation plus PS Portal & official PS Remote Play via Outbound Companion), Moonlight PC, Xbox, NAS/SSH/RDP, and Wake-on-LAN over 5G with zero router port forwarding.",
         heroBtnDl: "Choose Platform & Deploy",
         heroBtnLic: "View One-Time License",
         m1Desc: "Forward error correction keeps controls crisp on 5G",
@@ -2159,18 +2339,32 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         node2Desc: "Home Base Station · Auto NAT traversal, TCP/UDP multiplexing, multi-session & low-mem support",
         linkWan: "5G / Remote Wi-Fi Direct",
         node3Title: "Mobile & Remote Clients",
-        node3Desc: "RemoStation app on iOS/Apple devices, or free remorelay-client for local port-forward / LAN SOCKS5",
+        node3Desc: "RemoStation app, PlayStation Portal / official PS Remote Play (via Android Companion or CLI proxy), or remorelay-client port forwarding",
         f1Title: "Zero Relay Servers, LAN-Only Guardrails",
         f1Desc: "All traffic travels peer-to-peer between your own devices, and the station strictly enforces RFC1918 private-IP and whitelisted port boundaries.",
         f2Title: "One Station Beyond Console Streaming",
-        f2Desc: "Enable PS5/PS4, Moonlight/Sunshine, Xbox, and NAS/SSH/RDP/Web presets in one click with built-in Wake-on-LAN and 1–16 concurrent sessions.",
+        f2Desc: "Enable PS5/PS4, PS Portal virtual LAN PS5 proxy, Moonlight/Sunshine, Xbox, and NAS/SSH/RDP/Web presets in one click with Wake-on-LAN and 1–16 sessions.",
         f3Title: "Revives Older & Low-Memory Devices",
         f3Desc: "Supports Android 6.0 / x86 boxes, Windows 32-bit, Linux armv5 / 386 / mipsle / mips, embedded modern HTTPS root CAs, and --low-mem (48 MiB) protection.",
+        portalKicker: "PS PORTAL · HANDHELD COMPANION (NEW IN V3.3)",
+        portalTitle: "Take PlayStation Portal Away on 5G.",
+        portalSub: "Project your home PS5 onto your local travel network over V3 encrypted, RS-FEC protected relay transport — no public IP required, fixing standard phone hotspots that fail to discover home consoles. The companion side is completely free with no extra license.",
+        portalM1Title: "Android Pocket Phone Companion Mode",
+        portalM1Tag: "Recommended · Built into APK",
+        portalM1Desc: "Install the same RemoRelay APK on your everyday Android phone, switch the top tab to Companion, and paste your home base station link. One tap creates a dedicated handheld hotspot and proxy (192.168.49.1:8080) so PS Portal or official PS Remote Play connects straight home.",
+        portalM2Title: "Laptop / Travel Router remorelay-client --portal-proxy",
+        portalM2Tag: "Free CLI · Win/Mac/Linux",
+        portalM2Desc: "Run one --portal-proxy command on your laptop or portable router to mirror your home PS5 onto the local network (ports 9302 / 9295 / 9296 / 9297 with MTU 1200 cap and optional built-in HTTP proxy) so PS Portal and official clients on the same Wi-Fi discover and play.",
+        portalS1: "Keep any RemoRelay base station running at home",
+        portalS2: "Start Android Companion or run --portal-proxy",
+        portalS3: "Connect PS Portal to the hotspot & set proxy 192.168.49.1:8080",
+        portalBtnAndroid: "Get Android APK (with Companion)",
+        portalBtnClient: "View CLI --portal-proxy Usage",
         platKicker: "MULTI-PLATFORM · USE WHAT YOU ALREADY OWN",
         platTitle: "Any Spare Home Device Works.",
         platSub: "Select any hardware below to jump straight to its installer and setup guide.",
         pc1Title: "Android Phone / TV Box",
-        pc1Desc: "Runs on Android 6.0+ (ARM & x86) spare phones or TV boxes with D-Pad support.",
+        pc1Desc: "Dual-mode APK (Home Relay + Pocket Companion): run at home or carry on 5G for PS Portal.",
         pc2Title: "Windows PC",
         pc2Desc: "Single portable executable (64-bit, ARM64 & 32-bit x86) with tray & preset/WOL Web UI.",
         pcMacTitle: "macOS / Mac mini",
@@ -2180,7 +2374,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pc4Title: "Linux · Raspberry Pi · Routers",
         pc4Desc: "Static binaries for 7 arches (incl. armv5/386/mipsle/mips), systemd/procd/init.d & --low-mem.",
         pcClientTitle: "remorelay-client Companion",
-        pcClientDesc: "Free CLI client on your laptop to map Moonlight/SSH/RDP, LAN SOCKS5 & trigger WOL.",
+        pcClientDesc: "Free CLI supporting --portal-proxy (PS Portal), Moonlight/SSH/RDP, LAN SOCKS5 & WOL.",
         pcGo: "Deploy →",
         dlKicker: "DOWNLOAD & DEPLOY",
         dlTitle: "Choose Your Base Station Platform",
@@ -2192,16 +2386,19 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         tabLinux: "Linux / Pi / Routers",
         tabClient: "Universal Client CLI",
         badgeTrial30: "30-Min Cumulative Trial",
+        badgePortalCompanion: "Built-in PS Portal Companion",
         badgeGreenPortable: "Single Portable EXE",
         badgeWebUIPort: "LAN Web UI :49296",
         andPanelTitle: "RemoRelay for Android (Phone · Tablet · TV Box)",
-        andPanelSub: "One universal APK supporting Android 6.0+ phones, tablets, x86/ARM TV boxes, embedded modern root CAs, 16 KB page alignment, and D-Pad navigation.",
+        andPanelSub: "One universal APK with both Home Base Station mode and Pocket Companion mode (for PS Portal / official PS Remote Play), supporting Android 6.0+ phones, tablets, x86/ARM TV boxes, 16 KB page alignment, and D-Pad navigation.",
         dlAndroidBtn: "Download Universal APK (v3.3.0)",
         buyAndBtn: "Android Key · $1.99",
         goUniversalBtn: "Universal Key · $2.99",
         andS1: "Install & allow foreground notification",
         andS2: "Start station & scan QR to pair",
         andS3: "Keep plugged in on home Wi-Fi",
+        andFoldPortalTitle: "PS Portal / Official App Companion Setup Guide (New in v3.3)",
+        andFoldPortalBody: "1. Keep any RemoRelay base station running at home and copy its pairing link. 2. On your pocket Android phone, open RemoRelay, switch to the Companion tab, paste the link, and tap Start Companion (keep Wi-Fi enabled to start the dedicated handheld hotspot). 3. Join that Wi-Fi on PS Portal (tap Keep Connection if prompted for no internet) and set Manual HTTP Proxy to 192.168.49.1 port 8080. 4. Open PS Portal or official PS Remote Play to reach your home PS5 (Companion mode is free; only the home base station needs to be active).",
         andFoldBgTitle: "Background Keep-Alive Tips (Xiaomi / Huawei / OPPO / vivo / Samsung)",
         andFoldBgBody: "For 24/7 stability on a spare Android phone: enable Auto-Start, set battery optimization for RemoRelay to Unrestricted, and lock its card in Recent Apps.",
         andFoldTvTitle: "Android TV / TV Box Installation & Remote Tips",
@@ -2247,8 +2444,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         linuxLegacyHint: "For Raspberry Pi Zero / older NAS (armv5), 32-bit x86 boxes (386), MT7621 routers (mipsle), and ath79 routers (mips). Pass --low-mem on constrained devices.",
         linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS One-Line Install",
         clientPanelTitle: "remorelay-client Universal Client (Free Companion)",
-        clientPanelSub: "Run on your laptop away from home to connect through your own base station. No extra license required: supports one-click Moonlight/Sunshine presets, custom TCP/UDP forwarding, private-LAN SOCKS5, WOL wake, and JSON config files (--config).",
-        clientUsageTitle: "Common Forwarding & WOL Command Examples",
+        clientPanelSub: "Run on your laptop away from home to connect through your own base station. No extra license required: supports --portal-proxy virtual PS5 LAN bridge (for PlayStation Portal and official PS Remote Play), one-click Moonlight/Sunshine presets, custom TCP/UDP forwarding, private-LAN SOCKS5, WOL wake, and JSON config files (--config).",
+        clientUsageTitle: "Common Forwarding, PS Portal Proxy & WOL Command Examples",
         foldHashSummary: "File Verification (SHA-256)",
         copyBtn: "Copy",
         copiedToast: "Copied to clipboard",
@@ -2285,7 +2482,9 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         a3: "Each key supports up to 5 simultaneous devices. Click 'Remove License' while online to free a slot immediately, or email support with your order/key if an old machine is no longer accessible.",
         q4: "Do my video stream, inputs, or console credentials pass through your servers?",
         a4: "Never. Video, audio, controller input, and pairing secrets travel strictly end-to-end encrypted between your own console, home base station, and remote device. See our Privacy Notice for full details.",
-        footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / macOS / Docker NAS / Linux / Universal Client). PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
+        q5: "Does it work with PlayStation Portal (PS handheld) or the official PS Remote Play app over 5G?",
+        a5: "Yes (new in v3.3). With any RemoRelay base station running at home, switch the same Android APK on your pocket phone to Companion mode to start a dedicated handheld hotspot (set Manual Proxy 192.168.49.1:8080 on PS Portal), or run the free remorelay-client --portal-proxy on a travel PC/router. The companion side is completely free and needs no extra license.",
+        footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / macOS / Docker NAS / Linux / Universal Client). PlayStation, PS5, and PlayStation Portal are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
       }
     };
 
