@@ -876,6 +876,63 @@
       margin-bottom: 22px;
     }
 
+    .store-alt-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(5, 11, 26, 0.48);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+    }
+
+    .store-alt-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .store-alt-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 14.5px;
+      color: #fff;
+    }
+
+    .store-alt-copy p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .store-alt-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: var(--ice);
+      background: rgba(207, 226, 255, 0.08);
+      border: 1px solid rgba(207, 226, 255, 0.16);
+    }
+
+    .store-alt-tag.is-ok {
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+
+    .store-alt-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+
     .mini-steps {
       display: flex;
       flex-wrap: wrap;
@@ -1651,6 +1708,20 @@
             <a id="dlWin386Btn" class="btn btn-glass" href="#" data-i18n="dlWin386">Windows 32 位（老电脑）</a>
             <a id="buyWindowsBtn" class="btn btn-accent" href="#license" data-i18n="buyWinBtn">获取 Windows 专用码 · ¥8</a>
           </div>
+          <div class="store-alt-card">
+            <div class="store-alt-copy">
+              <div class="store-alt-head">
+                <strong data-i18n="winStoreTitle">Microsoft Store 备选下载</strong>
+                <span class="store-alt-tag" data-i18n="winStoreVerTag">当前 v3.1.4</span>
+                <span class="store-alt-tag is-ok" data-i18n="winStoreSignTag">免 SmartScreen 提示</span>
+              </div>
+              <p data-i18n="winStoreDesc">微软商店官方签名版（x64 / ARM64，支持自动更新）；当前商店版为 v3.1.4，落后于上方 v3.3.0 绿色版，若需最新功能请优先下载上方绿色版。</p>
+            </div>
+            <a id="dlWinStoreBtn" class="btn btn-glass store-alt-btn" href="https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></svg>
+              <span data-i18n="dlWinStoreBtn">前往 Microsoft Store</span>
+            </a>
+          </div>
           <div class="mini-steps">
             <span class="mini-step"><span class="step-dot">1</span><span data-i18n="winS1">双击打开并允许防火墙放行</span></span>
             <span class="mini-step"><span class="step-dot">2</span><span data-i18n="winS2">随身设备扫码绑定基站</span></span>
@@ -1660,7 +1731,7 @@
             <details class="clean-fold">
               <summary data-i18n="foldSmartSummary">首次打开遇到 Windows SmartScreen 提示怎么办？</summary>
               <div class="fold-body" data-i18n="foldSmartBody">
-                独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；可通过下方 SHA-256 核对文件完整性。
+                独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；也可改选上方 Microsoft Store 备选下载（微软官方签名，当前为 v3.1.4，无弹窗），或通过下方 SHA-256 核对文件完整性。
               </div>
             </details>
             <details class="clean-fold">
@@ -2081,6 +2152,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
       WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
       WINDOWS_386_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-386.exe",
+      WINDOWS_STORE_URL_ZH: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN",
+      WINDOWS_STORE_URL_EN: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=en-us&gl=US",
       AMD64_SHA256: "dd90f2332b0e30be9946db5d0af57c39fb293828179eab37aa97f600bb1f1fbd",
       ARM64_SHA256: "98e83e82e21dd578de03971cddb8173458f38a81c58dbcbddc41d72106992f8a",
       WINDOWS_386_SHA256: "a3449e5c75ae86b5f58b53972ad7d2ad23a3b0bec44750b35f6eaf4548ed32cd",
@@ -2233,11 +2306,16 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         dlWinArm: "Windows ARM64",
         dlWin386: "Windows 32 位（老电脑）",
         buyWinBtn: "获取 Windows 专用码 · ¥8",
+        winStoreTitle: "Microsoft Store 备选下载",
+        winStoreVerTag: "当前 v3.1.4",
+        winStoreSignTag: "免 SmartScreen 提示",
+        winStoreDesc: "微软商店官方签名版（x64 / ARM64，支持自动更新）；当前商店版为 v3.1.4，落后于上方 v3.3.0 绿色版，若需最新功能请优先下载上方绿色版。",
+        dlWinStoreBtn: "前往 Microsoft Store",
         winS1: "双击打开并允许防火墙放行",
         winS2: "随身设备扫码绑定基站",
         winS3: "出门切基站模式流畅开玩",
         foldSmartSummary: "首次打开遇到 Windows SmartScreen 提示怎么办？",
-        foldSmartBody: "独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；可通过下方 SHA-256 核对文件完整性。",
+        foldSmartBody: "独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；也可改选上方 Microsoft Store 备选下载（微软官方签名，当前为 v3.1.4，无弹窗），或通过下方 SHA-256 核对文件完整性。",
         macPanelTitle: "RemoRelay macOS 独立家庭直连基站",
         macPanelSub: "原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。",
         dlMacDmgBtn: "下载 macOS 通用 DMG（v3.3.0）",
@@ -2409,11 +2487,16 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         dlWinArm: "Windows ARM64",
         dlWin386: "Windows 32-bit (x86)",
         buyWinBtn: "Windows Key · $1.99",
+        winStoreTitle: "Microsoft Store (Alternative)",
+        winStoreVerTag: "Currently v3.1.4",
+        winStoreSignTag: "No SmartScreen prompt",
+        winStoreDesc: "Microsoft-signed MSIX build (x64 / ARM64, auto-updates via Store). Currently on v3.1.4 (behind the v3.3.0 portable builds above); use the portable builds above for the latest features.",
+        dlWinStoreBtn: "Get from Microsoft Store",
         winS1: "Launch & allow firewall access",
         winS2: "Scan QR code to bind station",
         winS3: "Connect via Base Station away from home",
         foldSmartSummary: "Windows SmartScreen warning on first launch?",
-        foldSmartBody: "As an indie binary without an EV code-signing certificate, Windows may show a SmartScreen prompt on first run. Click 'More info' → 'Run anyway', and verify the SHA-256 checksum below if desired.",
+        foldSmartBody: "As an indie binary without an EV code-signing certificate, Windows may show a SmartScreen prompt on first run. Click 'More info' → 'Run anyway', or use the Microsoft Store alternative above (Microsoft-signed, currently v3.1.4, no SmartScreen prompt), and verify the SHA-256 checksum below if desired.",
         macPanelTitle: "RemoRelay for macOS (Universal)",
         macPanelSub: "Developer ID signed Universal macOS build supporting both Apple Silicon and Intel Macs (macOS 11+). Runs quietly in the menu bar with built-in anti-App-Nap protection.",
         dlMacDmgBtn: "Download Universal DMG (v3.3.0)",
@@ -2661,6 +2744,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       const supportEmail = lang === "zh-CN" ? CONFIG.SUPPORT_EMAIL_ZH : CONFIG.SUPPORT_EMAIL_EN;
       $("supportEmailLink").href = `mailto:${supportEmail}`;
       $("supportEmailLink").textContent = supportEmail;
+      $("dlWinStoreBtn").href = lang === "en-US" ? CONFIG.WINDOWS_STORE_URL_EN : CONFIG.WINDOWS_STORE_URL_ZH;
 
       for (const el of document.querySelectorAll("[data-i18n]")) {
         const key = el.dataset.i18n;
