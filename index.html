@@ -882,11 +882,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       margin-bottom: 18px;
       border-radius: 16px;
-      background: rgba(5, 11, 26, 0.48);
-      border: 1px solid rgba(207, 226, 255, 0.16);
+      background: linear-gradient(155deg, rgba(22, 104, 255, 0.16), rgba(5, 11, 26, 0.62));
+      border: 1px solid rgba(0, 229, 255, 0.34);
     }
 
     .store-alt-copy {
@@ -927,10 +927,26 @@
       border-color: rgba(52, 211, 153, 0.34);
     }
 
+    .store-alt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .store-alt-btn {
       flex-shrink: 0;
       padding: 10px 16px;
       font-size: 13.5px;
+    }
+
+    .dl-group-label {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
     }
 
     .mini-steps {
@@ -1696,31 +1712,35 @@
         <!-- Panel 2: Windows -->
         <div id="panel-windows" class="glass-card dl-panel" role="tabpanel" data-plat-panel="windows" hidden>
           <h3 class="dl-panel-title" data-i18n="winTitle">RemoRelay Windows 家庭直连基站</h3>
-          <p class="dl-panel-sub" data-i18n="winSub">单文件绿色免安装，自带系统托盘与局域网 Web 看板，支持开机自启；先累计免费试用 30 分钟，满意再一码解锁。</p>
+          <p class="dl-panel-sub" data-i18n="winSub">推荐通过微软商店安装（官方签名免 SmartScreen、自动更新），也提供绿色单文件直链；均带系统托盘与局域网 Web 看板，先累计免费试用 30 分钟，满意再一码解锁。</p>
           <div class="plat-badges">
             <span class="plat-badge">Windows 10 / 11</span>
             <span class="plat-badge" data-i18n="badgeGreenPortable">单文件绿色免安装</span>
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
-          <div class="dl-actions">
-            <a id="dlAmd64Btn" class="btn btn-primary" href="#" data-i18n="dlWin64">下载 Windows 64 位（主流电脑）</a>
-            <a id="dlArm64Btn" class="btn btn-glass" href="#" data-i18n="dlWinArm">Windows ARM64</a>
-            <a id="dlWin386Btn" class="btn btn-glass" href="#" data-i18n="dlWin386">Windows 32 位（老电脑）</a>
-            <a id="buyWindowsBtn" class="btn btn-accent" href="#license" data-i18n="buyWinBtn">获取 Windows 专用码 · ¥8</a>
-          </div>
           <div class="store-alt-card">
             <div class="store-alt-copy">
               <div class="store-alt-head">
-                <strong data-i18n="winStoreTitle">Microsoft Store 备选下载</strong>
-                <span class="store-alt-tag" data-i18n="winStoreVerTag">当前 v3.1.4</span>
-                <span class="store-alt-tag is-ok" data-i18n="winStoreSignTag">免 SmartScreen 提示</span>
+                <strong data-i18n="winStoreTitle">Microsoft Store 官方版</strong>
+                <span class="store-alt-tag is-ok" data-i18n="winStoreSignTag">推荐 · 免 SmartScreen</span>
+                <span class="store-alt-tag" data-i18n="winStoreVerTag">始终最新 · 自动更新</span>
               </div>
-              <p data-i18n="winStoreDesc">微软商店官方签名版（x64 / ARM64，支持自动更新）；当前商店版为 v3.1.4，落后于上方 v3.3.0 绿色版，若需最新功能请优先下载上方绿色版。</p>
+              <p data-i18n="winStoreDesc">微软官方签名版（x64 / ARM64），商店更新后始终自动获取最新版；可直接下载约 0.8 MB 微软官方安装器，或跳转商店页面安装。</p>
             </div>
-            <a id="dlWinStoreBtn" class="btn btn-glass store-alt-btn" href="https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN" target="_blank" rel="noopener noreferrer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></svg>
-              <span data-i18n="dlWinStoreBtn">前往 Microsoft Store</span>
-            </a>
+            <div class="store-alt-actions">
+              <a id="dlWinStoreInstallerBtn" class="btn btn-primary store-alt-btn" href="https://get.microsoft.com/installer/download/9P701MPM7Q0J" target="_blank" rel="noopener noreferrer" data-i18n="dlWinStoreInstallerBtn">下载微软安装包 (.exe)</a>
+              <a id="dlWinStoreBtn" class="btn btn-glass store-alt-btn" href="https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></svg>
+                <span data-i18n="dlWinStoreBtn">前往 Microsoft Store</span>
+              </a>
+            </div>
+          </div>
+          <div class="dl-group-label" data-i18n="winPortableGroupLabel">方式三 · 绿色单文件免安装直链（便携 / 无商店 LTSC·Server / 32 位老电脑）</div>
+          <div class="dl-actions">
+            <a id="dlAmd64Btn" class="btn btn-glass" href="#" data-i18n="dlWin64">下载 Windows 64 位（主流电脑）</a>
+            <a id="dlArm64Btn" class="btn btn-glass" href="#" data-i18n="dlWinArm">Windows ARM64</a>
+            <a id="dlWin386Btn" class="btn btn-glass" href="#" data-i18n="dlWin386">Windows 32 位（老电脑）</a>
+            <a id="buyWindowsBtn" class="btn btn-accent" href="#license" data-i18n="buyWinBtn">获取 Windows 专用码 · ¥8</a>
           </div>
           <div class="mini-steps">
             <span class="mini-step"><span class="step-dot">1</span><span data-i18n="winS1">双击打开并允许防火墙放行</span></span>
@@ -1731,7 +1751,7 @@
             <details class="clean-fold">
               <summary data-i18n="foldSmartSummary">首次打开遇到 Windows SmartScreen 提示怎么办？</summary>
               <div class="fold-body" data-i18n="foldSmartBody">
-                独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；也可改选上方 Microsoft Store 备选下载（微软官方签名，当前为 v3.1.4，无弹窗），或通过下方 SHA-256 核对文件完整性。
+                若希望完全零弹窗，建议直接点击上方「下载微软安装包 (.exe)」或「前往 Microsoft Store」（微软官方签名、自动更新）。绿色单文件版因未附加商业 EV 证书，首次运行如遇蓝色保护弹窗，点击「更多信息」→「仍要运行」即可，也可通过下方 SHA-256 核对完整性。
               </div>
             </details>
             <details class="clean-fold">
@@ -2152,6 +2172,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
       WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
       WINDOWS_386_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-386.exe",
+      WINDOWS_STORE_INSTALLER_URL: "https://get.microsoft.com/installer/download/9P701MPM7Q0J",
       WINDOWS_STORE_URL_ZH: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN",
       WINDOWS_STORE_URL_EN: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=en-us&gl=US",
       AMD64_SHA256: "dd90f2332b0e30be9946db5d0af57c39fb293828179eab37aa97f600bb1f1fbd",
@@ -2301,21 +2322,23 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         andFoldTvTitle: "安卓电视 / 电视盒子安装与遥控器操作说明",
         andFoldTvBody: "将下载好的 RemoRelay-android-universal.apk 拷入 U 盘或通过局域网传包工具安装到电视盒子。界面已适配电视方向键，打开后即可一键开启基站并直接扫描电视大屏二维码完成绑定。",
         winTitle: "RemoRelay Windows 家庭直连基站",
-        winSub: "单文件绿色免安装，自带系统托盘与局域网 Web 看板，支持开机自启；先累计免费试用 30 分钟，满意再一码解锁。",
+        winSub: "推荐通过微软商店安装（官方签名免 SmartScreen、自动更新），也提供绿色单文件直链；均带系统托盘与局域网 Web 看板，先累计免费试用 30 分钟，满意再一码解锁。",
         dlWin64: "下载 Windows 64 位（主流电脑）",
         dlWinArm: "Windows ARM64",
         dlWin386: "Windows 32 位（老电脑）",
         buyWinBtn: "获取 Windows 专用码 · ¥8",
-        winStoreTitle: "Microsoft Store 备选下载",
-        winStoreVerTag: "当前 v3.1.4",
-        winStoreSignTag: "免 SmartScreen 提示",
-        winStoreDesc: "微软商店官方签名版（x64 / ARM64，支持自动更新）；当前商店版为 v3.1.4，落后于上方 v3.3.0 绿色版，若需最新功能请优先下载上方绿色版。",
+        winStoreTitle: "Microsoft Store 官方版",
+        winStoreVerTag: "始终最新 · 自动更新",
+        winStoreSignTag: "推荐 · 免 SmartScreen",
+        winStoreDesc: "微软官方签名版（x64 / ARM64），商店更新后始终自动获取最新版；可直接下载约 0.8 MB 微软官方安装器，或跳转商店页面安装。",
+        dlWinStoreInstallerBtn: "下载微软安装包 (.exe)",
         dlWinStoreBtn: "前往 Microsoft Store",
+        winPortableGroupLabel: "方式三 · 绿色单文件免安装直链（便携 / 无商店 LTSC·Server / 32 位老电脑）",
         winS1: "双击打开并允许防火墙放行",
         winS2: "随身设备扫码绑定基站",
         winS3: "出门切基站模式流畅开玩",
         foldSmartSummary: "首次打开遇到 Windows SmartScreen 提示怎么办？",
-        foldSmartBody: "独立工具未附加昂贵商业 EV 证书，首次打开如遇到 Windows 蓝色保护弹窗，点击「更多信息」→「仍要运行」即可正常启动；也可改选上方 Microsoft Store 备选下载（微软官方签名，当前为 v3.1.4，无弹窗），或通过下方 SHA-256 核对文件完整性。",
+        foldSmartBody: "若希望完全零弹窗，建议直接点击上方「下载微软安装包 (.exe)」或「前往 Microsoft Store」（微软官方签名、自动更新）。绿色单文件版因未附加商业 EV 证书，首次运行如遇蓝色保护弹窗，点击「更多信息」→「仍要运行」即可，也可通过下方 SHA-256 核对完整性。",
         macPanelTitle: "RemoRelay macOS 独立家庭直连基站",
         macPanelSub: "原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。",
         dlMacDmgBtn: "下载 macOS 通用 DMG（v3.3.0）",
@@ -2482,21 +2505,23 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         andFoldTvTitle: "Android TV / TV Box Installation & Remote Tips",
         andFoldTvBody: "Copy RemoRelay-android-universal.apk via USB drive or LAN transfer onto your TV box. The UI is fully navigable with a standard D-Pad remote and displays a large pairing QR code.",
         winTitle: "RemoRelay for Windows",
-        winSub: "Single portable executable with system tray, auto-start, and local web dashboard. Includes a 30-minute cumulative free trial.",
+        winSub: "Recommended via Microsoft Store (Microsoft-signed, no SmartScreen prompt, auto-updates), or grab a portable standalone EXE below. Includes system tray, LAN Web UI, and a 30-minute cumulative free trial.",
         dlWin64: "Download Windows x64",
         dlWinArm: "Windows ARM64",
         dlWin386: "Windows 32-bit (x86)",
         buyWinBtn: "Windows Key · $1.99",
-        winStoreTitle: "Microsoft Store (Alternative)",
-        winStoreVerTag: "Currently v3.1.4",
-        winStoreSignTag: "No SmartScreen prompt",
-        winStoreDesc: "Microsoft-signed MSIX build (x64 / ARM64, auto-updates via Store). Currently on v3.1.4 (behind the v3.3.0 portable builds above); use the portable builds above for the latest features.",
-        dlWinStoreBtn: "Get from Microsoft Store",
+        winStoreTitle: "Microsoft Store Official",
+        winStoreVerTag: "Always Latest · Auto-Update",
+        winStoreSignTag: "Recommended · No SmartScreen",
+        winStoreDesc: "Microsoft-signed release (x64 / ARM64) that always installs the latest Store version and updates automatically—download the official web installer (~0.8 MB) or open Microsoft Store.",
+        dlWinStoreInstallerBtn: "Download Store Installer (.exe)",
+        dlWinStoreBtn: "Open Microsoft Store",
+        winPortableGroupLabel: "Option 3 · Portable Standalone EXE (No Store / LTSC · Server / 32-bit)",
         winS1: "Launch & allow firewall access",
         winS2: "Scan QR code to bind station",
         winS3: "Connect via Base Station away from home",
         foldSmartSummary: "Windows SmartScreen warning on first launch?",
-        foldSmartBody: "As an indie binary without an EV code-signing certificate, Windows may show a SmartScreen prompt on first run. Click 'More info' → 'Run anyway', or use the Microsoft Store alternative above (Microsoft-signed, currently v3.1.4, no SmartScreen prompt), and verify the SHA-256 checksum below if desired.",
+        foldSmartBody: "For zero SmartScreen warnings, use 'Download Store Installer (.exe)' or 'Open Microsoft Store' above (Microsoft-signed with automatic updates). For portable EXE builds without an EV code-signing certificate, click 'More info' → 'Run anyway' on first launch and verify the SHA-256 checksum below if desired.",
         macPanelTitle: "RemoRelay for macOS (Universal)",
         macPanelSub: "Developer ID signed Universal macOS build supporting both Apple Silicon and Intel Macs (macOS 11+). Runs quietly in the menu bar with built-in anti-App-Nap protection.",
         dlMacDmgBtn: "Download Universal DMG (v3.3.0)",
@@ -2630,6 +2655,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
     function wireDownloads() {
       $("dlAndroidApkBtn").href = CONFIG.ANDROID_APK_URL;
       $("dlMacDmgBtn").href = CONFIG.MACOS_DMG_URL;
+      $("dlWinStoreInstallerBtn").href = CONFIG.WINDOWS_STORE_INSTALLER_URL;
       $("dlAmd64Btn").href = CONFIG.WINDOWS_AMD64_URL;
       $("dlArm64Btn").href = CONFIG.WINDOWS_ARM64_URL;
       $("dlWin386Btn").href = CONFIG.WINDOWS_386_URL;
