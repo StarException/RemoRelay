@@ -1332,7 +1332,7 @@
         </a>
         <div class="nav-links">
           <a class="nav-link" href="#architecture" data-i18n="navArch">工作原理</a>
-          <a class="nav-link" href="#portal" data-i18n="navPortal">PS 掌机</a>
+          <a class="nav-link" href="#portal" data-i18n="navPortal">PS Portal 掌机</a>
           <a class="nav-link" href="#platforms" data-i18n="navPlats">支持设备</a>
           <a class="nav-link" href="#download" data-i18n="navDownload">下载部署</a>
           <a class="nav-link" href="#license" data-i18n="navLicense">授权方案</a>
@@ -1417,7 +1417,7 @@
               <div class="arch-node-icon">
                 <img src="./assets/remorelay-icon-128.png" alt="RemoRelay" />
               </div>
-              <h3>RemoRelay v3.3</h3>
+              <h3>RemoRelay v3.4</h3>
               <p data-i18n="node2Desc">家庭直连基站 · 自动 NAT 穿透、V3/TCP/UDP 多路复用、多人并发与老设备低内存模式</p>
             </div>
 
@@ -1543,7 +1543,7 @@
                   <line x1="10" y1="18" x2="14" y2="18"/>
                 </svg>
               </div>
-              <span class="plat-tag">APK v3.3.0</span>
+              <span class="plat-tag">APK v3.4.0</span>
             </div>
             <h3 data-i18n="pc1Title">Android 手机 / 电视盒子</h3>
             <p data-i18n="pc1Desc">内置「家庭基站 / 外出伴侣」双模式：在家当基站，出门带 PS Portal 掌机连 5G。</p>
@@ -1574,7 +1574,7 @@
                   <path d="M2 20h20"/>
                 </svg>
               </div>
-              <span class="plat-tag">DMG v3.3.0</span>
+              <span class="plat-tag">DMG v3.4.0</span>
             </div>
             <h3 data-i18n="pcMacTitle">macOS / Mac mini</h3>
             <p data-i18n="pcMacDesc">通用桌面包（Apple Silicon 与 Intel），菜单栏静默常驻。</p>
@@ -1631,6 +1631,73 @@
       </div>
     </section>
 
+    <!-- PS Portal Companion Suite -->
+    <section id="portal-suite">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="portalSuiteKicker">PS PORTAL COMPANION · 掌机外出伴侣（免费免授权）</span>
+          <h2 class="section-title" data-i18n="portalSuiteTitle">带一台 PS Portal 出门，家里基站 + 随身伴侣随时开玩。</h2>
+          <p class="section-sub" data-i18n="portalSuiteSub">外出伴侣本身永久免费、免单独授权，直接复用家里基站的加密直连通道；原生支持 HTTP 204 联网探针秒过、PS5 休眠口令被动学习与一键提前唤醒、串流空闲自动省电。</p>
+        </div>
+
+        <div class="bento-3">
+          <div class="glass-card bento-card">
+            <div class="bento-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <h3 data-i18n="portalC1Title">Android 手机一键伴侣</h3>
+            <p data-i18n="portalC1Desc">安装同一款 RemoRelay APK，切到「外出伴侣」粘贴家里基站配对链接，开启系统热点或 Wi-Fi Direct 即可让 PS Portal 连回家；支持三灯状态、下拉快捷磁贴与一键唤醒休眠 PS5。</p>
+            <div style="margin-top: 14px;">
+              <button class="copy-mini" type="button" data-jump-plat="android" data-i18n="portalJumpAndroid">下载 Android APK →</button>
+            </div>
+          </div>
+
+          <div class="glass-card bento-card">
+            <div class="bento-badge coral" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="13" width="20" height="7" rx="2"/>
+                <path d="M6 13V6M18 13V6M9.5 16.5h.01M13.5 16.5h.01"/>
+              </svg>
+            </div>
+            <h3 data-i18n="portalC2Title">便携路由器一键伴侣（GL.iNet / OpenWrt / iStoreOS）</h3>
+            <p data-i18n="portalC2Desc">iPhone 用户与酒店出差主力形态。执行一行脚本后插充电宝或接 iPhone USB 共享网络，手机连路由器 Wi-Fi 打开 http://路由器IP:49297，用 admin 和安装提示中的密码登录，绑定基站并勾选开机自动连接，PS Portal 连 5GHz Wi-Fi 即开即玩。</p>
+          </div>
+
+          <div class="glass-card bento-card">
+            <div class="bento-badge ice" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="18" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 data-i18n="portalC3Title">Windows / macOS 电脑伴侣</h3>
+            <p data-i18n="portalC3Desc">打开桌面版 RemoRelay 控制台的「外出伴侣 · PS Portal」页签，无需命令行即可把同局域网或电脑热点里的 PS Portal / 官方 Remote Play 转发回家里 PS5，同样完全免费。</p>
+          </div>
+        </div>
+
+        <div class="code-card" style="margin-top: 22px;">
+          <div class="code-card-head">
+            <span data-i18n="portalRouterCmdTitle">便携路由器（GL.iNet / OpenWrt / iStoreOS）一键伴侣安装命令</span>
+            <button id="copyPortalRouterCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+          </div>
+          <pre id="portalRouterCmdCode">wget -qO- ./install-portal-router.sh | sh</pre>
+        </div>
+
+        <div class="disclosures">
+          <details class="clean-fold">
+            <summary data-i18n="portalTipsTitle">PS Portal 外出连接实用提示（日/港版信道 · 热点 · 免费说明）</summary>
+            <div class="fold-body">
+              <p data-i18n="portalTipsBody">1）日版 / 港版 PS Portal 若搜不到 5GHz 热点，将便携路由 5GHz 信道设为 36 / 40 / 44 / 48；2）Android 手机优先用系统 5GHz 热点，遇特殊机型限制时切换内置 Wi-Fi Direct + 8080 代理；3）外出伴侣本身免费免授权，仅需家里常驻基站激活即可不限时使用。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Download & Deployment Center -->
     <section id="download">
       <div class="container">
@@ -1661,7 +1728,7 @@
         <!-- Panel 1: Android -->
         <div id="panel-android" class="glass-card dl-panel" role="tabpanel" data-plat-panel="android">
           <h3 class="dl-panel-title" data-i18n="andPanelTitle">RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）</h3>
-          <p class="dl-panel-sub" data-i18n="andPanelSub">单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式，兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。</p>
+          <p class="dl-panel-sub" data-i18n="andPanelSub">单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式（外出伴侣免费免授权），兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。</p>
           <div class="plat-badges">
             <span class="plat-badge">Android 6.0+</span>
             <span class="plat-badge">ARM64 / ARMv7 / x86 / x86_64</span>
@@ -1669,7 +1736,7 @@
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
           <div class="dl-actions">
-            <a id="dlAndroidApkBtn" class="btn btn-primary" href="#" data-i18n="dlAndroidBtn">下载 Android 通用 APK（v3.3.0）</a>
+            <a id="dlAndroidApkBtn" class="btn btn-primary" href="#" data-i18n="dlAndroidBtn">下载 Android 通用 APK（v3.4.0）</a>
             <a id="buyAndroidBtn" class="btn btn-accent" href="#license" data-i18n="buyAndBtn">获取 Android 专用码 · ¥8</a>
             <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">5 端通用码 · ¥18</a>
           </div>
@@ -1789,7 +1856,7 @@
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
           <div class="dl-actions">
-            <a id="dlMacDmgBtn" class="btn btn-primary" href="#" data-i18n="dlMacDmgBtn">下载 macOS 通用 DMG（v3.3.0）</a>
+            <a id="dlMacDmgBtn" class="btn btn-primary" href="#" data-i18n="dlMacDmgBtn">下载 macOS 通用 DMG（v3.4.0）</a>
             <a id="buyMacBtn" class="btn btn-accent" href="#license" data-i18n="buyMacBtn">获取 macOS 专用码 · ¥8</a>
             <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">5 端通用码 · ¥18</a>
           </div>
@@ -1928,6 +1995,15 @@
                 <div class="hash-line">
                   <span id="openwrtCmdText" class="hash-val">wget -qO- ./install-openwrt.sh | sh</span>
                   <button id="copyOpenWrtCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+            </details>
+            <details class="clean-fold">
+              <summary data-i18n="linuxFoldPortalRouterTitle">PS Portal 便携路由外出伴侣一键安装</summary>
+              <div class="fold-body">
+                <div class="hash-line">
+                  <span id="portalRouterFoldCmdText" class="hash-val">wget -qO- ./install-portal-router.sh | sh</span>
+                  <button id="copyPortalRouterFoldCmdBtn" class="copy-mini" type="button" data-i18n="copyBtn">复制</button>
                 </div>
               </div>
             </details>
@@ -2166,18 +2242,18 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
     const CONFIG = {
       ASSET_BASE_URL: "https://dl.cyy1688.cn/remostation",
       ANDROID_APK_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-android-universal.apk",
-      ANDROID_APK_SHA256: "800fd550f027baab290049042ec29700410552ae6a863bd8dcd09493d75ab437",
+      ANDROID_APK_SHA256: "67cd97ad24f16b3be44c43e86e48ffc65f291d7d0e7838b32755123dd9a12985",
       MACOS_DMG_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-macos-universal.dmg",
-      MACOS_DMG_SHA256: "6ebb263ebad63886d6c4be1d50c03864f281fc4b0be99c73d829e5d191767274",
+      MACOS_DMG_SHA256: "d8223938e7ca0193b69030f206b1e4d775a4fbd03b1b443350be3fa408c89ce6",
       WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
       WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
       WINDOWS_386_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-386.exe",
       WINDOWS_STORE_INSTALLER_URL: "https://get.microsoft.com/installer/download/9P701MPM7Q0J",
       WINDOWS_STORE_URL_ZH: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN",
       WINDOWS_STORE_URL_EN: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=en-us&gl=US",
-      AMD64_SHA256: "dd90f2332b0e30be9946db5d0af57c39fb293828179eab37aa97f600bb1f1fbd",
-      ARM64_SHA256: "98e83e82e21dd578de03971cddb8173458f38a81c58dbcbddc41d72106992f8a",
-      WINDOWS_386_SHA256: "a3449e5c75ae86b5f58b53972ad7d2ad23a3b0bec44750b35f6eaf4548ed32cd",
+      AMD64_SHA256: "9bb2348c6327cfb797220f7224237787bd66a9ba13e9944b197aac4add5782c0",
+      ARM64_SHA256: "2591841468bb3bff92af76bb0afbc93e52bdedac64db31edac28e4c7463887f9",
+      WINDOWS_386_SHA256: "94d92b6271febfc306173e3057d594807d2add2f1456bad41c484add518836e3",
       LINUX_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-amd64",
       LINUX_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-arm64",
       LINUX_ARMV7_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-armv7",
@@ -2185,13 +2261,13 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       LINUX_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-386",
       LINUX_MIPSLE_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-mipsle",
       LINUX_MIPS_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-mips",
-      LINUX_AMD64_SHA256: "832a102d6efbc201cb81c5cd68c9e1724f64ee0f33f8d048cdc4f74b415710df",
-      LINUX_ARM64_SHA256: "a0626b267f57f6a3e08af4ae662d5fd205023809728caa04ee8d7fd7aef9e087",
-      LINUX_ARMV7_SHA256: "b3dcf6573d66d40cf2adf8186e53b2d8772682f41c6e534b65e7bd721e737a50",
-      LINUX_ARMV5_SHA256: "65eb7f469aa97a1481fc1864a38987ad621a9435e908007df31009163b127f22",
-      LINUX_386_SHA256: "eed5fd84ebb11c7f70f3fb1049bcd3e0b84737e6dfd684c880fe5dd26221d6b0",
-      LINUX_MIPSLE_SHA256: "4ebe82623caec50b1344907c6338be7098dcd295270817394fa5b10be69b2565",
-      LINUX_MIPS_SHA256: "6bf4dec214a073c0e6c19f18461e69cacb370aeca08a8700b4f8152390312991",
+      LINUX_AMD64_SHA256: "d4ce1ff4283bcdcd00deaccc04b8ac2eed049b143cd0904dab368f7091f2023a",
+      LINUX_ARM64_SHA256: "e7bf5b252f160ae9d88606c61d1e19b59ed7a158ab24965ad98e7a5710f9ce02",
+      LINUX_ARMV7_SHA256: "9f7f1e8d376daee1940686b396166d6307a7a5a54322332cdac7e1b97d1396c7",
+      LINUX_ARMV5_SHA256: "10650407338231feb5e4e2aa4e4052ab02526509bd6d12e5aec2fbd817afe5a8",
+      LINUX_386_SHA256: "b60f1adba8892810f6ce8e372791bc0b8053b4d5bb91529f5703bedf3dfa3ee0",
+      LINUX_MIPSLE_SHA256: "549800eb4854faa89c82b297b60585002312d08f904496524d0dad10fb626f8c",
+      LINUX_MIPS_SHA256: "d3bf006a53502c52b5575815a509f666cd6d54d60f8bd299a7a4551c5fcf6266",
       CLIENT_WIN_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-windows-amd64.exe",
       CLIENT_WIN_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-windows-386.exe",
       CLIENT_MAC_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-darwin-arm64",
@@ -2199,15 +2275,19 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       CLIENT_LINUX_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-amd64",
       CLIENT_LINUX_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-arm64",
       CLIENT_LINUX_ARMV7_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-armv7",
+      CLIENT_LINUX_MIPSLE_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-mipsle",
+      CLIENT_LINUX_MIPSLE_SHA256: "6cfd899147bbc446249380deaff2d56475bd9d5a1c92b2659948d68ecb79c2fd",
+      CLIENT_LINUX_MIPS_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-mips",
+      CLIENT_LINUX_MIPS_SHA256: "e62fce3edb87508a80d2cd4c1d5b32eea0dddaa3c0dbcddd6a2afa6ff7fd4940",
       CLIENT_LINUX_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-386",
-      CLIENT_WIN_AMD64_SHA256: "48a40be235dc187050b6c809006251d7b7d0ffd3c7038a3fb20d1be028089da2",
-      CLIENT_WIN_386_SHA256: "dfba0bb979bcb0701d9fc4725b6f4672d5abe68d9aaa1358ef0a5e259dcd2250",
-      CLIENT_MAC_ARM64_SHA256: "8e281dc0cf3642bedf74f401fa801f32a9badb196c04c42a686922e3f5e91a94",
-      CLIENT_MAC_AMD64_SHA256: "188c718f657cf58866a5c568af63f208c60c1499162d38360ead5c34e6ca3760",
-      CLIENT_LINUX_AMD64_SHA256: "203491e36f1ed5bff57b2f55e9fb1d86cd4cf075ef03dbc08c00f45575d8263d",
-      CLIENT_LINUX_ARM64_SHA256: "49fc2cce5ebc080cb8466b458554b35f91cdbbfb1bd11dbd961fb1b175e560b4",
-      CLIENT_LINUX_ARMV7_SHA256: "432c9da331e4d04855c147703bcd05954343a50d52e65141b0a2564fb27a7511",
-      CLIENT_LINUX_386_SHA256: "484a9aa61527618a6e97840f65999ae871eda69b8c4df6011e7507ff76bc729b",
+      CLIENT_WIN_AMD64_SHA256: "10199b283a73c2daa62cfdd4fc511b2c304bff88ba302e157bf40e72b597e1f8",
+      CLIENT_WIN_386_SHA256: "b9f3d567bee8cc79e0293e6b7fafc4479829756577a573f07f4a5b841e1d8495",
+      CLIENT_MAC_ARM64_SHA256: "3c485f745115fe7677587f6be78fa8a03fa5b258e30b43f8e112bd6bb2ccb60c",
+      CLIENT_MAC_AMD64_SHA256: "069750ccc2adf7c11dedf561f2147cb8cf76889b87af981607e521e2f587f0ee",
+      CLIENT_LINUX_AMD64_SHA256: "e2b21822dccfd292b87fdfbfbfc66a6d9558691297593fa384bc018be0e61390",
+      CLIENT_LINUX_ARM64_SHA256: "a34dea2c60aa616c6c5260ce55405ef1c4b9b9c4ab2a292779ae897f7ffd0105",
+      CLIENT_LINUX_ARMV7_SHA256: "1a3f1db8650ad29447a9672f13d12d191bebd1bb37840acfdf3072b74dc8ed88",
+      CLIENT_LINUX_386_SHA256: "33201d02b35df9a7387a919f0ae67168cbfa9390db8881e26f89da21dca4114b",
       DOCKER_IMAGE_CN: "api.cyy1688.cn/remostation/remorelay:latest",
       DOCKER_IMAGE_GLOBAL: "api.cyy1688.cn/remostation/remorelay:latest",
       DOCKER_TAR_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-docker-amd64.tar.gz",
@@ -2232,7 +2312,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pageTitle: "RemoRelay · 独立家庭私网直连基站",
         brandTag: "家庭直连基站",
         navArch: "工作原理",
-        navPortal: "PS 掌机",
+        navPortal: "PS Portal 掌机",
         navPlats: "支持设备",
         navDownload: "下载部署",
         navLicense: "授权方案",
@@ -2294,6 +2374,19 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pcClientTitle: "remorelay-client 通用伴侣",
         pcClientDesc: "支持 --portal-proxy（PS Portal 掌机代理）、Moonlight/SSH/RDP、私网 SOCKS5 与 WOL（免费免授权）。",
         pcGo: "前往下载 →",
+        portalSuiteKicker: "PS PORTAL COMPANION · 掌机外出伴侣（免费免授权）",
+        portalSuiteTitle: "带一台 PS Portal 出门，家里基站 + 随身伴侣随时开玩。",
+        portalSuiteSub: "外出伴侣本身永久免费、免单独授权，直接复用家里基站的加密直连通道；原生支持 HTTP 204 联网探针秒过、PS5 休眠口令被动学习与一键提前唤醒、串流空闲自动省电。",
+        portalC1Title: "Android 手机一键伴侣",
+        portalC1Desc: "安装同一款 RemoRelay APK，切到「外出伴侣」粘贴家里基站配对链接，开启系统热点或 Wi-Fi Direct 即可让 PS Portal 连回家；支持三灯状态、下拉快捷磁贴与一键唤醒休眠 PS5。",
+        portalJumpAndroid: "下载 Android APK →",
+        portalC2Title: "便携路由器一键伴侣（GL.iNet / OpenWrt / iStoreOS）",
+        portalC2Desc: "iPhone 用户与酒店出差主力形态。执行一行脚本后插充电宝或接 iPhone USB 共享网络，手机连路由器 Wi-Fi 打开 http://路由器IP:49297，用 admin 和安装提示中的密码登录，绑定基站并勾选开机自动连接，PS Portal 连 5GHz Wi-Fi 即开即玩。",
+        portalC3Title: "Windows / macOS 电脑伴侣",
+        portalC3Desc: "打开桌面版 RemoRelay 控制台的「外出伴侣 · PS Portal」页签，无需命令行即可把同局域网或电脑热点里的 PS Portal / 官方 Remote Play 转发回家里 PS5，同样完全免费。",
+        portalRouterCmdTitle: "便携路由器（GL.iNet / OpenWrt / iStoreOS）一键伴侣安装命令",
+        portalTipsTitle: "PS Portal 外出连接实用提示（日/港版信道 · 热点 · 免费说明）",
+        portalTipsBody: "1）日版 / 港版 PS Portal 若搜不到 5GHz 热点，将便携路由 5GHz 信道设为 36 / 40 / 44 / 48；2）Android 手机优先用系统 5GHz 热点，遇特殊机型限制时切换内置 Wi-Fi Direct + 8080 代理；3）外出伴侣本身免费免授权，仅需家里常驻基站激活即可不限时使用。",
         dlKicker: "DOWNLOAD & DEPLOY · 下载与部署中心",
         dlTitle: "选择你的家庭基站形态",
         dlSub: "所有平台均内置 30 分钟累计免费试用（重启不重置），无需注册账号；建议先完整跑通外网 5G 串流再决定是否购买激活码。",
@@ -2308,8 +2401,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         badgeGreenPortable: "单文件绿色免安装",
         badgeWebUIPort: "局域网看板 :49296",
         andPanelTitle: "RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）",
-        andPanelSub: "单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式，兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。",
-        dlAndroidBtn: "下载 Android 通用 APK（v3.3.0）",
+        andPanelSub: "单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式（外出伴侣免费免授权），兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。",
+        dlAndroidBtn: "下载 Android 通用 APK（v3.4.0）",
         buyAndBtn: "获取 Android 专用码 · ¥8",
         goUniversalBtn: "5 端通用码 · ¥18",
         andS1: "安装并允许前台通知",
@@ -2341,7 +2434,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         foldSmartBody: "若希望完全零弹窗，建议直接点击上方「下载微软安装包 (.exe)」或「前往 Microsoft Store」（微软官方签名、自动更新）。绿色单文件版因未附加商业 EV 证书，首次运行如遇蓝色保护弹窗，点击「更多信息」→「仍要运行」即可，也可通过下方 SHA-256 核对完整性。",
         macPanelTitle: "RemoRelay macOS 独立家庭直连基站",
         macPanelSub: "原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。",
-        dlMacDmgBtn: "下载 macOS 通用 DMG（v3.3.0）",
+        dlMacDmgBtn: "下载 macOS 通用 DMG（v3.4.0）",
         buyMacBtn: "获取 macOS 专用码 · ¥8",
         macS1: "拖入「应用程序」并启动",
         macS2: "允许本地网络权限并扫码绑定",
@@ -2368,6 +2461,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         linuxFoldLegacyTitle: "老旧设备架构下载（ARMv5 / 32 位 x86 / OpenWrt MIPS）",
         linuxLegacyHint: "适用于树莓派 Zero / 老款群晖 (armv5)、32 位 x86 工控小主机 (386)、MT7621 小米/红米路由 (mipsle) 与 ath79 老路由 (mips)。小内存设备推荐附带 --low-mem 启动参数。",
         linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS 软路由一键安装",
+        linuxFoldPortalRouterTitle: "PS Portal 便携路由外出伴侣一键安装",
         clientPanelTitle: "remorelay-client 通用私网客户端（免费免授权）",
         clientPanelSub: "配套随身电脑使用，直接复用家里基站的加密打洞与抗弱网通道。无需额外付费或注册，支持 --portal-proxy 虚拟 PS5 局域网代理（兼容 PS Portal 掌机与官方 App）、Moonlight/Sunshine 一键映射、自定义 TCP/UDP 转发、仅私网 SOCKS5 代理、WOL 远程开机与 JSON 配置文件。",
         clientUsageTitle: "常用直连、PS Portal 代理与 WOL 唤醒命令示例",
@@ -2477,6 +2571,19 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pcClientTitle: "remorelay-client Companion",
         pcClientDesc: "Free CLI supporting --portal-proxy (PS Portal), Moonlight/SSH/RDP, LAN SOCKS5 & WOL.",
         pcGo: "Deploy →",
+        portalSuiteKicker: "PS PORTAL COMPANION · FREE PORTABLE COMPANION",
+        portalSuiteTitle: "Take Your PS Portal Anywhere with Home Base + Companion.",
+        portalSuiteSub: "The Portable Companion itself is free forever with no separate license — it reuses your home base station's encrypted tunnel with fast HTTP 204 probe handling, passive PS5 wakeup credential learning, one-tap pre-wake, and idle power-saving stop.",
+        portalC1Title: "One-Tap Android Companion",
+        portalC1Desc: "Use the same RemoRelay APK in Portable Companion mode, paste your home base pairing URL, and enable Hotspot or Wi-Fi Direct for your PS Portal — includes 3-light status, Quick Settings tile, and one-tap PS5 wake.",
+        portalJumpAndroid: "Get Android APK →",
+        portalC2Title: "Travel Router Companion (GL.iNet / OpenWrt / iStoreOS)",
+        portalC2Desc: "Built for iPhone users and hotel travel. Run one installer command, tether iPhone USB or hotel Wi-Fi, open http://<router-ip>:49297 on your trusted LAN. Sign in as admin with the password from the installer, bind your home base and enable auto-connect on boot.",
+        portalC3Title: "Windows / macOS Desktop Companion",
+        portalC3Desc: "Open the 'PS Portal Companion' tab inside the RemoRelay desktop web console to bridge a PS Portal or official Remote Play client on the same LAN or laptop hotspot back to your home PS5 — also completely free.",
+        portalRouterCmdTitle: "Travel Router (GL.iNet / OpenWrt / iStoreOS) One-Line Companion Installer",
+        portalTipsTitle: "PS Portal Travel Tips (5GHz Channels · Hotspots · Free Companion)",
+        portalTipsBody: "1) For JP/HK PS Portal units, set the travel router's 5GHz channel to 36 / 40 / 44 / 48 if the SSID doesn't show up. 2) On Android, prefer the system 5GHz hotspot first and fall back to Wi-Fi Direct + :8080 proxy only when restricted. 3) Companion modes are free; only your home base station needs a license.",
         dlKicker: "DOWNLOAD & DEPLOY",
         dlTitle: "Choose Your Base Station Platform",
         dlSub: "Every build includes a cumulative 30-minute free trial (persists across restarts) with no account required. Verify your 5G connection before purchasing a key.",
@@ -2491,8 +2598,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         badgeGreenPortable: "Single Portable EXE",
         badgeWebUIPort: "LAN Web UI :49296",
         andPanelTitle: "RemoRelay for Android (Phone · Tablet · TV Box)",
-        andPanelSub: "One universal APK with both Home Base Station mode and Pocket Companion mode (for PS Portal / official PS Remote Play), supporting Android 6.0+ phones, tablets, x86/ARM TV boxes, 16 KB page alignment, and D-Pad navigation.",
-        dlAndroidBtn: "Download Universal APK (v3.3.0)",
+        andPanelSub: "One universal APK with both Home Base Station mode and free Pocket Companion mode (for PS Portal / official PS Remote Play), supporting Android 6.0+ phones, tablets, x86/ARM TV boxes, embedded modern root CAs, 16 KB page alignment, and D-Pad navigation.",
+        dlAndroidBtn: "Download Universal APK (v3.4.0)",
         buyAndBtn: "Android Key · $1.99",
         goUniversalBtn: "Universal Key · $2.99",
         andS1: "Install & allow foreground notification",
@@ -2524,7 +2631,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         foldSmartBody: "For zero SmartScreen warnings, use 'Download Store Installer (.exe)' or 'Open Microsoft Store' above (Microsoft-signed with automatic updates). For portable EXE builds without an EV code-signing certificate, click 'More info' → 'Run anyway' on first launch and verify the SHA-256 checksum below if desired.",
         macPanelTitle: "RemoRelay for macOS (Universal)",
         macPanelSub: "Developer ID signed Universal macOS build supporting both Apple Silicon and Intel Macs (macOS 11+). Runs quietly in the menu bar with built-in anti-App-Nap protection.",
-        dlMacDmgBtn: "Download Universal DMG (v3.3.0)",
+        dlMacDmgBtn: "Download Universal DMG (v3.4.0)",
         buyMacBtn: "macOS Key · $1.99",
         macS1: "Drag to Applications & launch",
         macS2: "Allow Local Network & scan QR",
@@ -2551,6 +2658,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         linuxFoldLegacyTitle: "Legacy Hardware Downloads (ARMv5 / 32-bit x86 / OpenWrt MIPS)",
         linuxLegacyHint: "For Raspberry Pi Zero / older NAS (armv5), 32-bit x86 boxes (386), MT7621 routers (mipsle), and ath79 routers (mips). Pass --low-mem on constrained devices.",
         linuxFoldOpenWrtTitle: "OpenWrt / iStoreOS One-Line Install",
+        linuxFoldPortalRouterTitle: "PS Portal Travel Router Companion Installer",
         clientPanelTitle: "remorelay-client Universal Client (Free Companion)",
         clientPanelSub: "Run on your laptop away from home to connect through your own base station. No extra license required: supports --portal-proxy virtual PS5 LAN bridge (for PlayStation Portal and official PS Remote Play), one-click Moonlight/Sunshine presets, custom TCP/UDP forwarding, private-LAN SOCKS5, WOL wake, and JSON config files (--config).",
         clientUsageTitle: "Common Forwarding, PS Portal Proxy & WOL Command Examples",
@@ -2702,8 +2810,11 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
 
       const linuxCmd = `curl -fsSL ${resolveScriptUrl("install-linux.sh")} | sudo bash`;
       const openwrtCmd = `wget -qO- ${resolveScriptUrl("install-openwrt.sh")} | sh`;
+      const portalRouterCmd = `wget -qO- ${resolveScriptUrl("install-portal-router.sh")} | sh`;
       $("linuxOneLinerCode").textContent = linuxCmd;
       $("openwrtCmdText").textContent = openwrtCmd;
+      $("portalRouterCmdCode").textContent = portalRouterCmd;
+      $("portalRouterFoldCmdText").textContent = portalRouterCmd;
       $("dockerGlobalImageText").textContent = CONFIG.DOCKER_IMAGE_GLOBAL;
       $("dockerRunCnCode").textContent =
         `docker run -d --name remorelay --network host --restart unless-stopped -v /volume1/docker/remorelay:/data ${CONFIG.DOCKER_IMAGE_CN}`;
@@ -2740,6 +2851,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       $("copyDockerGlobalBtn").onclick = () => copyText(`docker pull ${CONFIG.DOCKER_IMAGE_GLOBAL}`);
       $("copyLinuxCmdBtn").onclick = () => copyText(linuxCmd);
       $("copyOpenWrtCmdBtn").onclick = () => copyText(openwrtCmd);
+      $("copyPortalRouterCmdBtn").onclick = () => copyText(portalRouterCmd);
+      $("copyPortalRouterFoldCmdBtn").onclick = () => copyText(portalRouterCmd);
       $("copyLinAmd64HashBtn").onclick = () => copyText(CONFIG.LINUX_AMD64_SHA256);
       $("copyLinArm64HashBtn").onclick = () => copyText(CONFIG.LINUX_ARM64_SHA256);
       $("copyLinArmv7HashBtn").onclick = () => copyText(CONFIG.LINUX_ARMV7_SHA256);
