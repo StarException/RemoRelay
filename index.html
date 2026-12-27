@@ -1280,10 +1280,91 @@
 
     .toast[hidden] { display: none; }
 
+    #cnDownloadCenter[hidden], .global-dl-card[hidden] { display: none; }
+
+    .global-dl-card {
+      padding: 32px;
+      max-width: 920px;
+      margin: 0 auto;
+      border-color: rgba(0, 229, 255, 0.28);
+      background:
+        radial-gradient(ellipse 75% 70% at 50% -10%, rgba(0, 229, 255, 0.11), transparent 62%),
+        var(--glass);
+    }
+
+    .global-dl-platforms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .global-dl-plat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(207, 226, 255, 0.055);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .global-dl-plat:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.42);
+      background: var(--glass-hover);
+      color: #fff;
+    }
+
+    .global-dl-plat-arrow {
+      font-family: var(--mono);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .global-dl-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .global-dl-foot button {
+      appearance: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(207, 226, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      color: var(--ice);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .global-dl-foot button:hover {
+      border-color: rgba(0, 229, 255, 0.42);
+      background: rgba(0, 229, 255, 0.12);
+      color: #fff;
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .brand-tag { display: none; }
       .plat-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .global-dl-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bento-3, .portal-grid { grid-template-columns: 1fr; }
       .arch-flow { grid-template-columns: 1fr; }
       .arch-link {
@@ -1304,12 +1385,12 @@
       .navbar-wrap { padding: 10px 12px 0; }
       .navbar { height: 54px; padding: 0 12px; }
       .nav-links, .brand-tag { display: none; }
-      .metrics-grid, .license-grid, .plat-overview { grid-template-columns: 1fr; }
+      .metrics-grid, .license-grid, .plat-overview, .global-dl-platforms { grid-template-columns: 1fr; }
       .hero { padding: 44px 0 36px; }
       .hero-icon { width: 92px; height: 92px; border-radius: 22px; }
       .hero-cta-row { flex-direction: column; align-items: stretch; }
       .hero-cta-row .btn { width: 100%; }
-      .dl-panel { padding: 20px 16px; }
+      .dl-panel, .global-dl-card { padding: 20px 16px; }
       .portal-card { padding: 20px 16px; }
       .portal-actions { flex-direction: column; align-items: stretch; }
       .portal-actions .btn { width: 100%; }
@@ -1340,7 +1421,7 @@
         </div>
         <div class="nav-actions">
           <button id="langToggle" class="lang-btn" type="button" aria-label="切换语言">EN</button>
-          <a class="nav-cta" href="#download" data-i18n="navCta">获取基站</a>
+          <a id="navCtaBtn" class="nav-cta" href="#download" data-i18n="navCta">获取基站</a>
         </div>
       </nav>
     </div>
@@ -1363,7 +1444,7 @@
         </p>
         <div class="horizon-beam" aria-hidden="true"></div>
         <div class="hero-cta-row">
-          <a class="btn btn-primary" href="#download" data-i18n="heroBtnDl">选择平台下载部署</a>
+          <a id="heroDlBtn" class="btn btn-primary" href="#download" data-i18n="heroBtnDl">选择平台下载部署</a>
           <a class="btn btn-glass" href="#license" data-i18n="heroBtnLic">查看一次性买断授权</a>
         </div>
 
@@ -1716,6 +1797,7 @@
           </p>
         </div>
 
+        <div id="cnDownloadCenter">
         <div class="tabs-bar" role="tablist" aria-label="基站平台选择">
           <button id="tab-android" class="plat-tab" type="button" role="tab" aria-selected="true" data-plat-tab="android" data-i18n="tabAndroid">Android 手机 / 电视盒</button>
           <button id="tab-windows" class="plat-tab" type="button" role="tab" aria-selected="false" data-plat-tab="windows" data-i18n="tabWindows">Windows 电脑</button>
@@ -2121,6 +2203,52 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
             </details>
           </div>
         </div>
+        </div>
+
+        <div id="globalDownloadCenter" class="glass-card global-dl-card" hidden>
+          <h3 class="dl-panel-title" data-i18n="globalDlTitle">Global Builds Hosted on remostation.com</h3>
+          <p class="dl-panel-sub" data-i18n="globalDlSub">International builds (Android APK, Windows, macOS DMG, Docker/NAS, Linux/OpenWrt, and free CLI) are distributed via Cloudflare Global CDN (dl.remostation.com) and connect directly to api.remostation.com with published SHA-256 checksums.</p>
+          <div class="plat-badges">
+            <span class="plat-badge">Cloudflare Global CDN</span>
+            <span class="plat-badge">Direct api.remostation.com</span>
+            <span class="plat-badge">Published SHA-256</span>
+            <span class="plat-badge" data-i18n="badgeTrial30">30-Min Cumulative Trial</span>
+          </div>
+          <div class="dl-actions">
+            <a id="globalDlPrimaryBtn" class="btn btn-primary" href="https://remostation.com/download" target="_blank" rel="noopener noreferrer" data-i18n="globalDlPrimaryBtn">Open remostation.com/download ↗</a>
+            <a id="globalPricingBtn" class="btn btn-glass" href="https://remostation.com/pricing" target="_blank" rel="noopener noreferrer" data-i18n="globalPricingBtn">View Global Pricing &amp; Guides ↗</a>
+          </div>
+          <div class="global-dl-platforms">
+            <a class="global-dl-plat" href="https://remostation.com/download#android" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabAndroid">Android / TV Box</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="global-dl-plat" href="https://remostation.com/download#windows" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabWindows">Windows</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="global-dl-plat" href="https://remostation.com/download#macos" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabMacos">macOS</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="global-dl-plat" href="https://remostation.com/download#docker" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabDocker">Docker / NAS</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="global-dl-plat" href="https://remostation.com/download#linux" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabLinux">Linux / Pi / Routers</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="global-dl-plat" href="https://remostation.com/download#client" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="tabClient">Universal Client CLI</span>
+              <span class="global-dl-plat-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="global-dl-foot">
+            <span data-i18n="globalDlCnHint">In Mainland China? Switch back for direct domestic mirrors (dl.cyy1688.cn):</span>
+            <button id="switchToZhFromGlobalBtn" type="button">切换到中文</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2306,6 +2434,10 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       PURCHASE_URL_MACOS_EN: "https://api.remostation.com/v1/checkout/creem?product=mac&lang=en",
       PURCHASE_URL_ANDROID_EN: "https://api.remostation.com/v1/checkout/creem?product=android&lang=en",
       PURCHASE_URL_LINUX_EN: "https://api.remostation.com/v1/checkout/creem?product=linux&lang=en",
+      GLOBAL_SITE_URL: "https://remostation.com",
+      GLOBAL_DOWNLOAD_URL: "https://remostation.com/download",
+      GLOBAL_PRICING_URL: "https://remostation.com/pricing",
+      GLOBAL_PORTAL_ROUTER_SCRIPT_URL: "https://remostation.com/install-portal-router.sh",
       SUPPORT_EMAIL_ZH: "578853210@qq.com",
       SUPPORT_EMAIL_EN: "svensuperman@outlook.com"
     };
@@ -2395,6 +2527,11 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         dlKicker: "DOWNLOAD & DEPLOY · 下载与部署中心",
         dlTitle: "选择你的家庭基站形态",
         dlSub: "所有平台均内置 30 分钟累计免费试用（重启不重置），无需注册账号；建议先完整跑通外网 5G 串流再决定是否购买激活码。",
+        globalDlTitle: "海外国际版托管于 remostation.com",
+        globalDlSub: "国际版安装包（Android APK、Windows、macOS DMG、Docker/NAS、Linux/OpenWrt 与免费 CLI）均托管在 Cloudflare 全球 CDN（dl.remostation.com），直连 api.remostation.com 授权服务。",
+        globalDlPrimaryBtn: "前往 remostation.com/download ↗",
+        globalPricingBtn: "查看海外版授权与使用文档 ↗",
+        globalDlCnHint: "国内用户请切换回中文版获取国内加速直链（dl.cyy1688.cn）：",
         tabAndroid: "Android 手机 / 电视盒",
         tabWindows: "Windows 电脑",
         tabMacos: "macOS 电脑",
@@ -2519,11 +2656,11 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         navDownload: "Downloads",
         navLicense: "Licensing",
         navPrivacy: "Privacy",
-        navCta: "Download",
+        navCta: "Download ↗",
         heroPill: "V3 Encrypted Transport · RS-FEC Packet Recovery",
         heroTitle: "Turn Your Home Into a Private Relay.",
         heroSub: "A lightweight private-LAN base station running on a spare Android device, older PC, macOS, NAS, or OpenWrt router — reach your PS5/PS4 (supporting RemoStation plus PS Portal & official PS Remote Play via Outbound Companion), Moonlight PC, Xbox, NAS/SSH/RDP, and Wake-on-LAN over 5G with zero router port forwarding.",
-        heroBtnDl: "Choose Platform & Deploy",
+        heroBtnDl: "Download on remostation.com ↗",
         heroBtnLic: "View One-Time License",
         m1Desc: "Forward error correction keeps controls crisp on 5G",
         m2Val: "0 Cloud Relays",
@@ -2558,8 +2695,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         portalS1: "Keep any RemoRelay base station running at home",
         portalS2: "Start Android Companion or run --portal-proxy",
         portalS3: "Connect PS Portal to the hotspot & set proxy 192.168.49.1:8080",
-        portalBtnAndroid: "Get Android APK (with Companion)",
-        portalBtnClient: "View CLI --portal-proxy Usage",
+        portalBtnAndroid: "Get Android APK on remostation.com ↗",
+        portalBtnClient: "Get CLI Client on remostation.com ↗",
         platKicker: "MULTI-PLATFORM · USE WHAT YOU ALREADY OWN",
         platTitle: "Any Spare Home Device Works.",
         platSub: "Select any hardware below to jump straight to its installer and setup guide.",
@@ -2575,13 +2712,13 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         pc4Desc: "Static binaries for 7 arches (incl. armv5/386/mipsle/mips), systemd/procd/init.d & --low-mem.",
         pcClientTitle: "remorelay-client Companion",
         pcClientDesc: "Free CLI supporting --portal-proxy (PS Portal), Moonlight/SSH/RDP, LAN SOCKS5 & WOL.",
-        pcGo: "Deploy →",
+        pcGo: "Get on remostation.com ↗",
         portalSuiteKicker: "PS PORTAL COMPANION · FREE PORTABLE COMPANION",
         portalSuiteTitle: "Take Your PS Portal Anywhere with Home Base + Companion.",
         portalSuiteSub: "The Portable Companion itself is free forever with no separate license — it reuses your home base station's encrypted tunnel with fast HTTP 204 probe handling, passive PS5 wakeup credential learning, one-tap pre-wake, and idle power-saving stop.",
         portalC1Title: "One-Tap Android Companion",
         portalC1Desc: "Use the same RemoRelay APK in Portable Companion mode, paste your home base pairing URL, and enable Hotspot or Wi-Fi Direct for your PS Portal — includes 3-light status, Quick Settings tile, and one-tap PS5 wake.",
-        portalJumpAndroid: "Get Android APK →",
+        portalJumpAndroid: "Get Android APK ↗",
         portalC2Title: "Travel Router Companion (GL.iNet / OpenWrt / iStoreOS)",
         portalC2Desc: "Built for iPhone users and hotel travel. Run one installer command, tether iPhone USB or hotel Wi-Fi, open http://<router-ip>:49297 on your trusted LAN. Sign in as admin with the password from the installer, bind your home base and enable auto-connect on boot.",
         portalC3Title: "Windows / macOS Desktop Companion",
@@ -2591,7 +2728,12 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         portalTipsBody: "1) For JP/HK PS Portal units, set the travel router's 5GHz channel to 36 / 40 / 44 / 48 if the SSID doesn't show up. 2) On Android, prefer the system 5GHz hotspot first and fall back to Wi-Fi Direct + :8080 proxy only when restricted. 3) Companion modes are free; only your home base station needs a license.",
         dlKicker: "DOWNLOAD & DEPLOY",
         dlTitle: "Choose Your Base Station Platform",
-        dlSub: "Every build includes a cumulative 30-minute free trial (persists across restarts) with no account required. Verify your 5G connection before purchasing a key.",
+        dlSub: "Global builds are hosted on remostation.com with a cumulative 30-minute free trial (persists across restarts) and no account required.",
+        globalDlTitle: "Global Builds Hosted on remostation.com",
+        globalDlSub: "International builds (Android APK, Windows, macOS DMG, Docker/NAS, Linux/OpenWrt, and free CLI) are distributed via Cloudflare Global CDN (dl.remostation.com) and connect directly to api.remostation.com with published SHA-256 checksums.",
+        globalDlPrimaryBtn: "Open remostation.com/download ↗",
+        globalPricingBtn: "View Global Pricing & Guides ↗",
+        globalDlCnHint: "In Mainland China? Switch back for direct domestic mirrors (dl.cyy1688.cn):",
         tabAndroid: "Android / TV Box",
         tabWindows: "Windows",
         tabMacos: "macOS",
@@ -2835,7 +2977,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       $("copyDockerGlobalBtn").onclick = () => copyText(`docker pull ${CONFIG.DOCKER_IMAGE_GLOBAL}`);
       $("copyLinuxCmdBtn").onclick = () => copyText(linuxCmd);
       $("copyOpenWrtCmdBtn").onclick = () => copyText(openwrtCmd);
-      $("copyPortalRouterCmdBtn").onclick = () => copyText(portalRouterCmd);
+      $("copyPortalRouterCmdBtn").onclick = () => copyText($("portalRouterCmdCode").textContent);
       $("copyPortalRouterFoldCmdBtn").onclick = () => copyText(portalRouterCmd);
       $("copyLinAmd64HashBtn").onclick = () => copyText(CONFIG.LINUX_AMD64_SHA256);
       $("copyLinArm64HashBtn").onclick = () => copyText(CONFIG.LINUX_ARM64_SHA256);
@@ -2884,6 +3026,32 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       }
     }
 
+    function wireRegionMode(lang) {
+      const en = lang === "en-US";
+      $("cnDownloadCenter").hidden = en;
+      $("globalDownloadCenter").hidden = !en;
+
+      for (const id of ["navCtaBtn", "heroDlBtn"]) {
+        const el = $(id);
+        if (!el) continue;
+        if (en) {
+          el.href = CONFIG.GLOBAL_DOWNLOAD_URL;
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        } else {
+          el.href = "#download";
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+        }
+      }
+
+      $("portalRouterCmdCode").textContent = en
+        ? `wget -qO- ${CONFIG.GLOBAL_PORTAL_ROUTER_SCRIPT_URL} | sh`
+        : `wget -qO- ${resolveScriptUrl("install-portal-router.sh")} | sh`;
+      $("globalDlPrimaryBtn").href = CONFIG.GLOBAL_DOWNLOAD_URL;
+      $("globalPricingBtn").href = CONFIG.GLOBAL_PRICING_URL;
+    }
+
     function applyLang(lang) {
       currentLang = lang;
       const dict = I18N[lang];
@@ -2898,6 +3066,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       $("supportEmailLink").textContent = supportEmail;
       $("dlWinStoreBtn").href = lang === "en-US" ? CONFIG.WINDOWS_STORE_URL_EN : CONFIG.WINDOWS_STORE_URL_ZH;
       wirePurchaseLinks(lang);
+      wireRegionMode(lang);
 
       for (const el of document.querySelectorAll("[data-i18n]")) {
         const key = el.dataset.i18n;
@@ -2916,10 +3085,23 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
 
     for (const card of document.querySelectorAll("[data-jump-plat]")) {
       card.addEventListener("click", () => {
+        if (currentLang === "en-US") {
+          const opened = window.open(
+            `${CONFIG.GLOBAL_DOWNLOAD_URL}#${card.dataset.jumpPlat}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+          if (!opened) {
+            $("download").scrollIntoView({ behavior: "smooth" });
+          }
+          return;
+        }
         selectPlatform(card.dataset.jumpPlat);
         $("download").scrollIntoView({ behavior: "smooth" });
       });
     }
+
+    $("switchToZhFromGlobalBtn").addEventListener("click", () => applyLang("zh-CN"));
 
     $("langToggle").addEventListener("click", () => {
       applyLang(currentLang === "zh-CN" ? "en-US" : "zh-CN");
