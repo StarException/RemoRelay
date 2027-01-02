@@ -66,75 +66,156 @@ if [[ ! -d /usr/local/bin ]] && [[ -d /opt/bin ]]; then
   CONFIG_DIR="/opt/var/lib/remorelay"
 fi
 
-DOWNLOAD_URL="${DOWNLOAD_BASE%/}/${BIN_NAME}"
-TMP_BIN="$(mktemp /tmp/remorelay.XXXXXX)"
+# Service files are administrator-owned after installation. Preserve them
+# byte-for-byte, including wrappers, drop-ins and nonstandard argument syntax.
+INIT_MODE="manual"
+if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+  INIT_MODE="systemd"
+elif command -v rc-service >/dev/null 2>&1 && [[ -d /etc/init.d ]]; then
+  INIT_MODE="openrc"
+  SERVICE_PATH="/etc/init.d/remorelay"
+elif [[ -d /opt/etc/init.d ]]; then
+  INIT_MODE="entware"
+  SERVICE_PATH="/opt/etc/init.d/S95remorelay"
+elif [[ -d /etc/init.d ]]; then
+  INIT_MODE="sysvinit"
+  SERVICE_PATH="/etc/init.d/remorelay"
+fi
+KEEP_SERVICE=0
+if [[ "$INIT_MODE" != "manual" && ( -e "$SERVICE_PATH" || -L "$SERVICE_PATH" ) ]]; then
+  if [[ ! -f "$SERVICE_PATH" || ! -s "$SERVICE_PATH" || ! -r "$SERVICE_PATH" ]]; then
+    echo "现有服务文件不可用，请先在本机检查。未停止原服务。"
+    exit 1
+  fi
+  KEEP_SERVICE=1
+  echo "==> 更新程序并保留原服务文件、管理协议、口令来源、端口及防火墙规则。安装参数不会覆盖现有设置。"
+fi
+
+# Read an optional private management file as data, never as a root shell
+# script. systemd uses its own EnvironmentFile parser.
+MANAGEMENT_FILE="${CONFIG_DIR}/management.env"
+MANAGEMENT_ENV=""
+MANAGEMENT_INIT=""
+if [[ "$KEEP_SERVICE" == 0 && ( -e "$MANAGEMENT_FILE" || -L "$MANAGEMENT_FILE" ) ]]; then
+  if [[ -L "$MANAGEMENT_FILE" || ! -s "$MANAGEMENT_FILE" || ! -f "$MANAGEMENT_FILE" || "$(stat -c '%u:%a' "$MANAGEMENT_FILE")" != 0:600 ]]; then
+    echo "管理配置必须为 root 的普通文件，权限 0600。请检查 $MANAGEMENT_FILE。"
+    exit 1
+  fi
+  # Use the same literal format for systemd and shell-based services.
+  # Reject unknown assignments, duplicate keys and incomplete TLS pairs.
+  if ! awk -F= '
+    /^#/ || /^$/ {next}
+    $1 !~ /^REMORELAY_UI_(TOKEN|TLS_CERT|TLS_KEY)$/ || /[[:space:]\\\047"]/ || length($0) <= length($1)+1 || seen[$1]++ {exit 1}
+    END {
+      if (!seen["REMORELAY_UI_TOKEN"] && !seen["REMORELAY_UI_TLS_CERT"]) exit 1
+      if (seen["REMORELAY_UI_TLS_CERT"] != seen["REMORELAY_UI_TLS_KEY"]) exit 1
+    }' "$MANAGEMENT_FILE"; then
+    echo "管理配置格式错误，请只保留固定口令或完整的 HTTPS 证书、私钥路径，且每项只填写一次。"
+    exit 1
+  fi
+  MANAGEMENT_ENV="EnvironmentFile=$MANAGEMENT_FILE"
+  IFS= read -r -d '' MANAGEMENT_INIT <<'MANAGEMENT' || true
+while IFS= read -r setting || [ -n "$setting" ]; do
+  case "$setting" in
+    REMORELAY_UI_TOKEN=*|REMORELAY_UI_TLS_CERT=*|REMORELAY_UI_TLS_KEY=*) export "$setting" ;;
+    ""|\#*) ;;
+    *) exit 1 ;;
+  esac
+done < "$MANAGEMENT_FILE" || exit 1
+unset setting
+MANAGEMENT
+  MANAGEMENT_INIT="MANAGEMENT_FILE=$MANAGEMENT_FILE
+$MANAGEMENT_INIT"
+fi
+
+# Stage on the target filesystem. A full volume or a stale mirror must
+# never truncate the installed binary or interrupt the running station.
+URL="${DOWNLOAD_BASE%/}/${BIN_NAME}"
+PROTOCOLS='=https'
+case "$URL" in
+  https://*) ;;
+  http://*|file://*)
+    if [ -z "${REMORELAY_SHA256:-}" ]; then
+      echo "非 HTTPS 镜像必须通过 REMORELAY_SHA256 指定可信的安装包摘要。"
+      exit 1
+    fi
+    PROTOCOLS='=https,http,file'
+    ;;
+  *) echo "下载地址无效。"; exit 1 ;;
+esac
+if [ -d "$BIN_PATH" ]; then
+  echo "程序路径已被目录占用。请检查 $BIN_PATH。"
+  exit 1
+fi
+mkdir -p "${BIN_PATH%/*}"
+TMP_BIN="$(mktemp "${BIN_PATH}.new.XXXXXX")"
 trap 'rm -f "$TMP_BIN"' EXIT
 
 echo "==> 检测到架构 $ARCH_RAW，正在下载 $BIN_NAME..."
 if command -v curl >/dev/null 2>&1; then
-  curl -fL --retry 3 --connect-timeout 15 -o "$TMP_BIN" "$DOWNLOAD_URL"
+  curl -q -fL --proto "$PROTOCOLS" --retry 3 --connect-timeout 15 -o "$TMP_BIN" "$URL"
 elif command -v wget >/dev/null 2>&1; then
-  wget -O "$TMP_BIN" "$DOWNLOAD_URL"
+  wget -O "$TMP_BIN" "$URL"
 else
-  echo "缺少 curl 或 wget，无法下载安装包。"
+  echo "请先安装 curl 或 wget。"
   exit 1
 fi
 
-chmod +x "$TMP_BIN"
-mkdir -p "$(dirname "$BIN_PATH")" "$CONFIG_DIR"
-
-if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
-  if systemctl is-active --quiet remorelay 2>/dev/null; then
-    systemctl stop remorelay
+# Validate a supplied pin before granting execute permission. Some mirrors
+# publish only the binary, so do not fetch a checksum from the same mirror.
+if [ "${REMORELAY_SHA256+x}" = x ]; then
+  EXPECTED="$(printf '%s' "$REMORELAY_SHA256" | awk '{print tolower($0)}')"
+  if [ "${#REMORELAY_SHA256}" -ne 64 ] || ! SUM="$(sha256sum < "$TMP_BIN")" || [ "${SUM%% *}" != "$EXPECTED" ]; then
+    echo "安装包 SHA-256 校验失败。请核对架构、摘要及 sha256sum 工具。未停止原服务。"
+    exit 1
   fi
 fi
-
-mv "$TMP_BIN" "$BIN_PATH"
-chmod 755 "$BIN_PATH"
+chmod 700 "$TMP_BIN"
+if ! CAPS="$("$TMP_BIN" --install-capabilities </dev/null 2>/dev/null)" ||
+   [ "$CAPS" != "RemoRelay lan-admin-v1 tls-v1 watchdog-v1" ]; then
+  echo "无法确认安装包支持管理口令、HTTPS 和运行监测。请检查镜像版本与架构。未停止原服务。"
+  exit 1
+fi
+mkdir -p "$CONFIG_DIR"
+chmod 755 "$TMP_BIN"
+mv -f "$TMP_BIN" "$BIN_PATH"
 
 COMMON_ARGS="--headless --lan-ui --port ${PORT} --ui-addr 0.0.0.0:${UI_PORT} --config-dir ${CONFIG_DIR}"
 if [[ -n "$LOW_MEM_ARG" ]]; then
   COMMON_ARGS="${COMMON_ARGS} ${LOW_MEM_ARG}"
 fi
 
-append_env_kv() {
-  local key="$1"
-  local val="$2"
-  if [[ -n "$val" ]]; then
-    echo "export ${key}=\"${val}\""
-  fi
-}
-
 # 若系统启用了防火墙，自动放行中转 UDP 端口与局域网看板 TCP 端口
-if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi "Status: active"; then
-  ufw allow "${PORT}/udp" >/dev/null || true
-  ufw allow from 192.168.0.0/16 to any port "${UI_PORT}" proto tcp >/dev/null || true
-  ufw allow from 10.0.0.0/8 to any port "${UI_PORT}" proto tcp >/dev/null || true
-  ufw allow from 172.16.0.0/12 to any port "${UI_PORT}" proto tcp >/dev/null || true
-elif command -v firewall-cmd >/dev/null 2>&1 && systemctl is-active --quiet firewalld 2>/dev/null; then
-  firewall-cmd --permanent --add-port="${PORT}/udp" >/dev/null || true
-  firewall-cmd --permanent --add-port="${UI_PORT}/tcp" >/dev/null || true
-  firewall-cmd --reload >/dev/null || true
+if [[ "$KEEP_SERVICE" == 0 ]]; then
+  if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi "Status: active"; then
+    ufw allow "${PORT}/udp" >/dev/null || true
+    ufw allow from 192.168.0.0/16 to any port "${UI_PORT}" proto tcp >/dev/null || true
+    ufw allow from 10.0.0.0/8 to any port "${UI_PORT}" proto tcp >/dev/null || true
+    ufw allow from 172.16.0.0/12 to any port "${UI_PORT}" proto tcp >/dev/null || true
+  elif command -v firewall-cmd >/dev/null 2>&1 && systemctl is-active --quiet firewalld 2>/dev/null; then
+    firewall-cmd --permanent --add-port="${PORT}/udp" >/dev/null || true
+    firewall-cmd --permanent --add-port="${UI_PORT}/tcp" >/dev/null || true
+    firewall-cmd --reload >/dev/null || true
+  fi
 fi
 
-INIT_MODE="manual"
-if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
-  INIT_MODE="systemd"
-  ENV_LINES="Environment=REMORELAY_PLATFORM=linux"
-  [[ -n "${REMORELAY_LICENSE:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_LICENSE=${REMORELAY_LICENSE}"
-  [[ -n "${REMORELAY_NAME:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_NAME=${REMORELAY_NAME}"
-  [[ -n "${REMORELAY_BIND_INTERFACE:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_BIND_INTERFACE=${REMORELAY_BIND_INTERFACE}"
-  [[ -n "${REMORELAY_PRESETS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PRESETS=${REMORELAY_PRESETS}"
-  [[ -n "${REMORELAY_ALLOW_TCP_PORTS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_ALLOW_TCP_PORTS=${REMORELAY_ALLOW_TCP_PORTS}"
-  [[ -n "${REMORELAY_ALLOW_UDP_PORTS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_ALLOW_UDP_PORTS=${REMORELAY_ALLOW_UDP_PORTS}"
-  [[ -n "${REMORELAY_MAX_SESSIONS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_MAX_SESSIONS=${REMORELAY_MAX_SESSIONS}"
-  if [[ -n "${REMORELAY_PS5_IPS:-}" ]]; then
-    ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IPS=${REMORELAY_PS5_IPS}"
-  elif [[ -n "${REMORELAY_PS5_IP:-}" ]]; then
-    ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IP=${REMORELAY_PS5_IP}"
-  fi
+if [[ "$INIT_MODE" == "systemd" ]]; then
+  if [[ "$KEEP_SERVICE" == 0 ]]; then
+    ENV_LINES="Environment=REMORELAY_PLATFORM=linux"
+    [[ -n "${REMORELAY_LICENSE:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_LICENSE=${REMORELAY_LICENSE}"
+    [[ -n "${REMORELAY_NAME:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_NAME=${REMORELAY_NAME}"
+    [[ -n "${REMORELAY_BIND_INTERFACE:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_BIND_INTERFACE=${REMORELAY_BIND_INTERFACE}"
+    [[ -n "${REMORELAY_PRESETS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PRESETS=${REMORELAY_PRESETS}"
+    [[ -n "${REMORELAY_ALLOW_TCP_PORTS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_ALLOW_TCP_PORTS=${REMORELAY_ALLOW_TCP_PORTS}"
+    [[ -n "${REMORELAY_ALLOW_UDP_PORTS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_ALLOW_UDP_PORTS=${REMORELAY_ALLOW_UDP_PORTS}"
+    [[ -n "${REMORELAY_MAX_SESSIONS:-}" ]] && ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_MAX_SESSIONS=${REMORELAY_MAX_SESSIONS}"
+    if [[ -n "${REMORELAY_PS5_IPS:-}" ]]; then
+      ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IPS=${REMORELAY_PS5_IPS}"
+    elif [[ -n "${REMORELAY_PS5_IP:-}" ]]; then
+      ENV_LINES="${ENV_LINES}\nEnvironment=REMORELAY_PS5_IP=${REMORELAY_PS5_IP}"
+    fi
 
-  cat > "$SERVICE_PATH" <<EOF
+    cat > "$SERVICE_PATH" <<EOF
 [Unit]
 Description=RemoRelay Home Base Station
 After=network-online.target
@@ -142,7 +223,10 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+NotifyAccess=main
+WatchdogSec=180s
 $(printf '%b' "$ENV_LINES")
+${MANAGEMENT_ENV}
 ExecStart=${BIN_PATH} ${COMMON_ARGS}
 Restart=always
 RestartSec=5
@@ -151,14 +235,16 @@ LimitNOFILE=65535
 [Install]
 WantedBy=multi-user.target
 EOF
+  fi
   systemctl daemon-reload
   systemctl enable remorelay
   systemctl restart remorelay
 
-elif command -v rc-service >/dev/null 2>&1 && [[ -d /etc/init.d ]]; then
-  INIT_MODE="openrc"
-  cat > /etc/init.d/remorelay <<EOF
+elif [[ "$INIT_MODE" == "openrc" ]]; then
+  if [[ "$KEEP_SERVICE" == 0 ]]; then
+    cat > "$SERVICE_PATH" <<EOF
 #!/sbin/openrc-run
+${MANAGEMENT_INIT}
 name="remorelay"
 description="RemoRelay Home Base Station"
 command="${BIN_PATH}"
@@ -169,13 +255,14 @@ depend() {
   need net
 }
 EOF
-  chmod 755 /etc/init.d/remorelay
+    chmod 755 "$SERVICE_PATH"
+  fi
   rc-update add remorelay default >/dev/null 2>&1 || true
   rc-service remorelay restart
 
-elif [[ -d /opt/etc/init.d ]]; then
-  INIT_MODE="entware"
-  cat > /opt/etc/init.d/S95remorelay <<EOF
+elif [[ "$INIT_MODE" == "entware" ]]; then
+  if [[ "$KEEP_SERVICE" == 0 ]]; then
+    cat > "$SERVICE_PATH" <<EOF
 #!/bin/sh
 ENABLED=yes
 PROCS=remorelay
@@ -184,6 +271,7 @@ PREARGS=""
 DESC="RemoRelay Home Base Station"
 PATH=/opt/sbin:/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export REMORELAY_PLATFORM=linux
+${MANAGEMENT_INIT}
 if [ -f /opt/etc/init.d/rc.func ]; then
   . /opt/etc/init.d/rc.func
 else
@@ -194,12 +282,13 @@ else
   esac
 fi
 EOF
-  chmod 755 /opt/etc/init.d/S95remorelay
+    chmod 755 "$SERVICE_PATH"
+  fi
   /opt/etc/init.d/S95remorelay restart || /opt/etc/init.d/S95remorelay start
 
-elif [[ -d /etc/init.d ]]; then
-  INIT_MODE="sysvinit"
-  cat > /etc/init.d/remorelay <<EOF
+elif [[ "$INIT_MODE" == "sysvinit" ]]; then
+  if [[ "$KEEP_SERVICE" == 0 ]]; then
+    cat > "$SERVICE_PATH" <<EOF
 #!/bin/sh
 ### BEGIN INIT INFO
 # Provides:          remorelay
@@ -212,6 +301,7 @@ elif [[ -d /etc/init.d ]]; then
 PIDFILE="/var/run/remorelay.pid"
 LOGFILE="/var/log/remorelay.log"
 export REMORELAY_PLATFORM=linux
+${MANAGEMENT_INIT}
 case "\$1" in
   start)
     echo "Starting remorelay..."
@@ -231,7 +321,8 @@ case "\$1" in
     ;;
 esac
 EOF
-  chmod 755 /etc/init.d/remorelay
+    chmod 755 "$SERVICE_PATH"
+  fi
   update-rc.d remorelay defaults >/dev/null 2>&1 || true
   /etc/init.d/remorelay restart
 fi
@@ -244,11 +335,16 @@ fi
 echo ""
 echo "=========================================="
 echo "RemoRelay 家庭直连基站已安装 (${INIT_MODE})！"
-echo "局域网管理看板与扫码激活页："
-echo "  http://${LAN_IP}:${UI_PORT}/"
+if [[ "$KEEP_SERVICE" == 1 || -n "$MANAGEMENT_ENV" || -d "$SERVICE_PATH.d" ]]; then
+  echo "请沿用服务配置中的管理地址、HTTP 或 HTTPS 协议和口令来源。启用 TLS 时仅通过证书对应的 HTTPS 地址访问。"
+else
+  echo "局域网管理看板与扫码激活页：http://${LAN_IP}:${UI_PORT}/"
+fi
+echo "未指定固定口令时，请在实际配置目录读取 admin-token.txt（默认目录 ${CONFIG_DIR}）。"
+echo "请仅在可信局域网中管理，建议配置 HTTPS。不要向公网转发控制台端口。"
 echo ""
 if [[ "$INIT_MODE" == "systemd" ]]; then
-  echo "查看终端配对二维码与运行日志："
+  echo "查看运行日志（配对二维码请在已登录的控制台中查看）："
   echo "  journalctl -u remorelay -n 50 --no-pager"
 elif [[ "$INIT_MODE" == "manual" ]]; then
   echo "当前环境无 systemd/OpenRC/SysVinit，请手动启动或在 NAS 任务计划添加开机启动："

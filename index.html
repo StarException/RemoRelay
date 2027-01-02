@@ -1498,7 +1498,7 @@
               <div class="arch-node-icon">
                 <img src="./assets/remorelay-icon-128.png" alt="RemoRelay" />
               </div>
-              <h3>RemoRelay v3.6</h3>
+              <h3>RemoRelay v5.0</h3>
               <p data-i18n="node2Desc">家庭直连基站 · 自动 NAT 穿透、V3/TCP/UDP 多路复用、多人并发与老设备低内存模式</p>
             </div>
 
@@ -1624,7 +1624,7 @@
                   <line x1="10" y1="18" x2="14" y2="18"/>
                 </svg>
               </div>
-              <span class="plat-tag">APK v3.6.0</span>
+              <span class="plat-tag">APK v5.0.0</span>
             </div>
             <h3 data-i18n="pc1Title">Android 手机 / 电视盒子</h3>
             <p data-i18n="pc1Desc">内置「家庭基站 / 外出伴侣」双模式：在家当基站，出门带 PS Portal 掌机连 5G。</p>
@@ -1655,7 +1655,7 @@
                   <path d="M2 20h20"/>
                 </svg>
               </div>
-              <span class="plat-tag">DMG v3.6.0</span>
+              <span class="plat-tag">DMG v5.0.0</span>
             </div>
             <h3 data-i18n="pcMacTitle">macOS / Mac mini</h3>
             <p data-i18n="pcMacDesc">通用桌面包（Apple Silicon 与 Intel），菜单栏静默常驻。</p>
@@ -1818,7 +1818,7 @@
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
           <div class="dl-actions">
-            <a id="dlAndroidApkBtn" class="btn btn-primary" href="#" data-i18n="dlAndroidBtn">下载 Android 通用 APK（v3.6.0）</a>
+            <a id="dlAndroidApkBtn" class="btn btn-primary" href="#" data-i18n="dlAndroidBtn">下载 Android 通用 APK（v5.0.0）</a>
             <a id="buyAndroidBtn" class="btn btn-accent" href="#license" data-i18n="buyAndBtn">获取 Android 专用码 · ¥18</a>
             <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">5 端通用码 · ¥38</a>
           </div>
@@ -1938,7 +1938,7 @@
             <span class="plat-badge" data-i18n="badgeTrial30">30 分钟累计免费试用</span>
           </div>
           <div class="dl-actions">
-            <a id="dlMacDmgBtn" class="btn btn-primary" href="#" data-i18n="dlMacDmgBtn">下载 macOS 通用 DMG（v3.6.0）</a>
+            <a id="dlMacDmgBtn" class="btn btn-primary" href="#" data-i18n="dlMacDmgBtn">下载 macOS 通用 DMG（v5.0.0）</a>
             <a id="buyMacBtn" class="btn btn-accent" href="#license" data-i18n="buyMacBtn">获取 macOS 专用码 · ¥18</a>
             <a class="btn btn-glass" href="#license" data-i18n="goUniversalBtn">5 端通用码 · ¥38</a>
           </div>
@@ -2342,6 +2342,10 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
             <summary data-i18n="q5">支持索尼 PlayStation Portal（PS 掌机）或官方 PS Remote Play 出门用 5G 玩吗？</summary>
             <div class="fold-body" data-i18n="a5">支持（v3.3 新增）。家里保持任意一台 RemoRelay 基站运行后，在随身安卓手机装同一份 RemoRelay APK 切到「外出伴侣」开启专属掌机热点（在 PS Portal 的该 Wi-Fi 中将代理设为手动 192.168.49.1:8080），或在随身电脑运行免费的 remorelay-client --portal-proxy，即可让 PS Portal 与官方 App 通过家庭基站稳定连回家里 PS5；外出伴侣端完全免费，无需额外购买授权。</div>
           </details>
+          <details class="clean-fold">
+            <summary data-i18n="q6">玩需要开加速器的 PS5 联机游戏（如怪猎、COD、Apex、EA FC），怎么和家庭直连配合？</summary>
+            <div class="fold-body" data-i18n="a6">RemoRelay 家庭直连天然实现「串流走局域网直通 + 家宽直连、游戏联机走加速器专线」的物理分离，两者互不冲突且串流不绕路：① 最推荐组合：路由器加速插件或硬件加速盒（如 UU 加速盒 / 奇游联机宝）开启「旁路 / 网关模式」，PS5 与基站同连主路由、仅将 PS5 网关指向加速盒，出门用手机 5G 先在加速器官方 App 切好游戏区服再用 RemoStation 开玩；② 电脑同机共享加速（UU / 雷神 / 奇游 PC 主机加速）：无需关闭加速器，在基站「网卡与加速器兼容」中锁定真实物理网卡，并在加速器中开启「绕过局域网」与放行 UDP 49295（注意不要把手机端开加速器当成给家里 PS5 加速）；③ 若使用加速盒二级网段但路由互通，可在基站设置中手动填写 PS5 私网 IPv4 兜底。</div>
+          </details>
         </div>
       </div>
     </section>
@@ -2374,21 +2378,21 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
     // 下载与校验配置（与 tools/release_inspector.py website-hashes 保持字段兼容）
     const CONFIG = {
       CLIENT_ANDROID_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-android-arm64",
-      CLIENT_ANDROID_ARM64_SHA256: "2f0031af52bb8606c6ee410654ae7e5d09e14d4daf8126c311816a100e1ff1e0",
+      CLIENT_ANDROID_ARM64_SHA256: "02bf162a4ca2e40e6e9613a0316355059caa5fb658ee73f93fe6902e83388b8a",
       ASSET_BASE_URL: "https://dl.cyy1688.cn/remostation",
       ANDROID_APK_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-android-universal.apk",
-      ANDROID_APK_SHA256: "2c190b3237147ad7d51c6020db7ed4e4441a6378a91e2ba00874b4676fb0c614",
+      ANDROID_APK_SHA256: "0149e00d2bb289a7b40a33f5d1e0063297e74aca65699b131ae4fee9182201f1",
       MACOS_DMG_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-macos-universal.dmg",
-      MACOS_DMG_SHA256: "23f0816d9636d8aad14f995e5e24fc4f5c63e82602ff221b25be4a4bbbd88e5c",
+      MACOS_DMG_SHA256: "7982e6133d1a77fd717dcdac8a3fda20860a3d8d1c0a56f708ecd3cd1ebadfff",
       WINDOWS_AMD64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-amd64.exe",
       WINDOWS_ARM64_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-arm64.exe",
       WINDOWS_386_URL: "https://dl.cyy1688.cn/remostation/RemoRelay-windows-386.exe",
       WINDOWS_STORE_INSTALLER_URL: "https://get.microsoft.com/installer/download/9P701MPM7Q0J",
       WINDOWS_STORE_URL_ZH: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=zh-cn&gl=CN",
       WINDOWS_STORE_URL_EN: "https://apps.microsoft.com/detail/9p701mpm7q0j?hl=en-us&gl=US",
-      AMD64_SHA256: "6c7c1dd1dcad1c013b1f03e4823e308052c8fd0bbfea6318cd1ae0a8273849c1",
-      ARM64_SHA256: "06a65461e8785b0847c78d7b3af913fe1011e426746b21eef7e54e56d8784e62",
-      WINDOWS_386_SHA256: "688c31900f4978942f2a2a4a7b0f87aebd1d2a4d5345e34b1ee6ea32da4eadf4",
+      AMD64_SHA256: "2fc1c01aceac2f91fe961d199c2e54e7f9fdeec4efface18e0add230b85f96d1",
+      ARM64_SHA256: "180dd0d3cfbdd39613ad40e625a08cf092ad3ea0f624fe673cf09e17df7801f7",
+      WINDOWS_386_SHA256: "b609201646aa5055deeee6d84d53db9d48e5a49bd86dd09c75024ca56655b746",
       LINUX_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-amd64",
       LINUX_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-arm64",
       LINUX_ARMV7_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-armv7",
@@ -2396,13 +2400,13 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       LINUX_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-386",
       LINUX_MIPSLE_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-mipsle",
       LINUX_MIPS_URL: "https://dl.cyy1688.cn/remostation/remorelay-linux-mips",
-      LINUX_AMD64_SHA256: "d60821aff56c57a250cad9f7ad3a05dd999b419c6b0d85c81b701f262cf1e5bb",
-      LINUX_ARM64_SHA256: "7fbbd84b0ef595bd12f46e7e064c2adcdc615289d93101b28bb4310f843a7c79",
-      LINUX_ARMV7_SHA256: "0a50360ae187f36911a2bc276402b584db8d3e63243b6d9146dfce8ea82e79f8",
-      LINUX_ARMV5_SHA256: "e819d12b56861c48c0a3886e7abe2fcea3919128846bafef020f68e150d4c1db",
-      LINUX_386_SHA256: "ce2d98ad59cc360914ab65a32fa02296aa2fe460a07821a56f938ff466128ddd",
-      LINUX_MIPSLE_SHA256: "6c6e48af498b3831593b58a9c9b92f2562ab3b4ea878bb1bf7ed097aa93d029c",
-      LINUX_MIPS_SHA256: "8ca62f89e60887deaf66a67b896249adf9da396fa669445812ffd19823030f34",
+      LINUX_AMD64_SHA256: "c54efc78e75a7ac3a1b3dadc9ff23bb4d514ff87aae74fafe772fd7d9c137203",
+      LINUX_ARM64_SHA256: "901918645e6121f0f4fd5bec31a06efbcac61215e39d3abb04fd980a3bdda50d",
+      LINUX_ARMV7_SHA256: "35a275b11eb9ba0ffc3532ec3e2abb70aa884a525038f7cdb26d5c2a7a8f98d6",
+      LINUX_ARMV5_SHA256: "c9b05cdfd3a3992c9e680fdfeb2e76c43eeaf6c152891c59b287fb02c40fef37",
+      LINUX_386_SHA256: "6d8cb7da88843e68d881c5e6d9dcea83386cdf6908a8fa4130c0405347c905e6",
+      LINUX_MIPSLE_SHA256: "df5637dc9558e97db550c453b2ee52604bbb45c31d30de32d9a1587dc053e569",
+      LINUX_MIPS_SHA256: "3acce264611e73deb08ad60414114f0ce3483c49b7caeaa6cc564946f1df9abb",
       CLIENT_WIN_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-windows-amd64.exe",
       CLIENT_WIN_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-windows-386.exe",
       CLIENT_MAC_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-darwin-arm64",
@@ -2411,18 +2415,18 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
       CLIENT_LINUX_ARM64_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-arm64",
       CLIENT_LINUX_ARMV7_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-armv7",
       CLIENT_LINUX_MIPSLE_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-mipsle",
-      CLIENT_LINUX_MIPSLE_SHA256: "bae0eaea2d40d2c1939a4ad2c73d1a078b1cd6a0e7af5474305cdde51ae95d61",
+      CLIENT_LINUX_MIPSLE_SHA256: "f4043dddb6fb97a4e801233b5f73f04cede9717dc63c4236072d19bfa6bdd92c",
       CLIENT_LINUX_MIPS_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-mips",
-      CLIENT_LINUX_MIPS_SHA256: "456e4972d945ac24dcdb7891f9169110975742515e53bc78352ce6043ff8dad8",
+      CLIENT_LINUX_MIPS_SHA256: "68c7dddcd1476cf6320fa99cbc1715226893e1cfdeb874023e821ecba6f2feb6",
       CLIENT_LINUX_386_URL: "https://dl.cyy1688.cn/remostation/remorelay-client-linux-386",
-      CLIENT_WIN_AMD64_SHA256: "69c3db0e6df68ef41cec1297cdba8b990387ff508e6fe57be65cd8fe32c1a097",
-      CLIENT_WIN_386_SHA256: "b5545ea4c90eb0bce84dc524054d8c415b5c92754c043b8119efc0ad9133d5d5",
-      CLIENT_MAC_ARM64_SHA256: "e1094eeae6f56a182a2a2b4db9480513e45a4b7b360c7056c57dbe7c1b6a447a",
-      CLIENT_MAC_AMD64_SHA256: "25804e635b24dca2f169a3dc05d04a09e8565f856eb4a9457b3fa99166150d91",
-      CLIENT_LINUX_AMD64_SHA256: "7b4cd1e13fb23fab61fb1cb0d2b0e1fcb98e43e13ef1014f127e12da900325f9",
-      CLIENT_LINUX_ARM64_SHA256: "4213899d5a4d100cc97c46455f3e1a7b8214878e61f82c2dcc6c244508ccf27b",
-      CLIENT_LINUX_ARMV7_SHA256: "76c9b4f10429b82cb7f1d6731dfd6a7e83e2ca6ba4772b80bcfefa10c9debb88",
-      CLIENT_LINUX_386_SHA256: "a6d4d03dad283b7a9ecc4da8d6be2566dd2db2ec56f8d873766bc9af0b72891e",
+      CLIENT_WIN_AMD64_SHA256: "c815ac13349a1422907f7fb1ece665ab3f23ea0f9727dde49260b0ba4ab01f83",
+      CLIENT_WIN_386_SHA256: "38f52694a45eb66785d76e4c612953d6f1cebb34e116521b4c1238dc8aa84ede",
+      CLIENT_MAC_ARM64_SHA256: "0ecc437dea8daaa24a97c921c2128e0b35a237db0fbe8335f6f704f2d1d658cf",
+      CLIENT_MAC_AMD64_SHA256: "cb21b9d6b0d0ced5de1fc482c8b3e64edda2349f5785d8cf024b1bdfdfb25a44",
+      CLIENT_LINUX_AMD64_SHA256: "9acb2e29c4e4c82c106987d5d5b1693a7689ca994e1a168fdf88176e660b3dfa",
+      CLIENT_LINUX_ARM64_SHA256: "b13135b495fa7fa3bbc67493980061d8fa73dc0a139e45800c447a65b7af477c",
+      CLIENT_LINUX_ARMV7_SHA256: "9cdd64cbd7c445b1de43bb95eaee6433b1c267defffca046c0f39da8b82ebb8e",
+      CLIENT_LINUX_386_SHA256: "2df1614fce9e03eb9aa1bc5d0b122729f21750d6d6972f5fdf244f1fba58a77b",
       DOCKER_IMAGE_CN: "api.cyy1688.cn/remostation/remorelay:latest",
       DOCKER_IMAGE_GLOBAL: "api.cyy1688.cn/remostation/remorelay:latest",
       DOCKER_TAR_AMD64_URL: "https://dl.cyy1688.cn/remostation/remorelay-docker-amd64.tar.gz",
@@ -2551,7 +2555,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         badgeWebUIPort: "局域网看板 :49296",
         andPanelTitle: "RemoRelay Android 通用基站版（手机 · 平板 · 电视盒子）",
         andPanelSub: "单个安装包同时内置「家庭基站」与「外出伴侣（PS Portal 掌机 / 官方 App）」双模式（外出伴侣免费免授权），兼容老安卓手机、平板与 Android TV / 电视盒子，内置现代 HTTPS 根证书与遥控器焦点导航。",
-        dlAndroidBtn: "下载 Android 通用 APK（v3.6.0）",
+        dlAndroidBtn: "下载 Android 通用 APK（v5.0.0）",
         buyAndBtn: "获取 Android 专用码 · ¥18",
         goUniversalBtn: "5 端通用码 · ¥38",
         andS1: "安装并允许前台通知",
@@ -2583,7 +2587,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         foldSmartBody: "若希望完全零弹窗，建议直接点击上方「下载微软安装包 (.exe)」或「前往 Microsoft Store」（微软官方签名、自动更新）。绿色单文件版因未附加商业 EV 证书，首次运行如遇蓝色保护弹窗，点击「更多信息」→「仍要运行」即可，也可通过下方 SHA-256 核对完整性。",
         macPanelTitle: "RemoRelay macOS 独立家庭直连基站",
         macPanelSub: "原生 Universal 通用桌面包（同时适配 Apple Silicon M 系列与 Intel Mac），已通过公证签名免拦截，适合 Mac mini 或闲置 Mac 24 小时静默常驻。",
-        dlMacDmgBtn: "下载 macOS 通用 DMG（v3.6.0）",
+        dlMacDmgBtn: "下载 macOS 通用 DMG（v5.0.0）",
         buyMacBtn: "获取 macOS 专用码 · ¥18",
         macS1: "拖入「应用程序」并启动",
         macS2: "允许本地网络权限并扫码绑定",
@@ -2652,6 +2656,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         a4: "不会。所有视频、音频、按键输入与主机配对密钥均仅在你自己的局域网主机、家庭基站与随身设备之间端到端加密传输，不经任何中转服务器。详情可查看《隐私说明》。",
         q5: "支持索尼 PlayStation Portal（PS 掌机）或官方 PS Remote Play 出门用 5G 玩吗？",
         a5: "支持（v3.3 新增）。家里保持任意一台 RemoRelay 基站运行后，在随身安卓手机装同一份 RemoRelay APK 切到「外出伴侣」开启专属掌机热点（在 PS Portal 的该 Wi-Fi 中将代理设为手动 192.168.49.1:8080），或在随身电脑运行免费的 remorelay-client --portal-proxy，即可让 PS Portal 与官方 App 通过家庭基站稳定连回家里 PS5；外出伴侣端完全免费，无需额外购买授权。",
+        q6: "玩需要开加速器的 PS5 联机游戏（如怪猎、COD、Apex、EA FC），怎么和家庭直连配合？",
+        a6: "RemoRelay 家庭直连天然实现「串流走局域网直通 + 家宽直连、游戏联机走加速器专线」的物理分离，两者互不冲突且串流不绕路：① 最推荐组合：路由器加速插件或硬件加速盒（如 UU 加速盒 / 奇游联机宝）开启「旁路 / 网关模式」，PS5 与基站同连主路由、仅将 PS5 网关指向加速盒，出门用手机 5G 先在加速器官方 App 切好游戏区服再用 RemoStation 开玩；② 电脑同机共享加速（UU / 雷神 / 奇游 PC 主机加速）：无需关闭加速器，在基站「网卡与加速器兼容」中锁定真实物理网卡，并在加速器中开启「绕过局域网」与放行 UDP 49295（注意不要把手机端开加速器当成给家里 PS5 加速）；③ 若使用加速盒二级网段但路由互通，可在基站设置中手动填写 PS5 私网 IPv4 兜底。",
         footerLegal: "© 2026 RemoRelay · 独立家庭直连基站工具（Android / Windows / macOS / Docker NAS / Linux / 通用客户端）。PlayStation、PS5 与 PlayStation Portal 为 Sony Interactive Entertainment Inc. 的注册商标；RemoRelay 为独立第三方网络中继工具，与 Sony Interactive Entertainment 无关联或授权关系。"
       },
       "en-US": {
@@ -2753,7 +2759,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         badgeWebUIPort: "LAN Web UI :49296",
         andPanelTitle: "RemoRelay for Android (Phone · Tablet · TV Box)",
         andPanelSub: "One universal APK with both Home Base Station mode and free Pocket Companion mode (for PS Portal / official PS Remote Play), supporting Android 6.0+ phones, tablets, x86/ARM TV boxes, embedded modern root CAs, 16 KB page alignment, and D-Pad navigation.",
-        dlAndroidBtn: "Download Universal APK (v3.6.0)",
+        dlAndroidBtn: "Download Universal APK (v5.0.0)",
         buyAndBtn: "Android Key · $2.99",
         goUniversalBtn: "Universal Key · $4.99",
         andS1: "Install & allow foreground notification",
@@ -2785,7 +2791,7 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         foldSmartBody: "For zero SmartScreen warnings, use 'Download Store Installer (.exe)' or 'Open Microsoft Store' above (Microsoft-signed with automatic updates). For portable EXE builds without an EV code-signing certificate, click 'More info' → 'Run anyway' on first launch and verify the SHA-256 checksum below if desired.",
         macPanelTitle: "RemoRelay for macOS (Universal)",
         macPanelSub: "Developer ID signed Universal macOS build supporting both Apple Silicon and Intel Macs (macOS 11+). Runs quietly in the menu bar with built-in anti-App-Nap protection.",
-        dlMacDmgBtn: "Download Universal DMG (v3.6.0)",
+        dlMacDmgBtn: "Download Universal DMG (v5.0.0)",
         buyMacBtn: "macOS Key · $2.99",
         macS1: "Drag to Applications & launch",
         macS2: "Allow Local Network & scan QR",
@@ -2854,6 +2860,8 @@ remorelay-client --config ~/.remorelay-client.json --wol study-pc</pre>
         a4: "Never. Video, audio, controller input, and pairing secrets travel strictly end-to-end encrypted between your own console, home base station, and remote device. See our Privacy Notice for full details.",
         q5: "Does it work with PlayStation Portal (PS handheld) or the official PS Remote Play app over 5G?",
         a5: "Yes (new in v3.3). With any RemoRelay base station running at home, switch the same Android APK on your pocket phone to Companion mode to start a dedicated handheld hotspot (set Manual Proxy 192.168.49.1:8080 on PS Portal), or run the free remorelay-client --portal-proxy on a travel PC/router. The companion side is completely free and needs no extra license.",
+        q6: "How do I use RemoRelay with a PS5 game accelerator (UU Box / router plugin / PC console booster) for multiplayer games?",
+        a6: "RemoRelay naturally separates remote play streaming (direct LAN + home broadband) from online game traffic (your PS5 gateway accelerator) with zero detours: (1) Best setup: run your router game plugin or hardware accelerator box (e.g. UU Box) in Bypass / Gateway mode so PS5 and RemoRelay share your main router subnet, then switch accelerated games remotely from the booster's mobile app before streaming; (2) Same-PC booster coexistence: pin your physical LAN adapter under Station Settings › Adapter & Accelerator Compatibility, enable Bypass LAN, and allow UDP 49295; (3) Routable secondary subnets: enter your PS5's private IPv4 manually in the same settings panel. Never turn on a mobile game booster on your away phone thinking it accelerates your home PS5.",
         footerLegal: "© 2026 RemoRelay · Standalone Home Direct Base Station (Android / Windows / macOS / Docker NAS / Linux / Universal Client). PlayStation, PS5, and PlayStation Portal are registered trademarks of Sony Interactive Entertainment Inc. RemoRelay is an independent third-party relay utility and is not affiliated with Sony Interactive Entertainment."
       }
     };
